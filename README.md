@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# URSABASTIN — Surrealist Monolith Portfolio
 
-## Getting Started
+> Static, high-performance personal portfolio showcase for **URSABASTIN** (`ursabastin.me`), engineered with **Next.js 14 (App Router)** and **Tailwind CSS**.
 
-First, run the development server:
+---
+
+## 🏛️ Design Philosophy & Aesthetics
+
+- **Surrealist Monolith**: Deep cosmic obsidian (`#030305`), ambient blurred indigo and emerald glow orbs (`blur-3xl`), and frosted glass cards (`backdrop-blur-md`, `border white/10`).
+- **Typography**: High-contrast, monumental Serif headers via Google **Cinzel** paired with **JetBrains Mono** / **Geist Mono** for telemetry specs and terminal readouts.
+- **Interactivity Level**: Minimal & Ultra-Fast. Zero laggy WebGL runtimes, zero custom cursor overhead, and zero physics simulations. Pure, optimized CSS transitions, hover borders, and native 60fps scrolling.
+
+---
+
+## ⚡ Architecture & Sections
+
+1. **Hero**: Monolithic typography (`URSABASTIN`), thesis statement, and live operational status indicator with node telemetry.
+2. **Conglomerate (House of Sabastin)**: 4 frosted glass cards:
+   - **Brain OS**: Cognitive Architecture & Neural Synthesis
+   - **Nest Of Picks**: Algorithmic Discovery & Quantitative Heuristics
+   - **Sabios Interactive**: Surreal Digital Interfaces & High-Craft Systems
+   - **Autonomous AI Labs**: Synthetic Agents & Self-Evolving Pipelines
+3. **The Codex**: Three philosophical principles on systems architecture and digital sovereignty:
+   - *I. Asymmetric Autonomy & Digital Sovereignty*
+   - *II. Deterministic Substrates & Cognitive Amplification*
+   - *III. Architectural Brutalism & Enduring Form*
+4. **Technical Arsenal**: Monospace interactive terminal view of core technologies (Substrates, Neural/Agentic, Distributed Edge, Cryptography & Security).
+5. **Transmission**: Direct ingress footer with verified email relay, PGP fingerprint, and cryptographic social handles.
+
+---
+
+## 🚀 Development & Commands
 
 ```bash
+# Install dependencies
+npm install
+
+# Start local development server (runs on http://localhost:3000)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Compile static production build
+npm run build
+
+# Start production server
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🌐 Deploying to Your Personal Domain (`ursabastin.me`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Vercel / Cloudflare Pages / Static Hosting:
+1. Connect your Git repository to **Vercel** or **Cloudflare Pages**.
+2. Framework Preset: **Next.js**.
+3. Under **Domains**, add your custom domain: `ursabastin.me` and configure the DNS `A` / `CNAME` records provided by your host.
