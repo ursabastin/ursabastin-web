@@ -47,8 +47,9 @@ export default function CyberpunkComingSoon() {
         osc.frequency.setValueAtTime(freq + (Math.random() - 0.5) * 200, now);
         osc.frequency.exponentialRampToValueAtTime(freq * 0.4, now + 0.05);
 
-        gain.gain.setValueAtTime(0.04, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+        // Boosted volume from 0.04 to 0.22
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
 
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -71,45 +72,45 @@ export default function CyberpunkComingSoon() {
     try {
       const now = ctx.currentTime;
 
-      // Primary High Sine Bell / Sonar Ping (Signal beacon)
+      // Primary High Sine Bell / Sonar Ping (Signal beacon) - Boosted to 0.35
       const oscHigh = ctx.createOscillator();
       const gainHigh = ctx.createGain();
       oscHigh.type = "sine";
       oscHigh.frequency.setValueAtTime(940, now);
       oscHigh.frequency.exponentialRampToValueAtTime(880, now + 0.45);
 
-      gainHigh.gain.setValueAtTime(0.07, now);
-      gainHigh.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+      gainHigh.gain.setValueAtTime(0.35, now);
+      gainHigh.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
 
       oscHigh.connect(gainHigh);
       gainHigh.connect(ctx.destination);
       oscHigh.start(now);
       oscHigh.stop(now + 0.75);
 
-      // Secondary Overtone Ping (Cybernetic metallic chime)
+      // Secondary Overtone Ping (Cybernetic metallic chime) - Boosted to 0.20
       const oscMid = ctx.createOscillator();
       const gainMid = ctx.createGain();
       oscMid.type = "triangle";
       oscMid.frequency.setValueAtTime(1420, now + 0.04);
       oscMid.frequency.exponentialRampToValueAtTime(710, now + 0.35);
 
-      gainMid.gain.setValueAtTime(0.025, now + 0.04);
-      gainMid.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+      gainMid.gain.setValueAtTime(0.20, now + 0.04);
+      gainMid.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
 
       oscMid.connect(gainMid);
       gainMid.connect(ctx.destination);
       oscMid.start(now + 0.04);
       oscMid.stop(now + 0.42);
 
-      // Sub-Bass Resonance Pulse (60Hz deep spatial weight)
+      // Sub-Bass Resonance Pulse (60Hz deep spatial weight) - Boosted to 0.45
       const oscSub = ctx.createOscillator();
       const gainSub = ctx.createGain();
       oscSub.type = "sine";
       oscSub.frequency.setValueAtTime(75, now);
       oscSub.frequency.exponentialRampToValueAtTime(38, now + 0.6);
 
-      gainSub.gain.setValueAtTime(0.09, now);
-      gainSub.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+      gainSub.gain.setValueAtTime(0.45, now);
+      gainSub.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
 
       oscSub.connect(gainSub);
       gainSub.connect(ctx.destination);
@@ -146,8 +147,9 @@ export default function CyberpunkComingSoon() {
       filter.Q.setValueAtTime(3.5, now);
 
       const noiseGain = ctx.createGain();
-      noiseGain.gain.setValueAtTime(0.06, now);
-      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+      // Boosted noise to 0.30
+      noiseGain.gain.setValueAtTime(0.30, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
 
       whiteNoise.connect(filter);
       filter.connect(noiseGain);
@@ -156,15 +158,15 @@ export default function CyberpunkComingSoon() {
       whiteNoise.start(now);
       whiteNoise.stop(now + 0.12);
 
-      // Deep electro-mechanical relay punch
+      // Deep electro-mechanical relay punch - Boosted to 0.40
       const punchOsc = ctx.createOscillator();
       const punchGain = ctx.createGain();
       punchOsc.type = "square";
       punchOsc.frequency.setValueAtTime(120, now);
       punchOsc.frequency.exponentialRampToValueAtTime(30, now + 0.15);
 
-      punchGain.gain.setValueAtTime(0.08, now);
-      punchGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+      punchGain.gain.setValueAtTime(0.40, now);
+      punchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
 
       punchOsc.connect(punchGain);
       punchGain.connect(ctx.destination);
@@ -191,8 +193,9 @@ export default function CyberpunkComingSoon() {
       osc.frequency.setValueAtTime(110, now);
       osc.frequency.exponentialRampToValueAtTime(240, now + 0.1);
 
-      gain.gain.setValueAtTime(0.03, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+      // Boosted to 0.22
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
 
       osc.connect(gain);
       gain.connect(ctx.destination);
