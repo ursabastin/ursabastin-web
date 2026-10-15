@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const cinzel = Cinzel({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-cinzel",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -16,13 +16,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "URSABASTIN — Sovereign Systems & Cybernetic Conglomerate",
-  description: "Personal portfolio and monolith showcase for URSABASTIN. Architecture, House of Sabastin Conglomerate, The Codex, and Sovereign Technical Arsenal.",
-  keywords: ["URSABASTIN", "House of Sabastin", "Brain OS", "Nest Of Picks", "Sabios Interactive", "Autonomous AI Labs", "Systems Architecture", "Digital Sovereignty"],
+  title: "URSABASTIN // COMING SOON — Cyberpunk Agitator Intercept",
+  description: "Signal breach detected. Sovereign systems, House of Sabastin, and autonomous intelligence architectures are undergoing reconstructive compilation. Broadcast active.",
+  keywords: ["URSABASTIN", "Coming Soon", "Cyberpunk Agitator", "House of Sabastin", "Sovereign Systems", "Autonomous AI", "Digital Sovereignty"],
   authors: [{ name: "URSABASTIN" }],
   openGraph: {
-    title: "URSABASTIN — Surrealist Monolith",
-    description: "Sovereign Systems, Cognitive Orchestration, & High-Performance Architecture.",
+    title: "URSABASTIN // COMING SOON [SIGNAL BREACH]",
+    description: "Sovereign Systems & Autonomous Architectures compiling. Stay tuned to the frequency.",
     url: "https://ursabastin.me",
     siteName: "URSABASTIN",
     locale: "en_US",
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "URSABASTIN — Surrealist Monolith",
-    description: "Sovereign Systems, Cognitive Orchestration, & High-Performance Architecture.",
+    title: "URSABASTIN // COMING SOON",
+    description: "Sovereign Systems & Autonomous Architectures compiling. Stay tuned to the frequency.",
   },
   icons: {
     icon: "/favicon.ico",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#030305",
+  themeColor: "#F4F3ED",
   width: "device-width",
   initialScale: 1,
 };
@@ -50,12 +50,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`${cinzel.variable} ${jetbrainsMono.variable} bg-obsidian text-zinc-300 font-mono antialiased selection:bg-indigo-500/30 selection:text-white`}
+        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-agitator-paper text-agitator-black font-mono antialiased selection:bg-agitator-yellow selection:text-agitator-black min-h-screen`}
       >
         {children}
       </body>
     </html>
   );
 }
+
