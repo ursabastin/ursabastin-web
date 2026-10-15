@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Radio, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 
 const GLYPHS = "01!@#$%^&*()_+-=[]{}|;:,.<>?/░▒▓█⚡⌁§¥";
 const TARGET_TEXT = "COMING SOON";
@@ -10,7 +10,6 @@ export default function CyberpunkComingSoon() {
   const [displayText, setDisplayText] = useState("COMING SOON");
   const [isScrambling, setIsScrambling] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(true);
-  const [beaconActive, setBeaconActive] = useState(false);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
 
@@ -44,7 +43,6 @@ export default function CyberpunkComingSoon() {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
-        // Modulated frequency slip
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(freq + (Math.random() - 0.5) * 200, now);
         osc.frequency.exponentialRampToValueAtTime(freq * 0.4, now + 0.05);
@@ -72,8 +70,6 @@ export default function CyberpunkComingSoon() {
 
     try {
       const now = ctx.currentTime;
-      setBeaconActive(true);
-      setTimeout(() => setBeaconActive(false), 800);
 
       // Primary High Sine Bell / Sonar Ping (Signal beacon)
       const oscHigh = ctx.createOscillator();
@@ -124,7 +120,7 @@ export default function CyberpunkComingSoon() {
     }
   }, [audioEnabled, getAudioContext]);
 
-  // Sound 3: Heavy Glitch EMP Burst & Cybernetic Distortion (Triggered on Card Click)
+  // Sound 3: Heavy Glitch EMP Burst & Cybernetic Distortion (Triggered on Click)
   const playGlitchEMP = useCallback(() => {
     if (!audioEnabled) return;
     const ctx = getAudioContext();
@@ -144,7 +140,6 @@ export default function CyberpunkComingSoon() {
       const whiteNoise = ctx.createBufferSource();
       whiteNoise.buffer = noiseBuffer;
 
-      // Bandpass filter to sculpt cybernetic static tear
       const filter = ctx.createBiquadFilter();
       filter.type = "bandpass";
       filter.frequency.setValueAtTime(1800, now);
@@ -237,7 +232,6 @@ export default function CyberpunkComingSoon() {
             .join("")
         );
 
-        // Emit micro cybernetic data chirps during deciphering
         soundTick++;
         if (soundTick % 2 === 0) {
           playDecipherChirp(600 + Math.random() * 400);
@@ -246,7 +240,6 @@ export default function CyberpunkComingSoon() {
         if (iteration >= TARGET_TEXT.length) {
           clearInterval(interval);
           setIsScrambling(false);
-          // Play conclusive carrier beacon sound when decipher finishes!
           playBeaconPing();
         }
         iteration += 1 / 3;
@@ -272,8 +265,8 @@ export default function CyberpunkComingSoon() {
   }, [playBeaconPing]);
 
   return (
-    <div className="relative min-h-screen w-full bg-agitator-paper text-agitator-black font-mono flex items-center justify-center p-4 sm:p-8 md:p-12 selection:bg-agitator-yellow selection:text-agitator-black overflow-hidden">
-      {/* Background Textures: Grid, Dot Matrix, and Scanlines */}
+    <div className="relative min-h-screen w-full bg-agitator-paper text-agitator-black font-mono flex items-center justify-center p-4 sm:p-8 select-none overflow-hidden">
+      {/* Background Textures: Grid, Dot Matrix, and Subtle CRT Scanlines */}
       <div className="absolute inset-0 bg-agitator-grid opacity-60 pointer-events-none z-0" />
       <div className="absolute inset-0 bg-dot-matrix opacity-25 pointer-events-none z-0" />
       <div className="absolute inset-0 scanline-overlay z-10 pointer-events-none" />
@@ -287,123 +280,58 @@ export default function CyberpunkComingSoon() {
       </div>
 
       {/* ========================================================
-          THE CYBERPUNK AGITATOR "COMING SOON" MARQUEE CARD
-          (Exclusively centered on the page, nothing else)
+          FLOATING "COMING SOON" DISTORTED TEXT
+          (No background box, pure floating typographic monolith)
       ======================================================== */}
       <div
         onClick={() => triggerScramble(true)}
         onMouseEnter={() => triggerScramble(false)}
-        className="group relative z-20 cursor-pointer w-full max-w-4xl bg-agitator-paper-light border-4 border-agitator-black shadow-brutal-lg hover:shadow-brutal transition-all duration-300 px-6 sm:px-12 py-8 sm:py-14 select-none"
+        className="relative z-20 cursor-pointer text-center px-4 py-8 animate-float-slow group transition-transform duration-500 hover:scale-[1.02]"
       >
-        {/* Technical Corner Brackets in Rebel Neon Red */}
-        <span className="absolute -top-2.5 -left-2.5 w-6 h-6 border-t-4 border-l-4 border-agitator-red pointer-events-none transition-transform group-hover:scale-110" />
-        <span className="absolute -top-2.5 -right-2.5 w-6 h-6 border-t-4 border-r-4 border-agitator-red pointer-events-none transition-transform group-hover:scale-110" />
-        <span className="absolute -bottom-2.5 -left-2.5 w-6 h-6 border-b-4 border-l-4 border-agitator-red pointer-events-none transition-transform group-hover:scale-110" />
-        <span className="absolute -bottom-2.5 -right-2.5 w-6 h-6 border-b-4 border-r-4 border-agitator-red pointer-events-none transition-transform group-hover:scale-110" />
-
-        {/* Industrial Hazard Tape Strip Accents */}
-        <div className="absolute top-0 left-0 right-0 h-2 bg-hazard-stripes-sm" />
-        <div className="absolute bottom-0 left-0 right-0 h-2 bg-hazard-stripes-sm" />
-
-        {/* Header Telemetry Inside Card */}
-        <div className="flex flex-wrap items-center justify-between border-b border-agitator-black/20 pb-3 mb-6 gap-2 text-[10px] sm:text-xs font-mono text-agitator-charcoal uppercase tracking-widest">
-          {/* Signal Intercept Status */}
-          <div className="flex items-center space-x-2 font-bold">
-            <Radio
-              size={13}
-              className={`text-agitator-red transition-all ${
-                beaconActive ? "scale-125 text-agitator-yellow" : "animate-pulse"
-              }`}
-            />
-            <span>INTERCEPT PROTOCOL // HARMONIC DISTORTION</span>
-          </div>
-
-          {/* Right Action & Audio Controls */}
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                const nextState = !audioEnabled;
-                setAudioEnabled(nextState);
-                if (nextState) {
-                  playBeaconPing();
-                }
-              }}
-              title={audioEnabled ? "Mute Cyber Synth Sound" : "Enable Cyber Synth Sound"}
-              className={`px-2 py-0.5 border border-agitator-black text-[10px] flex items-center space-x-1 transition-all ${
-                audioEnabled
-                  ? "bg-agitator-black text-agitator-yellow font-bold"
-                  : "bg-agitator-paper hover:bg-agitator-paper-card text-agitator-charcoal"
-              }`}
-            >
-              {audioEnabled ? <Volume2 size={12} /> : <VolumeX size={12} />}
-              <span className="hidden sm:inline">{audioEnabled ? "SFX ON" : "SFX MUTED"}</span>
-            </button>
-
-            <span className="bg-agitator-yellow px-2 py-0.5 border border-agitator-black font-extrabold text-agitator-black shadow-brutal-sm group-hover:bg-agitator-black group-hover:text-agitator-yellow transition-colors">
-              CLICK OR HOVER TO DECIPHER
-            </span>
-          </div>
+        {/* Cyan Glitch Sliced Underlay */}
+        <div
+          className="absolute inset-0 flex items-center justify-center font-display font-black text-6xl sm:text-8xl md:text-9xl lg:text-[11vw] tracking-tight text-agitator-cyan mix-blend-multiply opacity-80 pointer-events-none animate-glitch-slice-2 uppercase leading-none whitespace-normal sm:whitespace-nowrap"
+          aria-hidden="true"
+        >
+          {displayText}
         </div>
 
-        {/* THE DISTORTED "COMING SOON" CENTERPIECE */}
-        <div className="relative py-6 sm:py-10 text-center flex items-center justify-center">
-          {/* Cyan Glitch Sliced Underlay */}
-          <div
-            className="absolute inset-0 flex items-center justify-center font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-agitator-cyan mix-blend-multiply opacity-75 pointer-events-none animate-glitch-slice-2 uppercase leading-none"
-            aria-hidden="true"
-          >
-            {displayText}
-          </div>
-
-          {/* Red Glitch Sliced Underlay */}
-          <div
-            className="absolute inset-0 flex items-center justify-center font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-agitator-red mix-blend-multiply opacity-75 pointer-events-none animate-glitch-slice-1 uppercase leading-none"
-            aria-hidden="true"
-          >
-            {displayText}
-          </div>
-
-          {/* Main High-Contrast Brutal Black Headline */}
-          <h1 className="relative font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-agitator-black leading-none uppercase drop-shadow-[5px_5px_0px_#FFE600] group-hover:drop-shadow-[6px_6px_0px_#FF003C] transition-all">
-            {displayText}
-          </h1>
+        {/* Red Glitch Sliced Underlay */}
+        <div
+          className="absolute inset-0 flex items-center justify-center font-display font-black text-6xl sm:text-8xl md:text-9xl lg:text-[11vw] tracking-tight text-agitator-red mix-blend-multiply opacity-80 pointer-events-none animate-glitch-slice-1 uppercase leading-none whitespace-normal sm:whitespace-nowrap"
+          aria-hidden="true"
+        >
+          {displayText}
         </div>
 
-        {/* Sub-label Barcode & Agitator Stencil Footer inside Card */}
-        <div className="mt-6 pt-4 border-t border-agitator-black/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-agitator-charcoal">
-          {/* Rebel Barcode Graphic */}
-          <div className="flex items-center space-x-2">
-            <svg className="h-6 w-36 text-agitator-black fill-current" viewBox="0 0 160 30">
-              <rect x="0" y="0" width="3" height="30" />
-              <rect x="6" y="0" width="6" height="30" />
-              <rect x="16" y="0" width="2" height="30" />
-              <rect x="22" y="0" width="8" height="30" />
-              <rect x="34" y="0" width="4" height="30" />
-              <rect x="42" y="0" width="2" height="30" />
-              <rect x="48" y="0" width="6" height="30" />
-              <rect x="58" y="0" width="3" height="30" />
-              <rect x="65" y="0" width="10" height="30" />
-              <rect x="80" y="0" width="3" height="30" />
-              <rect x="86" y="0" width="5" height="30" />
-              <rect x="95" y="0" width="2" height="30" />
-              <rect x="100" y="0" width="8" height="30" />
-              <rect x="112" y="0" width="4" height="30" />
-              <rect x="120" y="0" width="2" height="30" />
-              <rect x="126" y="0" width="7" height="30" />
-              <rect x="136" y="0" width="3" height="30" />
-              <rect x="143" y="0" width="6" height="30" />
-              <rect x="154" y="0" width="4" height="30" />
-            </svg>
-            <span className="font-mono text-[10px] tracking-widest font-bold">URS-2026-X09</span>
-          </div>
+        {/* Main High-Contrast Brutal Black Headline */}
+        <h1 className="relative font-display font-black text-6xl sm:text-8xl md:text-9xl lg:text-[11vw] tracking-tight text-agitator-black leading-none uppercase drop-shadow-[5px_5px_0px_#FFE600] group-hover:drop-shadow-[7px_7px_0px_#FF003C] transition-all whitespace-normal sm:whitespace-nowrap">
+          {displayText}
+        </h1>
+      </div>
 
-          {/* Sovereign Architecture Stencil */}
-          <div className="flex items-center space-x-2 font-bold text-[11px]">
-            <span className="px-2 py-0.5 bg-agitator-red text-white">INTERCEPTED</span>
-            <span>SOVEREIGN ARCHITECTURE OF URSABASTIN</span>
-          </div>
-        </div>
+      {/* ========================================================
+          MINIMALIST DISCREET SFX CONTROLLER (BOTTOM RIGHT)
+      ======================================================== */}
+      <div className="absolute bottom-6 right-6 z-30">
+        <button
+          onClick={() => {
+            const nextState = !audioEnabled;
+            setAudioEnabled(nextState);
+            if (nextState) {
+              playBeaconPing();
+            }
+          }}
+          title={audioEnabled ? "Mute Cyber SFX" : "Enable Cyber SFX"}
+          className={`p-2 border border-agitator-black/40 text-xs flex items-center space-x-1.5 transition-all shadow-brutal-sm ${
+            audioEnabled
+              ? "bg-agitator-yellow text-agitator-black hover:bg-agitator-black hover:text-agitator-yellow"
+              : "bg-agitator-paper hover:bg-agitator-paper-dark text-agitator-charcoal opacity-60"
+          }`}
+        >
+          {audioEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+          <span className="text-[10px] font-bold tracking-wider">{audioEnabled ? "SFX ON" : "MUTED"}</span>
+        </button>
       </div>
     </div>
   );
