@@ -14,13 +14,13 @@ export interface ProofImageItem {
 
 export const SNEASER_EXECUTION_SUMMARY = {
   code: "PAST EXECUTION RECORD // D2C COMMERCE BLITZ (2024)",
-  title: "SNEASER 2.0 — 30-Day Viral Commerce Execution",
+  title: "D2C Footwear Blitz (2024) — 30-Day Viral Commerce Execution",
   status: "CLOSED AFTER 30 DAYS • ₹2L NET PROFIT BANKED",
   headline:
     "Built a viral D2C footwear storefront from zero to ₹21.9 Lakh in gross order volume (₹5 Lakh realized revenue, ₹2.15 Lakh net profit) in 30 days—then deliberately shut it down because volume scaled too fast on my mother's personal accounts.",
   storyParagraphs: [
-    "Before building AI-orchestrated software systems, I tested how fast I could engineer raw commercial demand and distribution from scratch. I launched SNEASER 2.0 (sneaser.shop), a budget streetwear and footwear storefront powered by organic short-form video hooks.",
-    "With just 10 posts on Instagram (@sneaser_2.0), two Reels broke 2 Million and 1 Million organic views—reaching 16 Lakh (1.6M) accounts in 30 days and driving 41,280 storefront sessions. Between April 1 and April 15, 2024, gross order volume surged to ₹2.19 Million (₹21.9 Lakh) across 1,180 orders, peaking at ₹4.73 Lakh in a single day (April 11) with 103 live concurrent shoppers.",
+    "Before building AI-orchestrated software systems, I tested how fast I could engineer raw commercial demand and distribution from scratch. I launched a budget streetwear and footwear D2C storefront (brand & logo redacted) powered by organic short-form video hooks.",
+    "With just 10 posts on Instagram, two Reels broke 2 Million and 1 Million organic views—reaching 16 Lakh (1.6M) accounts in 30 days and driving 41,280 storefront sessions. Between April 1 and April 15, 2024, gross order volume surged to ₹2.19 Million (₹21.9 Lakh) across 1,180 orders, peaking at ₹4.73 Lakh in a single day (April 11) with 103 live concurrent shoppers.",
     "Why I closed the store in 1 month: Because I launched the store as a rapid experiment wired to my mother's personal bank and tax accounts, watching ₹21.9 Lakh in gross order flow hit the dashboard in two weeks created an immediate tax and banking compliance risk for her. I intentionally pulled the plug after 30 days, fulfilled the active batch for ₹5 Lakh in realized revenue, and walked away with ₹2.15 Lakh (₹2,15,016) in verified net profit.",
   ],
   keyNumbers: [
@@ -59,7 +59,7 @@ export const SNEASER_EXECUTION_SUMMARY = {
     {
       step: "01 // ORGANIC DISTRIBUTION ENGINE",
       heading: "16 Lakh (1.6M) Reach from 10 Posts",
-      body: "Engineered high-retention short-form Reels (@sneaser_2.0) that hit 2M and 1M organic views, converting viral attention into 41,280 storefront sessions in 15 days.",
+      body: "Engineered high-retention short-form Reels that hit 2M and 1M organic views, converting viral attention into 41,280 storefront sessions in 15 days.",
     },
     {
       step: "02 // STOREFRONT & 70% MARGIN ARCHITECTURE",
@@ -84,14 +84,14 @@ export const PROOF_IMAGES: ProofImageItem[] = [
     id: "proof-gmv-219m",
     code: "PROOF-01 // 15-DAY GROSS SURGE",
     title: "₹2.19M (₹21.9 Lakh) Gross Storefront Sales",
-    subtitle: "Shopify Admin • SNEASER 2.0 (1 Apr – 15 Apr 2024)",
+    subtitle: "Shopify Admin • D2C Footwear Blitz (1 Apr – 15 Apr 2024)",
     dateLabel: "01 APR – 15 APR 2024",
     primaryMetric: "₹2.19M GMV",
     secondaryMetric: "1,180 Orders • 41.28K Sessions",
     imageUrl: "/proof/proof-01-gmv-219m.jpg",
     aspectHint: "portrait",
     caption:
-      "15-day viral explosion showing ₹2.19M in gross order volume (+117.9K% surge) and 41,280 storefront sessions.",
+      "15-day viral explosion showing ₹2.19M in gross order volume (+117.9K% surge) and 41,280 storefront sessions (store logo & name blurred).",
     technicalNote:
       "Orders were injected via 1-Click COD API form, which bypasses Shopify's multi-step checkout funnel tracker.",
   },
@@ -123,13 +123,13 @@ export const PROOF_IMAGES: ProofImageItem[] = [
     caption:
       "Single-day storefront velocity on April 11, 2024: ₹4,73,020 in gross sales, 9,650 sessions, 251 orders, and 103 concurrent live visitors.",
     technicalNote:
-      "Captured live at 7:03 PM during peak evening reel traffic.",
+      "Captured live at 7:03 PM during peak evening reel traffic (store logo & name blurred).",
   },
   {
     id: "proof-reach-16l",
     code: "PROOF-04 // ORGANIC VIRAL DISTRIBUTION",
     title: "16 Lakh (1.6M) Accounts Reached in 30 Days",
-    subtitle: "Instagram Professional Dashboard • @sneaser_2.0",
+    subtitle: "Instagram Professional Dashboard • Store Brand Redacted",
     dateLabel: "30-DAY WINDOW",
     primaryMetric: "16L Reach",
     secondaryMetric: "Only 10 Posts • 3,014 Followers",
@@ -138,7 +138,7 @@ export const PROOF_IMAGES: ProofImageItem[] = [
     caption:
       "Built with just 10 posts and 0 following—reaching 16 Lakh (1.6 Million) accounts in 30 days through viral Reels (2M & 1M views).",
     technicalNote:
-      "Organic short-form distribution engine driving traffic directly to sneaser.shop.",
+      "Handle, logo, and domain blurred to keep the closed storefront identity private.",
   },
   {
     id: "proof-ramp-726k",
