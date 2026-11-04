@@ -41,7 +41,7 @@ export default function CommercialProofSection() {
       {/* Section Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-[11px] font-semibold text-noir-ochre tracking-widest uppercase">
-          {"//"} VERIFIED PAST EXECUTION &amp; PROOF OF DEEDS (6 ARCHIVED PROOFS)
+          {"//"} PAST DEED &amp; PROOF ARCHIVE (6 VERIFIED SCREENSHOTS)
         </span>
         <span className="inline-flex items-center space-x-1.5 text-[10px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-widest uppercase">
           <ShieldCheck size={11} />
@@ -62,7 +62,7 @@ export default function CommercialProofSection() {
             </h2>
             <span className="inline-flex items-center space-x-1 text-[10px] px-2.5 py-1 bg-noir-bone text-noir-bg font-bold tracking-widest uppercase">
               <TrendingUp size={11} />
-              <span>₹5L REALIZED • ₹2L NET PROFIT</span>
+              <span>₹5L REAL REVENUE • ₹2L ACTUAL PROFIT</span>
             </span>
           </div>
           <p className="text-xs sm:text-sm font-semibold text-noir-bone/90 leading-relaxed pt-1">
@@ -112,7 +112,7 @@ export default function CommercialProofSection() {
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
-              HOW IT WAS EXECUTED &amp; WHY I SHUT IT DOWN IN 30 DAYS
+              WHAT I ACTUALLY DID (@JORDANBOWN + INDIAN YOUTUBERS + IG TREND)
             </span>
             <button
               type="button"
@@ -149,7 +149,7 @@ export default function CommercialProofSection() {
         <div className="space-y-3 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-[10px] font-bold text-noir-bone tracking-widest uppercase">
-              VERIFIED SCREENSHOT ARCHIVE (CLICK ANY PROOF TO ENLARGE)
+              SCREENSHOT ARCHIVE (CLICK ANY IMAGE TO ENLARGE)
             </div>
             <div className="text-[10px] text-noir-dim">
               Showing 6 curated high-weight proofs
@@ -216,16 +216,18 @@ export default function CommercialProofSection() {
           />
           <div>
             <span className="font-bold text-noir-bone">
-              Accounting &amp; Shutdown Disclosure:{" "}
+              Full Honesty Note:{" "}
             </span>
-            Gross dashboard metrics (₹2.19M / ₹21.9 Lakh) reflect total order
-            demand placed during the April 2024 viral spike. Actual fulfilled
-            revenue realized before shutting down the store to protect my
-            mother&apos;s bank accounts was{" "}
-            <strong className="text-noir-bone">₹5,00,000 (₹5 Lakh)</strong>,
-            generating{" "}
+            I did not invent a custom methodology for this store—I followed{" "}
+            <strong className="text-noir-bone">@JordanBown</strong> on YouTube,
+            Indian dropshipping YouTubers, and what was trending on Instagram.
+            While the dashboard spiked to ₹21.9 Lakh in gross orders placed,
+            the real fulfilled revenue before I closed the store (out of fear
+            for my mom&apos;s bank accounts) was{" "}
+            <strong className="text-noir-bone">₹5 Lakh</strong>, and the actual
+            net profit was{" "}
             <strong className="text-noir-bone">
-              ₹2,15,016 (~₹2 Lakh) in net profit
+              ₹2,15,016 (~₹2 Lakh)
             </strong>
             .
           </div>
