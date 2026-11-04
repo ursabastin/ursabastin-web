@@ -5,11 +5,30 @@ import React, { useEffect, useRef, useState } from "react";
 type Vec3 = [number, number, number];
 type Edge = [number, number];
 
-// Rotate a 3D point around X, Y, Z axes
+interface GeometryData {
+  vertices: Vec3[];
+  edges: Edge[];
+  accentVertices?: number;
+}
+
+interface SpawnedObject {
+  id: number;
+  side: "left" | "right";
+  topVh: number;
+  sideOffsetPx: number;
+  scale: number;
+  rotSpeedX: number;
+  rotSpeedY: number;
+  rotSpeedZ: number;
+  initAx: number;
+  initAy: number;
+  initAz: number;
+  geometry: GeometryData;
+}
+
 function rotate3D(p: Vec3, ax: number, ay: number, az: number): Vec3 {
   let [x, y, z] = p;
 
-  // Rotate X
   const cosX = Math.cos(ax);
   const sinX = Math.sin(ax);
   const y1 = y * cosX - z * sinX;
@@ -17,7 +36,6 @@ function rotate3D(p: Vec3, ax: number, ay: number, az: number): Vec3 {
   y = y1;
   z = z1;
 
-  // Rotate Y
   const cosY = Math.cos(ay);
   const sinY = Math.sin(ay);
   const x2 = x * cosY + z * sinY;
@@ -25,7 +43,6 @@ function rotate3D(p: Vec3, ax: number, ay: number, az: number): Vec3 {
   x = x2;
   z = z2;
 
-  // Rotate Z
   const cosZ = Math.cos(az);
   const sinZ = Math.sin(az);
   const x3 = x * cosZ - y * sinZ;
@@ -34,14 +51,13 @@ function rotate3D(p: Vec3, ax: number, ay: number, az: number): Vec3 {
   return [x3, y3, z];
 }
 
-// Perspective projection from 3D to 2D canvas coordinates
 function project(
   p: Vec3,
   width: number,
   height: number,
   scale: number,
   fov = 4.2
-): { x: number; y: number; z: number; factor: number } {
+) {
   const [x, y, z] = p;
   const distance = fov - z;
   const factor = (scale * fov) / Math.max(distance, 1.2);
@@ -49,129 +65,252 @@ function project(
     x: width / 2 + x * factor,
     y: height / 2 + y * factor,
     z,
-    factor,
   };
 }
 
-// Build Left Artifact Geometry: Nested Icosahedron + Inner Octahedron Core
-function createLeftGeometry(): { vertices: Vec3[]; edges: Edge[]; coreCount: number } {
+// 1. Icosahedron
+function createIcosahedron(): GeometryData {
   const phi = (1 + Math.sqrt(5)) / 2;
   const norm = Math.sqrt(1 + phi * phi);
   const a = 1 / norm;
   const b = phi / norm;
 
-  const icoVertices: Vec3[] = [
-    [-a, b, 0],
-    [a, b, 0],
-    [-a, -b, 0],
-    [a, -b, 0],
-    [0, -a, b],
-    [0, a, b],
-    [0, -a, -b],
-    [0, a, -b],
-    [b, 0, -a],
-    [b, 0, a],
-    [-b, 0, -a],
-    [-b, 0, a],
+  const vertices: Vec3[] = [
+    [-a, b, 0], [a, b, 0], [-a, -b, 0], [a, -b, 0],
+    [0, -a, b], [0, a, b], [0, -a, -b], [0, a, -b],
+    [b, 0, -a], [b, 0, a], [-b, 0, -a], [-b, 0, a],
   ];
-
-  // Inner suspended Octahedron core
-  const c = 0.52;
-  const coreVertices: Vec3[] = [
-    [c, 0, 0],
-    [-c, 0, 0],
-    [0, c, 0],
-    [0, -c, 0],
-    [0, 0, c],
-    [0, 0, -c],
-  ];
-
-  const vertices: Vec3[] = [...coreVertices, ...icoVertices];
   const edges: Edge[] = [];
-
-  // Octahedron core edges
-  const coreEdges: Edge[] = [
-    [0, 2], [0, 3], [0, 4], [0, 5],
-    [1, 2], [1, 3], [1, 4], [1, 5],
-    [2, 4], [4, 3], [3, 5], [5, 2],
-  ];
-  edges.push(...coreEdges);
-
-  // Icosahedron outer edges (connect vertices with distance ~ 2*a)
-  const offset = coreVertices.length;
-  for (let i = 0; i < icoVertices.length; i++) {
-    for (let j = i + 1; j < icoVertices.length; j++) {
-      const dx = icoVertices[i][0] - icoVertices[j][0];
-      const dy = icoVertices[i][1] - icoVertices[j][1];
-      const dz = icoVertices[i][2] - icoVertices[j][2];
-      const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-      if (dist < 1.15) {
-        edges.push([offset + i, offset + j]);
+  for (let i = 0; i < vertices.length; i++) {
+    for (let j = i + 1; j < vertices.length; j++) {
+      const dx = vertices[i][0] - vertices[j][0];
+      const dy = vertices[i][1] - vertices[j][1];
+      const dz = vertices[i][2] - vertices[j][2];
+      if (Math.sqrt(dx * dx + dy * dy + dz * dz) < 1.15) {
+        edges.push([i, j]);
       }
     }
   }
-
-  return { vertices, edges, coreCount: coreVertices.length };
+  return { vertices, edges, accentVertices: 4 };
 }
 
-// Build Right Artifact Geometry: 4D-to-3D Tesseract (Nested Hypercube Projection)
-function createRightGeometry(): { vertices: Vec3[]; edges: Edge[]; coreCount: number } {
+// 2. 4D Tesseract (Nested Hypercube)
+function createTesseract(): GeometryData {
   const inner = 0.45;
   const outer = 0.92;
   const vertices: Vec3[] = [];
 
-  // First 8: Inner cube
-  for (const x of [-inner, inner]) {
-    for (const y of [-inner, inner]) {
-      for (const z of [-inner, inner]) {
-        vertices.push([x, y, z]);
-      }
-    }
-  }
-
-  // Next 8: Outer cube
-  for (const x of [-outer, outer]) {
-    for (const y of [-outer, outer]) {
-      for (const z of [-outer, outer]) {
-        vertices.push([x, y, z]);
+  for (const r of [inner, outer]) {
+    for (const x of [-r, r]) {
+      for (const y of [-r, r]) {
+        for (const z of [-r, r]) {
+          vertices.push([x, y, z]);
+        }
       }
     }
   }
 
   const edges: Edge[] = [];
-
-  // Cube edges helper
-  const addCubeEdges = (offset: number) => {
+  const addCube = (offset: number) => {
     for (let i = 0; i < 8; i++) {
       for (let j = i + 1; j < 8; j++) {
-        // Connect if they differ in exactly 1 coordinate
-        const diff = (i ^ j);
+        const diff = i ^ j;
         if (diff === 1 || diff === 2 || diff === 4) {
           edges.push([offset + i, offset + j]);
         }
       }
     }
   };
+  addCube(0);
+  addCube(8);
+  for (let i = 0; i < 8; i++) edges.push([i, i + 8]);
 
-  addCubeEdges(0);
-  addCubeEdges(8);
+  return { vertices, edges, accentVertices: 8 };
+}
 
-  // Dimensional struts connecting inner cube to outer cube
-  for (let i = 0; i < 8; i++) {
-    edges.push([i, i + 8]);
+// 3. Merkaba (Star Tetrahedron — Two Interlocking Tetrahedra)
+function createMerkaba(): GeometryData {
+  const s = 0.72;
+  // Tetrahedron A
+  const tetA: Vec3[] = [
+    [s, s, s],
+    [s, -s, -s],
+    [-s, s, -s],
+    [-s, -s, s],
+  ];
+  // Tetrahedron B (Inverted)
+  const tetB: Vec3[] = [
+    [-s, -s, -s],
+    [-s, s, s],
+    [s, -s, s],
+    [s, s, -s],
+  ];
+
+  const vertices: Vec3[] = [...tetA, ...tetB];
+  const edges: Edge[] = [
+    // Tet A
+    [0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3],
+    // Tet B
+    [4, 5], [4, 6], [4, 7], [5, 6], [5, 7], [6, 7],
+  ];
+  return { vertices, edges, accentVertices: 4 };
+}
+
+// 4. Nested Dual Octahedron
+function createDualOctahedron(): GeometryData {
+  const r1 = 1.05;
+  const r2 = 0.52;
+  const vertices: Vec3[] = [
+    // Inner
+    [r2, 0, 0], [-r2, 0, 0], [0, r2, 0], [0, -r2, 0], [0, 0, r2], [0, 0, -r2],
+    // Outer
+    [r1, 0, 0], [-r1, 0, 0], [0, r1, 0], [0, -r1, 0], [0, 0, r1], [0, 0, -r1],
+  ];
+  const octEdges = (o: number): Edge[] => [
+    [o + 0, o + 2], [o + 0, o + 3], [o + 0, o + 4], [o + 0, o + 5],
+    [o + 1, o + 2], [o + 1, o + 3], [o + 1, o + 4], [o + 1, o + 5],
+    [o + 2, o + 4], [o + 4, o + 3], [o + 3, o + 5], [o + 5, o + 2],
+  ];
+  const edges: Edge[] = [
+    ...octEdges(0),
+    ...octEdges(6),
+    [0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11],
+  ];
+  return { vertices, edges, accentVertices: 6 };
+}
+
+// 5. Hexagonal Bipyramid Monolith
+function createHexBipyramid(): GeometryData {
+  const vertices: Vec3[] = [
+    [0, 1.15, 0],  // Top apex
+    [0, -1.15, 0], // Bottom apex
+  ];
+  const ringCount = 6;
+  const radius = 0.82;
+  for (let i = 0; i < ringCount; i++) {
+    const angle = (i / ringCount) * Math.PI * 2;
+    vertices.push([Math.cos(angle) * radius, 0, Math.sin(angle) * radius]);
+  }
+  const edges: Edge[] = [[0, 1]]; // Central spine
+  for (let i = 0; i < ringCount; i++) {
+    const curr = 2 + i;
+    const next = 2 + ((i + 1) % ringCount);
+    edges.push([curr, next]); // Equator ring
+    edges.push([0, curr]);    // Top apex struts
+    edges.push([1, curr]);    // Bottom apex struts
+  }
+  return { vertices, edges, accentVertices: 2 };
+}
+
+// 6. 3D Torus / Spatial Ring Lattice
+function createTorusLattice(): GeometryData {
+  const vertices: Vec3[] = [];
+  const edges: Edge[] = [];
+  const majorSegs = 10;
+  const minorSegs = 6;
+  const R = 0.72;
+  const r = 0.32;
+
+  for (let i = 0; i < majorSegs; i++) {
+    const u = (i / majorSegs) * Math.PI * 2;
+    for (let j = 0; j < minorSegs; j++) {
+      const v = (j / minorSegs) * Math.PI * 2;
+      const x = (R + r * Math.cos(v)) * Math.cos(u);
+      const y = (R + r * Math.cos(v)) * Math.sin(u);
+      const z = r * Math.sin(v);
+      vertices.push([x, y, z]);
+    }
   }
 
-  return { vertices, edges, coreCount: 8 };
+  for (let i = 0; i < majorSegs; i++) {
+    const nextI = (i + 1) % majorSegs;
+    for (let j = 0; j < minorSegs; j++) {
+      const nextJ = (j + 1) % minorSegs;
+      const curr = i * minorSegs + j;
+      edges.push([curr, i * minorSegs + nextJ]);
+      edges.push([curr, nextI * minorSegs + j]);
+    }
+  }
+
+  return { vertices, edges, accentVertices: 12 };
 }
 
 export default function DesktopSideline3D() {
-  const leftCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const rightCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [telemetryAngle, setTelemetryAngle] = useState("000.0°");
+  const [objects, setObjects] = useState<SpawnedObject[]>([]);
+  const canvasRefs = useRef<Record<number, HTMLCanvasElement | null>>({});
+
+  // On mount (every page refresh), randomize shapes, positions, scales, and spin vectors
+  useEffect(() => {
+    const generators = [
+      createIcosahedron,
+      createTesseract,
+      createMerkaba,
+      createDualOctahedron,
+      createHexBipyramid,
+      createTorusLattice,
+    ];
+
+    // Shuffle geometry generators using Fisher-Yates
+    const shuffled = [...generators];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    // Generate 2 random vertical slots per side so they never overlap but change on every refresh
+    const leftSlots = [
+      10 + Math.random() * 26, // Upper-left zone (10% - 36% vh)
+      52 + Math.random() * 28, // Lower-left zone (52% - 80% vh)
+    ];
+    const rightSlots = [
+      12 + Math.random() * 26, // Upper-right zone (12% - 38% vh)
+      50 + Math.random() * 30, // Lower-right zone (50% - 80% vh)
+    ];
+
+    const spawned: SpawnedObject[] = [];
+    let idx = 0;
+
+    for (const topVh of leftSlots) {
+      spawned.push({
+        id: idx,
+        side: "left",
+        topVh,
+        sideOffsetPx: Math.floor(12 + Math.random() * 68),
+        scale: 52 + Math.random() * 22,
+        rotSpeedX: (Math.random() * 0.6 + 0.35) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedY: (Math.random() * 0.8 + 0.45) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedZ: (Math.random() * 0.4 + 0.2) * (Math.random() > 0.5 ? 1 : -1),
+        initAx: Math.random() * Math.PI * 2,
+        initAy: Math.random() * Math.PI * 2,
+        initAz: Math.random() * Math.PI * 2,
+        geometry: shuffled[idx % shuffled.length](),
+      });
+      idx++;
+    }
+
+    for (const topVh of rightSlots) {
+      spawned.push({
+        id: idx,
+        side: "right",
+        topVh,
+        sideOffsetPx: Math.floor(12 + Math.random() * 68),
+        scale: 52 + Math.random() * 22,
+        rotSpeedX: (Math.random() * 0.6 + 0.35) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedY: (Math.random() * 0.8 + 0.45) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedZ: (Math.random() * 0.4 + 0.2) * (Math.random() > 0.5 ? 1 : -1),
+        initAx: Math.random() * Math.PI * 2,
+        initAy: Math.random() * Math.PI * 2,
+        initAz: Math.random() * Math.PI * 2,
+        geometry: shuffled[idx % shuffled.length](),
+      });
+      idx++;
+    }
+
+    setObjects(spawned);
+  }, []);
 
   useEffect(() => {
-    const leftGeo = createLeftGeometry();
-    const rightGeo = createRightGeometry();
+    if (objects.length === 0) return;
 
     let animId = 0;
     let time = 0;
@@ -182,8 +321,8 @@ export default function DesktopSideline3D() {
     let scrollOffset = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
-      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 1.4;
-      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 1.4;
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 1.2;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 1.2;
     };
 
     const handleScroll = () => {
@@ -193,150 +332,87 @@ export default function DesktopSideline3D() {
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    const renderArtifact = (
-      canvas: HTMLCanvasElement | null,
-      geo: { vertices: Vec3[]; edges: Edge[]; coreCount: number },
-      ax: number,
-      ay: number,
-      az: number,
-      invertRing: boolean
-    ) => {
+    const drawObject = (obj: SpawnedObject) => {
+      const canvas = canvasRefs.current[obj.id];
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = 200;
-      const height = 240;
+      const size = 210;
 
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
+      if (canvas.width !== size * dpr || canvas.height !== size * dpr) {
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
         ctx.scale(dpr, dpr);
       } else {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, size, size);
 
-      // Subtle architectural crosshairs
-      ctx.strokeStyle = "rgba(24, 24, 22, 0.08)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(width / 2, 16);
-      ctx.lineTo(width / 2, height - 16);
-      ctx.moveTo(16, height / 2);
-      ctx.lineTo(width - 16, height / 2);
-      ctx.stroke();
+      const ax =
+        obj.initAx + time * obj.rotSpeedX + smoothMouseY + scrollOffset;
+      const ay =
+        obj.initAy + time * obj.rotSpeedY + smoothMouseX + scrollOffset * 0.7;
+      const az = obj.initAz + time * obj.rotSpeedZ;
 
-      // Outer orbital threshold ring in 3D
-      ctx.beginPath();
-      const ringSegments = 48;
-      for (let i = 0; i <= ringSegments; i++) {
-        const theta = (i / ringSegments) * Math.PI * 2;
-        const rx = Math.cos(theta) * 1.15;
-        const ry = Math.sin(theta) * 1.15;
-        const rz = 0;
-        const rotated = rotate3D(
-          [rx, ry, rz],
-          invertRing ? ax * 0.6 + 0.8 : -ax * 0.6 + 1.1,
-          ay * 0.7,
-          az * 0.5
-        );
-        const proj = project(rotated, width, height, 68);
-        if (i === 0) ctx.moveTo(proj.x, proj.y);
-        else ctx.lineTo(proj.x, proj.y);
-      }
-      ctx.strokeStyle = "rgba(154, 107, 16, 0.28)";
-      ctx.setLineDash([3, 4]);
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Rotate & project all vertices
-      const projected = geo.vertices.map((v, idx) => {
-        // Core spins counter to outer shell for depth
-        const isCore = idx < geo.coreCount;
-        const r = isCore
-          ? rotate3D(v, -ax * 1.35, -ay * 1.25, az * 0.9)
-          : rotate3D(v, ax, ay, az);
-        return { ...project(r, width, height, 68), isCore };
+      const projected = obj.geometry.vertices.map((v, i) => {
+        const isAccent = i < (obj.geometry.accentVertices || 0);
+        const r = rotate3D(v, ax, ay, az);
+        return { ...project(r, size, size, obj.scale), isAccent };
       });
 
-      // Sort edges back-to-front by average Z
-      const sortedEdges = geo.edges
+      const sortedEdges = obj.geometry.edges
         .map(([i, j]) => ({
           i,
           j,
           zAvg: (projected[i].z + projected[j].z) / 2,
-          isCoreEdge: i < geo.coreCount && j < geo.coreCount,
-          isStrut:
-            (i < geo.coreCount && j >= geo.coreCount) ||
-            (j < geo.coreCount && i >= geo.coreCount),
+          isAccentEdge:
+            projected[i].isAccent && projected[j].isAccent,
         }))
         .sort((a, b) => a.zAvg - b.zAvg);
 
-      // Draw edges
       for (const edge of sortedEdges) {
         const p1 = projected[edge.i];
         const p2 = projected[edge.j];
-        const depthAlpha = Math.max(0.18, Math.min(0.92, (edge.zAvg + 1.2) / 2.2));
+        const depthAlpha = Math.max(
+          0.16,
+          Math.min(0.88, (edge.zAvg + 1.2) / 2.2)
+        );
 
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
 
-        if (edge.isCoreEdge) {
-          ctx.strokeStyle = `rgba(154, 107, 16, ${depthAlpha * 0.95})`;
-          ctx.lineWidth = 1.35;
-        } else if (edge.isStrut) {
-          ctx.strokeStyle = `rgba(154, 107, 16, ${depthAlpha * 0.45})`;
-          ctx.lineWidth = 0.85;
+        if (edge.isAccentEdge) {
+          ctx.strokeStyle = `rgba(154, 107, 16, ${depthAlpha * 0.9})`;
+          ctx.lineWidth = 1.3;
         } else {
-          ctx.strokeStyle = `rgba(24, 24, 22, ${depthAlpha * 0.85})`;
-          ctx.lineWidth = depthAlpha > 0.55 ? 1.25 : 0.8;
+          ctx.strokeStyle = `rgba(24, 24, 22, ${depthAlpha * 0.8})`;
+          ctx.lineWidth = depthAlpha > 0.5 ? 1.15 : 0.75;
         }
         ctx.stroke();
       }
 
-      // Draw vertices
       for (const pt of projected) {
-        const depthAlpha = Math.max(0.25, Math.min(1, (pt.z + 1.2) / 2.2));
-        const radius = pt.isCore ? 2.2 : 1.7;
-
+        const depthAlpha = Math.max(0.25, Math.min(0.95, (pt.z + 1.2) / 2.2));
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = pt.isCore
+        ctx.arc(pt.x, pt.y, pt.isAccent ? 2.1 : 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = pt.isAccent
           ? `rgba(154, 107, 16, ${depthAlpha})`
           : `rgba(24, 24, 22, ${depthAlpha})`;
         ctx.fill();
       }
     };
 
-    let frameCounter = 0;
     const animate = () => {
       time += 0.008;
       smoothMouseX += (targetMouseX - smoothMouseX) * 0.06;
       smoothMouseY += (targetMouseY - smoothMouseY) * 0.06;
 
-      const ax = time * 0.7 + smoothMouseY + scrollOffset;
-      const ay = time * 1.0 + smoothMouseX + scrollOffset * 0.7;
-      const az = time * 0.4;
-
-      renderArtifact(leftCanvasRef.current, leftGeo, ax, ay, az, false);
-      renderArtifact(
-        rightCanvasRef.current,
-        rightGeo,
-        -ax * 0.85 + 0.5,
-        ay * 0.9 + 0.4,
-        -az * 0.7,
-        true
-      );
-
-      frameCounter++;
-      if (frameCounter % 12 === 0) {
-        const deg = (((ay * 180) / Math.PI) % 360 + 360) % 360;
-        setTelemetryAngle(`${deg.toFixed(1).padStart(5, "0")}°`);
+      for (const obj of objects) {
+        drawObject(obj);
       }
 
       animId = requestAnimationFrame(animate);
@@ -348,71 +424,34 @@ export default function DesktopSideline3D() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [objects]);
 
   return (
-    <>
-      {/* LEFT DESKTOP SIDELINE 3D ARTIFACT (Hidden on mobile/phone) */}
-      <aside
-        aria-hidden="true"
-        className="hidden lg:flex fixed left-3 xl:left-6 2xl:left-12 top-1/2 -translate-y-1/2 z-10 flex-col items-center pointer-events-none select-none"
-      >
-        <div className="text-[9px] text-noir-dim tracking-[0.25em] uppercase mb-2 flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-noir-ochre/80" />
-          <span>SEALED GEOMETRY {"//"} I</span>
-        </div>
-
-        <div className="relative border border-noir-border/80 bg-noir-surface/40 backdrop-blur-[2px] p-1">
-          {/* Corner ticks */}
-          <span className="absolute -top-1 -left-1 w-2 h-2 border-t border-l border-noir-bone" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 border-t border-r border-noir-bone" />
-          <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b border-l border-noir-bone" />
-          <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b border-r border-noir-bone" />
-
+    <div
+      aria-hidden="true"
+      className="hidden lg:block fixed inset-0 pointer-events-none select-none z-0 overflow-hidden"
+    >
+      {objects.map((obj) => (
+        <div
+          key={obj.id}
+          style={{
+            top: `${obj.topVh}vh`,
+            ...(obj.side === "left"
+              ? { left: `${obj.sideOffsetPx}px` }
+              : { right: `${obj.sideOffsetPx}px` }),
+          }}
+          className="absolute transition-opacity duration-500"
+        >
           <canvas
-            ref={leftCanvasRef}
-            width={200}
-            height={240}
-            className="w-[140px] h-[168px] xl:w-[180px] xl:h-[216px] 2xl:w-[200px] 2xl:h-[240px]"
+            ref={(el) => {
+              canvasRefs.current[obj.id] = el;
+            }}
+            width={210}
+            height={210}
+            className="w-[155px] h-[155px] xl:w-[195px] xl:h-[195px] 2xl:w-[210px] 2xl:h-[210px]"
           />
         </div>
-
-        <div className="mt-2 w-full flex items-center justify-between text-[9px] text-noir-dim tracking-widest px-1">
-          <span>ICOSAHEDRON CORE</span>
-          <span className="text-noir-ochre tabular-nums">{telemetryAngle}</span>
-        </div>
-      </aside>
-
-      {/* RIGHT DESKTOP SIDELINE 3D ARTIFACT (Hidden on mobile/phone) */}
-      <aside
-        aria-hidden="true"
-        className="hidden lg:flex fixed right-3 xl:right-6 2xl:right-12 top-1/2 -translate-y-1/2 z-10 flex-col items-center pointer-events-none select-none"
-      >
-        <div className="text-[9px] text-noir-dim tracking-[0.25em] uppercase mb-2 flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-noir-ochre/80" />
-          <span>SPATIAL FOLD {"//"} II</span>
-        </div>
-
-        <div className="relative border border-noir-border/80 bg-noir-surface/40 backdrop-blur-[2px] p-1">
-          {/* Corner ticks */}
-          <span className="absolute -top-1 -left-1 w-2 h-2 border-t border-l border-noir-bone" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 border-t border-r border-noir-bone" />
-          <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b border-l border-noir-bone" />
-          <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b border-r border-noir-bone" />
-
-          <canvas
-            ref={rightCanvasRef}
-            width={200}
-            height={240}
-            className="w-[140px] h-[168px] xl:w-[180px] xl:h-[216px] 2xl:w-[200px] 2xl:h-[240px]"
-          />
-        </div>
-
-        <div className="mt-2 w-full flex items-center justify-between text-[9px] text-noir-dim tracking-widest px-1">
-          <span>4D TESSERACT</span>
-          <span className="text-noir-ochre">LOCKED</span>
-        </div>
-      </aside>
-    </>
+      ))}
+    </div>
   );
 }
