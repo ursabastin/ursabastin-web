@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 const CIPHER_POOL = ["▓", "▒", "░", "█", "◆", "◊", "Δ", "⌁", "§", "¤", "✕"];
 
 interface CipherTitleProps {
-  /** Pattern where '*' is replaced by live animated cipher blocks and other chars stay fixed */
+  /** Pattern where '*' is replaced by live animated cipher blocks on desktop and normal masked text on mobile */
   pattern: string;
   className?: string;
 }
@@ -35,33 +35,59 @@ export default function CipherTitle({
     return () => clearInterval(timer);
   }, [pattern, isHovered]);
 
+  // Group characters by word so words never break in the middle on any screen size
+  const words = pattern.split(" ");
+  let charCursor = 0;
+
   return (
-    <span
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      title="Project name encrypted prior to formal IP ownership"
-      className={`inline-flex items-center flex-wrap gap-0.5 cursor-crosshair select-none ${className}`}
-    >
-      {pattern.split("").map((ch, idx) => {
-        if (ch === " ") {
-          return <span key={idx} className="inline-block w-2.5 sm:w-3.5" />;
-        }
-        if (ch === "*") {
+    <>
+      {/* Mobile (< 640px): Clean normal masked title so mobile headers never deform */}
+      <span
+        className={`sm:hidden font-display font-bold text-noir-bone tracking-wider ${className}`}
+      >
+        {pattern}
+      </span>
+
+      {/* Desktop (>= 640px): Interactive animated cipher blocks grouped by word */}
+      <span
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        title="Project name encrypted prior to formal IP ownership"
+        className={`hidden sm:inline-flex items-center flex-wrap gap-x-3 gap-y-1.5 cursor-crosshair select-none ${className}`}
+      >
+        {words.map((word, wIdx) => {
+          const wordStartIndex = charCursor;
+          charCursor += word.length + 1; // +1 for the space
           return (
             <span
-              key={idx}
-              className="inline-flex items-center justify-center w-[1.15em] h-[1.25em] bg-noir-bone text-noir-bg font-mono text-[0.75em] font-bold leading-none mx-[1px] shadow-[2px_2px_0px_#9A6B10] transition-transform duration-150 hover:-translate-y-0.5"
+              key={wIdx}
+              className="inline-flex items-center whitespace-nowrap gap-0.5"
             >
-              {glyphs[idx]}
+              {word.split("").map((ch, cIdx) => {
+                const globalIdx = wordStartIndex + cIdx;
+                if (ch === "*") {
+                  return (
+                    <span
+                      key={cIdx}
+                      className="inline-flex items-center justify-center w-[1.1em] h-[1.2em] bg-noir-bone text-noir-bg font-mono text-[0.72em] font-bold leading-none mx-[1px] shadow-[2px_2px_0px_#9A6B10] transition-transform duration-150 hover:-translate-y-0.5"
+                    >
+                      {glyphs[globalIdx]}
+                    </span>
+                  );
+                }
+                return (
+                  <span
+                    key={cIdx}
+                    className="font-display font-bold text-noir-bone"
+                  >
+                    {ch}
+                  </span>
+                );
+              })}
             </span>
           );
-        }
-        return (
-          <span key={idx} className="font-display font-bold text-noir-bone">
-            {ch}
-          </span>
-        );
-      })}
-    </span>
+        })}
+      </span>
+    </>
   );
 }

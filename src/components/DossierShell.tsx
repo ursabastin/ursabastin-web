@@ -170,7 +170,7 @@ export default function DossierShell({ children }: DossierShellProps) {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-noir-bg text-noir-bone font-mono flex flex-col justify-between selection:bg-noir-bone selection:text-noir-bg">
+    <div className="relative min-h-screen w-full bg-noir-bg text-noir-bone font-mono flex flex-col justify-between selection:bg-noir-bone selection:text-noir-bg overflow-x-hidden">
       {/* Subtle Light Paper Grid & Texture */}
       <div className="fixed inset-0 bg-noir-grid pointer-events-none z-0" />
       <div className="fixed inset-0 noir-grain pointer-events-none z-0" />
@@ -179,16 +179,16 @@ export default function DossierShell({ children }: DossierShellProps) {
       <DesktopSideline3D />
 
       {/* Main Frame */}
-      <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-6 pt-8 sm:pt-12 pb-16 flex-1 flex flex-col">
+      <div className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-12 pb-14 sm:pb-16 flex-1 flex flex-col">
         {/* Top Bar */}
-        <header className="pb-6 border-b border-noir-border">
-          <div className="flex items-center justify-between gap-4">
+        <header className="pb-5 sm:pb-6 border-b border-noir-border">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
             <Link
               href="/"
               onClick={() => playTick(380, 0.04)}
-              className="group inline-flex items-center space-x-3 focus:outline-none"
+              className="group inline-flex items-center space-x-2.5 sm:space-x-3 min-w-0 focus:outline-none"
             >
-              <div className="relative w-8 h-8 rounded-sm overflow-hidden border border-noir-border group-hover:border-noir-bone transition-colors bg-noir-surface">
+              <div className="relative w-8 h-8 shrink-0 rounded-sm overflow-hidden border border-noir-border group-hover:border-noir-bone transition-colors bg-noir-surface">
                 <Image
                   src="/ursabastin-pfp.png"
                   alt="Ursabastin Logo"
@@ -197,23 +197,23 @@ export default function DossierShell({ children }: DossierShellProps) {
                   className="object-cover"
                 />
               </div>
-              <div className="flex flex-col">
-                <div className="flex items-baseline gap-2">
+              <div className="flex flex-col min-w-0">
+                <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
                   <span className="font-display font-bold text-sm leading-none tracking-widest text-noir-bone group-hover:text-noir-ochre transition-colors">
                     URSABASTIN
                   </span>
-                  <span className="font-mono text-[10px] leading-none tracking-wider text-noir-ash font-normal">
+                  <span className="font-mono text-[10px] leading-none tracking-wider text-noir-ash font-normal whitespace-nowrap">
                     also sabios
                   </span>
                 </div>
-                <span className="text-[10px] text-noir-dim tracking-wider mt-1">
+                <span className="text-[9px] sm:text-[10px] text-noir-dim tracking-wider mt-1 truncate">
                   HUMAN DIRECTION × AI EXECUTION
                 </span>
               </div>
             </Link>
 
             {/* Telemetry & Audio */}
-            <div className="flex items-center space-x-3 text-[11px] text-noir-ash">
+            <div className="flex items-center space-x-2 sm:space-x-3 text-[11px] text-noir-ash shrink-0">
               <div className="hidden sm:flex items-center space-x-2 px-2.5 py-1 bg-noir-surface border border-noir-border">
                 <span className="w-1.5 h-1.5 rounded-full bg-noir-ochre" />
                 <span className="tracking-wider">IST</span>
@@ -222,9 +222,10 @@ export default function DossierShell({ children }: DossierShellProps) {
               </div>
 
               <button
+                type="button"
                 onClick={toggleAudio}
                 title={audioEnabled ? "Mute Tactile Ticks" : "Enable Tactile Ticks"}
-                className={`px-2 py-1 border text-[10px] tracking-wider flex items-center space-x-1 transition-colors ${
+                className={`px-2.5 py-1.5 sm:px-2 sm:py-1 border text-[10px] tracking-wider flex items-center space-x-1 transition-colors shrink-0 ${
                   audioEnabled
                     ? "bg-noir-surface border-noir-border text-noir-ash hover:border-noir-bone hover:text-noir-bone"
                     : "bg-noir-bg border-noir-border/60 text-noir-dim hover:text-noir-ash"
@@ -239,7 +240,7 @@ export default function DossierShell({ children }: DossierShellProps) {
           {/* Navigation Index */}
           <nav
             aria-label="Primary Navigation"
-            className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px]"
+            className="mt-4 sm:mt-5 flex items-center gap-x-6 gap-y-2 text-[11px]"
           >
             {NAV_ITEMS.map((item) => {
               const active = isRouteActive(item.href);
@@ -249,7 +250,7 @@ export default function DossierShell({ children }: DossierShellProps) {
                   href={item.href}
                   onMouseEnter={() => playTick(280, 0.02)}
                   onClick={() => playTick(420, 0.05)}
-                  className={`inline-flex items-center space-x-1.5 py-0.5 transition-colors ${
+                  className={`inline-flex items-center space-x-1.5 py-1 sm:py-0.5 transition-colors ${
                     active
                       ? "text-noir-bone font-bold border-b-2 border-noir-bone"
                       : "text-noir-ash hover:text-noir-bone"
@@ -264,60 +265,65 @@ export default function DossierShell({ children }: DossierShellProps) {
         </header>
 
         {/* Page Content */}
-        <main className="py-10 flex-1">{children}</main>
+        <main className="py-8 sm:py-10 flex-1">{children}</main>
 
-        {/* Footer (No visible policies link — policies are accessible by direct URL only) */}
-        <footer className="pt-6 border-t border-noir-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-noir-ash">
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Direct Tagged Email Launcher (Opens Gmail Web on Desktop / Mail App on Mobile) */}
-            <a
-              href={`mailto:${TAGGED_RECIPIENT}?subject=${encodeURIComponent(
-                EMAIL_SUBJECT
-              )}&body=${encodeURIComponent(EMAIL_BODY)}`}
-              onClick={handleDirectEmail}
-              title="Open pre-tagged email in Gmail (Desktop) or Mail app (Mobile)"
-              className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-bone text-noir-bg font-bold tracking-wider hover:bg-noir-ochre transition-colors"
-            >
-              <Mail size={12} />
-              <span>DIRECT EMAIL</span>
-              <ArrowUpRight size={11} />
-            </a>
+        {/* Footer */}
+        <footer className="pt-6 border-t border-noir-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 text-[11px] text-noir-ash">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2">
+              {/* Direct Tagged Email Launcher */}
+              <a
+                href={`mailto:${TAGGED_RECIPIENT}?subject=${encodeURIComponent(
+                  EMAIL_SUBJECT
+                )}&body=${encodeURIComponent(EMAIL_BODY)}`}
+                onClick={handleDirectEmail}
+                title="Open pre-tagged email in Gmail (Desktop) or Mail app (Mobile)"
+                className="inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:px-2.5 sm:py-1 bg-noir-bone text-noir-bg font-bold tracking-wider hover:bg-noir-ochre transition-colors whitespace-nowrap"
+              >
+                <Mail size={12} className="shrink-0" />
+                <span>DIRECT EMAIL</span>
+                <ArrowUpRight size={11} className="shrink-0" />
+              </a>
 
-            {/* Quick Copy Button */}
-            <button
-              onClick={handleCopyEmail}
-              title="Copy email address"
-              className="inline-flex items-center space-x-1 px-2 py-1 bg-noir-surface border border-noir-border text-noir-ash hover:text-noir-bone hover:border-noir-bone transition-colors"
-            >
-              {copiedEmail ? (
-                <Check size={11} className="text-noir-ochre" />
-              ) : (
-                <Copy size={11} />
-              )}
-              <span>{copiedEmail ? "COPIED" : DISPLAY_EMAIL}</span>
-            </button>
+              {/* Quick Copy Button */}
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                title="Copy email address"
+                className="inline-flex items-center justify-center space-x-1.5 px-2.5 py-2 sm:px-2 sm:py-1 bg-noir-surface border border-noir-border text-noir-ash hover:text-noir-bone hover:border-noir-bone transition-colors truncate"
+              >
+                {copiedEmail ? (
+                  <Check size={11} className="text-noir-ochre shrink-0" />
+                ) : (
+                  <Copy size={11} className="shrink-0" />
+                )}
+                <span className="truncate">
+                  {copiedEmail ? "COPIED" : DISPLAY_EMAIL}
+                </span>
+              </button>
+            </div>
 
-            <span className="text-noir-dim">/</span>
+            <span className="hidden sm:inline text-noir-dim">/</span>
 
             <a
               href="https://github.com/ursabastin"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playTick(400, 0.04)}
-              className="inline-flex items-center space-x-1 hover:text-noir-bone transition-colors"
+              className="inline-flex items-center justify-center sm:justify-start space-x-1 py-1.5 sm:py-0 border sm:border-0 border-noir-border bg-noir-surface/50 sm:bg-transparent hover:text-noir-bone transition-colors"
             >
               <span>GITHUB</span>
               <ArrowUpRight size={11} />
             </a>
           </div>
 
-          <div className="flex items-center space-x-2 text-[10px] text-noir-dim tracking-wider">
+          <div className="flex items-center justify-center sm:justify-end space-x-2 text-[10px] text-noir-dim tracking-wider pt-1 sm:pt-0">
             <Image
               src="/ursabastin-pfp.png"
               alt="URSABASTIN Logo"
               width={16}
               height={16}
-              className="rounded-sm border border-noir-border"
+              className="rounded-sm border border-noir-border shrink-0"
             />
             <span className="inline-flex items-baseline gap-1.5">
               <span className="text-noir-bone font-semibold">URSABASTIN</span>

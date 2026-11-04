@@ -17,23 +17,23 @@ export const metadata: Metadata = {
 export default function SystemsPage() {
   return (
     <DossierShell>
-      <div className="space-y-12">
+      <div className="space-y-10 sm:space-y-12">
         {/* Header */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-noir-ochre tracking-widest uppercase">
+          <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2">
+            <span className="text-[10px] sm:text-[11px] font-semibold text-noir-ochre tracking-wider sm:tracking-widest uppercase">
               {"//"} 01 — PRODUCTS, EXECUTION PROOF &amp; FUTURE HORIZON
             </span>
             <Link
               href="/"
-              className="inline-flex items-center space-x-1 text-[11px] text-noir-ash hover:text-noir-bone transition-colors"
+              className="inline-flex items-center space-x-1 text-[10px] sm:text-[11px] text-noir-ash hover:text-noir-bone transition-colors shrink-0"
             >
               <ArrowLeft size={12} />
               <span>BACK TO OVERVIEW</span>
             </Link>
           </div>
 
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-noir-bone tracking-tight">
+          <h1 className="font-display text-xl sm:text-3xl font-bold text-noir-bone tracking-tight leading-snug">
             Product Vision by Me. Built 100% by AI. Backed by Real Execution.
           </h1>
           <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
@@ -42,28 +42,28 @@ export default function SystemsPage() {
         </div>
 
         {/* Current Products List */}
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           {SHIPPED_SYSTEMS.map((sys) => {
             const isCipher = sys.name.includes("*");
             return (
               <article
                 key={sys.id}
                 id={sys.id}
-                className="border border-noir-border bg-noir-surface p-5 sm:p-7 space-y-6 scroll-mt-16"
+                className="border border-noir-border bg-noir-surface p-4 sm:p-7 space-y-5 sm:space-y-6 scroll-mt-16"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-noir-border pb-4">
-                  <div className="flex items-center space-x-2.5">
-                    <span className="text-xs text-noir-ochre font-bold">
+                <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-4">
+                  <div className="flex items-center space-x-2.5 min-w-0">
+                    <span className="text-xs text-noir-ochre font-bold shrink-0">
                       {sys.index}
                     </span>
-                    <h2 className="font-display text-lg sm:text-xl font-bold text-noir-bone">
+                    <h2 className="font-display text-base sm:text-xl font-bold text-noir-bone leading-snug">
                       {isCipher ? <CipherTitle pattern={sys.name} /> : sys.name}
                     </h2>
                   </div>
 
-                  <div className="flex items-center space-x-2">
-                    <span className="inline-flex items-center space-x-1 text-[10px] px-2.5 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-semibold tracking-widest">
-                      <Sparkles size={10} />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center space-x-1 text-[9px] sm:text-[10px] px-2 sm:px-2.5 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-semibold tracking-wider sm:tracking-widest whitespace-nowrap">
+                      <Sparkles size={10} className="shrink-0" />
                       <span>{sys.status}</span>
                     </span>
                     {sys.liveUrl && (
@@ -71,7 +71,7 @@ export default function SystemsPage() {
                         href={sys.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center space-x-1 px-2.5 py-0.5 bg-noir-bone text-noir-bg text-[10px] font-bold tracking-wider hover:bg-noir-ochre transition-colors"
+                        className="inline-flex items-center space-x-1 px-2.5 py-0.5 bg-noir-bone text-noir-bg text-[9px] sm:text-[10px] font-bold tracking-wider hover:bg-noir-ochre transition-colors whitespace-nowrap"
                       >
                         <span>LIVE SITE</span>
                         <ArrowUpRight size={11} />
@@ -80,12 +80,12 @@ export default function SystemsPage() {
                   </div>
                 </div>
 
-                <div className="text-xs sm:text-sm font-semibold text-noir-ash">
+                <div className="text-xs sm:text-sm font-semibold text-noir-ash leading-snug">
                   {sys.subtitle}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div className="p-4 bg-noir-bg border border-noir-border space-y-1.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+                  <div className="p-3.5 sm:p-4 bg-noir-bg border border-noir-border space-y-1.5">
                     <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
                       HUMAN DIRECTION (WHAT I ASKED FOR)
                     </div>
@@ -94,7 +94,7 @@ export default function SystemsPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 bg-noir-bg border border-noir-border space-y-1.5">
+                  <div className="p-3.5 sm:p-4 bg-noir-bg border border-noir-border space-y-1.5">
                     <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
                       AI EXECUTION (100% AI-BUILT)
                     </div>
@@ -104,16 +104,17 @@ export default function SystemsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5">
+                {/* Responsive Metrics: 1-col horizontal bars on mobile, 3-col cards on desktop */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5">
                   {sys.metrics.map((m) => (
                     <div
                       key={m.label}
-                      className="p-3 bg-noir-bg border border-noir-border"
+                      className="px-3 py-2 sm:p-3 bg-noir-bg border border-noir-border flex items-center justify-between sm:block gap-2"
                     >
-                      <div className="text-[9px] text-noir-dim tracking-widest uppercase">
+                      <div className="text-[9px] text-noir-dim tracking-wider sm:tracking-widest uppercase">
                         {m.label}
                       </div>
-                      <div className="text-xs sm:text-sm font-bold text-noir-bone mt-0.5">
+                      <div className="text-xs sm:text-sm font-bold text-noir-bone sm:mt-0.5">
                         {m.value}
                       </div>
                     </div>
@@ -144,34 +145,34 @@ export default function SystemsPage() {
         {/* Future Horizon Detailed Section: Interactive Ciphered Title */}
         <article
           id={FUTURE_PROJECT.id}
-          className="border-2 border-noir-bone bg-noir-surface p-5 sm:p-8 space-y-6 scroll-mt-16"
+          className="border-2 border-noir-bone bg-noir-surface p-4 sm:p-8 space-y-5 sm:space-y-6 scroll-mt-16"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-noir-border pb-4">
-            <div>
-              <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+          <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-4">
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] font-bold text-noir-ochre tracking-wider sm:tracking-widest uppercase">
                 {FUTURE_PROJECT.code}
               </div>
-              <div className="flex flex-wrap items-center gap-3 mt-1">
-                <h2 className="text-xl sm:text-2xl">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-1">
+                <h2 className="text-lg sm:text-2xl">
                   <CipherTitle pattern={FUTURE_PROJECT.name} />
                 </h2>
-                <span className="text-[10px] px-2 py-0.5 bg-noir-bg border border-noir-border text-noir-dim tracking-widest">
+                <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 bg-noir-bg border border-noir-border text-noir-dim tracking-widest">
                   LIVE CIPHER MASK
                 </span>
               </div>
             </div>
 
-            <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-bone text-noir-bg text-[10px] font-bold tracking-widest uppercase">
-              <Lock size={10} />
+            <span className="w-fit shrink-0 inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-bone text-noir-bg text-[9px] sm:text-[10px] font-bold tracking-wider sm:tracking-widest uppercase">
+              <Lock size={10} className="shrink-0" />
               <span>{FUTURE_PROJECT.status}</span>
             </span>
           </div>
 
-          <div className="text-xs sm:text-sm font-semibold text-noir-ash">
+          <div className="text-xs sm:text-sm font-semibold text-noir-ash leading-snug">
             {FUTURE_PROJECT.subtitle}
           </div>
 
-          <blockquote className="p-4 bg-noir-bg border-l-2 border-noir-ochre text-xs sm:text-sm font-semibold text-noir-bone italic">
+          <blockquote className="p-3.5 sm:p-4 bg-noir-bg border-l-2 border-noir-ochre text-xs sm:text-sm font-semibold text-noir-bone italic">
             &ldquo;{FUTURE_PROJECT.quote}&rdquo;
           </blockquote>
 
@@ -180,17 +181,17 @@ export default function SystemsPage() {
             <p>{FUTURE_PROJECT.humanAndAiTrack}</p>
           </div>
 
-          {/* Metrics */}
-          <div className="grid grid-cols-3 gap-2.5">
+          {/* Metrics: 1-col horizontal rows on mobile, 3-col cards on desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5">
             {FUTURE_PROJECT.metrics.map((m) => (
               <div
                 key={m.label}
-                className="p-3 bg-noir-bg border border-noir-border"
+                className="px-3 py-2 sm:p-3 bg-noir-bg border border-noir-border flex items-center justify-between sm:block gap-2"
               >
-                <div className="text-[9px] text-noir-dim tracking-widest uppercase">
+                <div className="text-[9px] text-noir-dim tracking-wider sm:tracking-widest uppercase">
                   {m.label}
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-noir-bone mt-0.5">
+                <div className="text-xs sm:text-sm font-bold text-noir-bone sm:mt-0.5">
                   {m.value}
                 </div>
               </div>
@@ -202,11 +203,11 @@ export default function SystemsPage() {
             <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
               FOUNDATIONAL DESIGN PILLARS
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
               {FUTURE_PROJECT.pillars.map((pillar) => (
                 <div
                   key={pillar.title}
-                  className="p-4 bg-noir-bg border border-noir-border space-y-1.5"
+                  className="p-3.5 sm:p-4 bg-noir-bg border border-noir-border space-y-1.5"
                 >
                   <div className="text-xs font-bold text-noir-bone">
                     {pillar.title}
@@ -236,22 +237,22 @@ export default function SystemsPage() {
 
           {/* Sealed Vault Modules */}
           <div className="space-y-2">
-            <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
+            <div className="text-[9px] sm:text-[10px] font-bold text-noir-dim tracking-wider sm:tracking-widest uppercase">
               SEALED MASTER CODEX (STORY &amp; ANOMALIES UNREVEALED)
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
               {FUTURE_PROJECT.redactedModules.map((mod) => (
                 <div
                   key={mod.code}
-                  className="p-3 bg-noir-bg border border-noir-border flex items-center justify-between gap-2 text-xs"
+                  className="p-2.5 sm:p-3 bg-noir-bg border border-noir-border flex items-center justify-between gap-2 text-xs"
                 >
-                  <div>
-                    <span className="text-noir-ochre font-bold mr-2">
+                  <div className="min-w-0 flex-1 truncate">
+                    <span className="text-noir-ochre font-bold mr-1.5">
                       {mod.code}
                     </span>
                     <span className="text-noir-bone">{mod.label}</span>
                   </div>
-                  <span className="shrink-0 text-[9px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-wider">
+                  <span className="shrink-0 text-[8px] sm:text-[9px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-wider whitespace-nowrap">
                     {mod.state}
                   </span>
                 </div>
@@ -262,19 +263,19 @@ export default function SystemsPage() {
 
         {/* Daily Reality // Wuthering Waves + Loop Video */}
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-noir-ash tracking-widest uppercase">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] sm:text-[11px] font-semibold text-noir-ash tracking-wider sm:tracking-widest uppercase">
               {"//"} DAILY REALITY • WHAT I PLAY
             </span>
-            <span className="inline-flex items-center space-x-1 text-[10px] text-noir-dim tracking-widest uppercase">
-              <Gamepad2 size={12} className="text-noir-ochre" />
+            <span className="inline-flex items-center space-x-1 text-[9px] sm:text-[10px] text-noir-dim tracking-wider sm:tracking-widest uppercase shrink-0">
+              <Gamepad2 size={12} className="text-noir-ochre shrink-0" />
               <span>PERSONAL ROTATION</span>
             </span>
           </div>
 
           <div className="p-4 sm:p-5 bg-noir-surface border border-noir-border space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="flex items-baseline gap-2.5">
+              <div className="flex flex-wrap items-baseline gap-2">
                 <h2 className="font-display text-base sm:text-lg font-bold text-noir-bone">
                   Wuthering Waves
                 </h2>
@@ -282,7 +283,7 @@ export default function SystemsPage() {
                   Kuro Games • Solaris-3
                 </span>
               </div>
-              <span className="text-[9px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-widest uppercase">
+              <span className="text-[9px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-wider sm:tracking-widest uppercase">
                 DAILY REALITY
               </span>
             </div>
