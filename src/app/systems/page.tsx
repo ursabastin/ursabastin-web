@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, Sparkles, Lock, Gamepad2 } from "lucide-react"
 import DossierShell from "@/components/DossierShell";
 import CipherTitle from "@/components/CipherTitle";
 import CommercialProofSection from "@/components/CommercialProofSection";
+import ViewportLoopVideo from "@/components/ViewportLoopVideo";
 import { SHIPPED_SYSTEMS, FUTURE_PROJECT } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -259,7 +260,7 @@ export default function SystemsPage() {
           </div>
         </article>
 
-        {/* Daily Reality // Wuthering Waves */}
+        {/* Daily Reality // Wuthering Waves + Loop Video */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-noir-ash tracking-widest uppercase">
@@ -271,7 +272,7 @@ export default function SystemsPage() {
             </span>
           </div>
 
-          <div className="p-4 sm:p-5 bg-noir-surface border border-noir-border space-y-3">
+          <div className="p-4 sm:p-5 bg-noir-surface border border-noir-border space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2.5">
                 <h2 className="font-display text-base sm:text-lg font-bold text-noir-bone">
@@ -298,6 +299,9 @@ export default function SystemsPage() {
               connected to the exact kind of responsive combat feel and ruined-world
               atmosphere I care about.
             </p>
+
+            {/* Right after Wuthering Waves: Framed auto-loop video ("Enjoy this.") */}
+            <ViewportLoopVideo />
           </div>
         </section>
       </div>
