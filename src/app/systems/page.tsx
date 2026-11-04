@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Sparkles, Lock } from "lucide-react";
 import DossierShell from "@/components/DossierShell";
+import CipherTitle from "@/components/CipherTitle";
 import { SHIPPED_SYSTEMS, FUTURE_PROJECT } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -40,99 +41,102 @@ export default function SystemsPage() {
 
         {/* Current Products List */}
         <div className="space-y-8">
-          {SHIPPED_SYSTEMS.map((sys) => (
-            <article
-              key={sys.id}
-              id={sys.id}
-              className="border border-noir-border bg-noir-surface p-5 sm:p-7 space-y-6 scroll-mt-16"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-noir-border pb-4">
-                <div className="flex items-center space-x-2.5">
-                  <span className="text-xs text-noir-ochre font-bold">
-                    {sys.index}
-                  </span>
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-noir-bone">
-                    {sys.name}
-                  </h2>
+          {SHIPPED_SYSTEMS.map((sys) => {
+            const isCipher = sys.name.includes("*");
+            return (
+              <article
+                key={sys.id}
+                id={sys.id}
+                className="border border-noir-border bg-noir-surface p-5 sm:p-7 space-y-6 scroll-mt-16"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-noir-border pb-4">
+                  <div className="flex items-center space-x-2.5">
+                    <span className="text-xs text-noir-ochre font-bold">
+                      {sys.index}
+                    </span>
+                    <h2 className="font-display text-lg sm:text-xl font-bold text-noir-bone">
+                      {isCipher ? <CipherTitle pattern={sys.name} /> : sys.name}
+                    </h2>
+                  </div>
+
+                  <div className="flex items-center space-x-2">
+                    <span className="inline-flex items-center space-x-1 text-[10px] px-2.5 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-semibold tracking-widest">
+                      <Sparkles size={10} />
+                      <span>{sys.status}</span>
+                    </span>
+                    {sys.liveUrl && (
+                      <a
+                        href={sys.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center space-x-1 px-2.5 py-0.5 bg-noir-bone text-noir-bg text-[10px] font-bold tracking-wider hover:bg-noir-ochre transition-colors"
+                      >
+                        <span>LIVE SITE</span>
+                        <ArrowUpRight size={11} />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
-                <div className="flex items-center space-x-2">
-                  <span className="inline-flex items-center space-x-1 text-[10px] px-2.5 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-semibold tracking-widest">
-                    <Sparkles size={10} />
-                    <span>{sys.status}</span>
-                  </span>
-                  {sys.liveUrl && (
-                    <a
-                      href={sys.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center space-x-1 px-2.5 py-0.5 bg-noir-bone text-noir-bg text-[10px] font-bold tracking-wider hover:bg-noir-ochre transition-colors"
+                <div className="text-xs sm:text-sm font-semibold text-noir-ash">
+                  {sys.subtitle}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="p-4 bg-noir-bg border border-noir-border space-y-1.5">
+                    <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
+                      HUMAN DIRECTION (WHAT I ASKED FOR)
+                    </div>
+                    <p className="text-xs text-noir-bone leading-relaxed">
+                      {sys.humanDirection}
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-noir-bg border border-noir-border space-y-1.5">
+                    <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+                      AI EXECUTION (100% AI-BUILT)
+                    </div>
+                    <p className="text-xs text-noir-bone leading-relaxed">
+                      {sys.aiExecution}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2.5">
+                  {sys.metrics.map((m) => (
+                    <div
+                      key={m.label}
+                      className="p-3 bg-noir-bg border border-noir-border"
                     >
-                      <span>LIVE SITE</span>
-                      <ArrowUpRight size={11} />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div className="text-xs sm:text-sm font-semibold text-noir-ash">
-                {sys.subtitle}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="p-4 bg-noir-bg border border-noir-border space-y-1.5">
-                  <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
-                    HUMAN DIRECTION (WHAT I ASKED FOR)
-                  </div>
-                  <p className="text-xs text-noir-bone leading-relaxed">
-                    {sys.humanDirection}
-                  </p>
-                </div>
-
-                <div className="p-4 bg-noir-bg border border-noir-border space-y-1.5">
-                  <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-                    AI EXECUTION (100% AI-BUILT)
-                  </div>
-                  <p className="text-xs text-noir-bone leading-relaxed">
-                    {sys.aiExecution}
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2.5">
-                {sys.metrics.map((m) => (
-                  <div
-                    key={m.label}
-                    className="p-3 bg-noir-bg border border-noir-border"
-                  >
-                    <div className="text-[9px] text-noir-dim tracking-widest uppercase">
-                      {m.label}
+                      <div className="text-[9px] text-noir-dim tracking-widest uppercase">
+                        {m.label}
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-noir-bone mt-0.5">
+                        {m.value}
+                      </div>
                     </div>
-                    <div className="text-xs sm:text-sm font-bold text-noir-bone mt-0.5">
-                      {m.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="space-y-2">
-                <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
-                  WHAT THE PRODUCT DOES
-                </div>
-                <ul className="space-y-2 text-xs text-noir-ash leading-relaxed">
-                  {sys.whatItDoes.map((point, idx) => (
-                    <li key={idx} className="flex items-start space-x-2.5">
-                      <span className="text-noir-ochre pt-0.5">▪</span>
-                      <span>{point}</span>
-                    </li>
                   ))}
-                </ul>
-              </div>
-            </article>
-          ))}
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
+                    WHAT THE PRODUCT DOES
+                  </div>
+                  <ul className="space-y-2 text-xs text-noir-ash leading-relaxed">
+                    {sys.whatItDoes.map((point, idx) => (
+                      <li key={idx} className="flex items-start space-x-2.5">
+                        <span className="text-noir-ochre pt-0.5">▪</span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        {/* Future Horizon Detailed Section: L***S O* G*** (Masked Name) */}
+        {/* Future Horizon Detailed Section: Interactive Ciphered Title */}
         <article
           id={FUTURE_PROJECT.id}
           className="border-2 border-noir-bone bg-noir-surface p-5 sm:p-8 space-y-6 scroll-mt-16"
@@ -142,12 +146,12 @@ export default function SystemsPage() {
               <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
                 {FUTURE_PROJECT.code}
               </div>
-              <div className="flex items-center space-x-2.5 mt-0.5">
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-noir-bone tracking-widest">
-                  {FUTURE_PROJECT.name}
+              <div className="flex flex-wrap items-center gap-3 mt-1">
+                <h2 className="text-xl sm:text-2xl">
+                  <CipherTitle pattern={FUTURE_PROJECT.name} />
                 </h2>
                 <span className="text-[10px] px-2 py-0.5 bg-noir-bg border border-noir-border text-noir-dim tracking-widest">
-                  CIPHERED TITLE
+                  LIVE CIPHER MASK
                 </span>
               </div>
             </div>

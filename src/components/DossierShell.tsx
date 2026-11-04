@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Volume2, VolumeX, Copy, Check, ArrowUpRight } from "lucide-react";
+import DesktopSideline3D from "@/components/DesktopSideline3D";
 
 const NAV_ITEMS = [
   { index: "00", label: "OVERVIEW", href: "/" },
@@ -134,6 +135,9 @@ export default function DossierShell({ children }: DossierShellProps) {
       {/* Subtle Light Paper Grid & Texture */}
       <div className="fixed inset-0 bg-noir-grid pointer-events-none z-0" />
       <div className="fixed inset-0 noir-grain pointer-events-none z-0" />
+
+      {/* Desktop-Only 3D Sideline Geometric Projections (Hidden on Phone/Mobile) */}
+      <DesktopSideline3D />
 
       {/* Main Frame */}
       <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-6 pt-8 sm:pt-12 pb-16 flex-1 flex flex-col">

@@ -11,6 +11,7 @@ import {
   Lock,
 } from "lucide-react";
 import DossierShell from "@/components/DossierShell";
+import CipherTitle from "@/components/CipherTitle";
 import { SHIPPED_SYSTEMS, FUTURE_PROJECT } from "@/data/projects";
 
 export default function HomePage() {
@@ -100,6 +101,7 @@ export default function HomePage() {
           <div className="border border-noir-border divide-y divide-noir-border bg-noir-surface">
             {SHIPPED_SYSTEMS.map((sys) => {
               const isExpanded = expandedId === sys.id;
+              const isCipher = sys.name.includes("*");
               return (
                 <div key={sys.id} className="transition-colors">
                   <button
@@ -114,7 +116,11 @@ export default function HomePage() {
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2.5">
                           <h2 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-                            {sys.name}
+                            {isCipher ? (
+                              <CipherTitle pattern={sys.name} />
+                            ) : (
+                              sys.name
+                            )}
                           </h2>
                           <span className="text-[10px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-semibold tracking-widest">
                             {sys.status}
@@ -202,7 +208,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Future Horizon Flagship: Masked Name (L***S O* G***) */}
+        {/* Future Horizon Flagship: Interactive Ciphered Title (L***S O* G***) */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-noir-ochre tracking-widest uppercase">
@@ -216,16 +222,16 @@ export default function HomePage() {
 
           <div className="border-2 border-noir-bone bg-noir-surface p-5 sm:p-7 space-y-6">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-noir-border pb-4">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
                   {FUTURE_PROJECT.code}
                 </div>
-                <div className="flex items-center space-x-2.5">
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-noir-bone tracking-widest">
-                    {FUTURE_PROJECT.name}
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="text-xl sm:text-2xl">
+                    <CipherTitle pattern={FUTURE_PROJECT.name} />
                   </h2>
                   <span className="text-[10px] px-2 py-0.5 bg-noir-bg border border-noir-border text-noir-dim tracking-widest">
-                    CIPHERED TITLE
+                    LIVE CIPHER MASK
                   </span>
                 </div>
                 <p className="text-xs text-noir-ash">{FUTURE_PROJECT.subtitle}</p>
