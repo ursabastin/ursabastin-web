@@ -101,14 +101,14 @@ export const SHIPPED_SYSTEMS: SystemProject[] = [
 ];
 
 export const FUTURE_PROJECT: FutureProjectSpec = {
-  id: "lands-of-gods",
-  code: "FUTURE HORIZON // IP-01",
-  name: "LANDS OF GODS",
-  subtitle: "Original Hard-Science Dark Fiction & Interactive Game IP",
-  status: "FUTURE PROJECT • PLOT & LORE SEALED",
+  id: "future-ip-01",
+  code: "FUTURE HORIZON // IP-01 [TITLE REDACTED]",
+  name: "L***S O* G***",
+  subtitle: "Unannounced Original Dark Fiction & Interactive Game IP (Title Masked Prior to Ownership)",
+  status: "FUTURE PROJECT • NAME & LORE SEALED",
   quote: "Why do you play? You reach the water because you are thirsty.",
   overview:
-    "My long-term future project: an original interactive game experience built around mortal survival, strict physical laws, and psychological tension. Story details, world anomalies, and core mechanics are intentionally kept under lock and key while the master design codex is being compiled.",
+    "My long-term future project: an original interactive game experience built around mortal survival, strict physical laws, and psychological tension. The complete title, story details, world anomalies, and core mechanics are intentionally masked with ciphers until formal IP ownership and development milestones are locked.",
   humanAndAiTrack:
     "Every raw concept, subconscious fragment, and world rule comes from my own mind. Right now, I use AI to organize and structure the 11-document Master Game Design Codex—while I spend the coming years learning the offline engineering and engine foundations required to build it properly.",
   pillars: [
@@ -120,7 +120,7 @@ export const FUTURE_PROJECT: FutureProjectSpec = {
     {
       title: "100% Original Proprietary Cosmology",
       detail:
-        "Zero borrowed public-domain mythology. A completely original universe with its own strict physical laws, grounded Indian atmospheric texture, and hard-science thresholds.",
+        "Zero borrowed public-domain mythology. A completely original universe with its own strict physical laws, grounded atmospheric texture, and hard-science thresholds.",
     },
     {
       title: "The Law of Hard Cost",
@@ -129,6 +129,7 @@ export const FUTURE_PROJECT: FutureProjectSpec = {
     },
   ],
   antiGenericRules: [
+    "Full project title (L***S O* G***) and core world terminology are masked publicly to prevent premature copying prior to formal trademark registration.",
     "No 'chosen one' prophecies, convenient magic amulets, or melodramatic villain speeches.",
     "No mindless button-mashing or artificial stat inflation—every mechanic obeys strict physical and environmental rules.",
     "No premature story spoilers—narrative fragments are logged privately until the world is ready to be experienced firsthand.",
@@ -136,12 +137,12 @@ export const FUTURE_PROJECT: FutureProjectSpec = {
   redactedModules: [
     {
       code: "CODEX-01",
-      label: "Master Game Design Codex & Core Loop",
+      label: "Master Game Design Codex & Core Loop [L***S O* G***]",
       state: "ACTIVE IN VAULT",
     },
     {
       code: "CODEX-02",
-      label: "Foundational Cosmology & Physical Laws",
+      label: "Foundational Cosmology & Physical Laws [█████ ██████]",
       state: "SEALED // UNREVEALED",
     },
     {
@@ -156,8 +157,8 @@ export const FUTURE_PROJECT: FutureProjectSpec = {
     },
   ],
   metrics: [
-    { label: "STATUS", value: "Future Flagship IP" },
+    { label: "PROJECT NAME", value: "L***S O* G***" },
     { label: "ORIGIN", value: "100% Original Lore" },
-    { label: "DISCLOSURE", value: "Plot Redacted" },
+    { label: "PROTECTION", value: "Title & Plot Masked" },
   ],
 };

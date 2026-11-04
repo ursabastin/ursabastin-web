@@ -8,7 +8,7 @@ import { SHIPPED_SYSTEMS, FUTURE_PROJECT } from "@/data/projects";
 export const metadata: Metadata = {
   title: "01 // Products & Future Horizon — URSABASTIN",
   description:
-    "AI-built products and the unrevealed future flagship project Lands of Gods by Ursabastin.",
+    "AI-built products and the unannounced future flagship IP (L***S O* G***) by Ursabastin.",
 };
 
 export default function SystemsPage() {
@@ -132,7 +132,7 @@ export default function SystemsPage() {
           ))}
         </div>
 
-        {/* Future Horizon Detailed Section: LANDS OF GODS */}
+        {/* Future Horizon Detailed Section: L***S O* G*** (Masked Name) */}
         <article
           id={FUTURE_PROJECT.id}
           className="border-2 border-noir-bone bg-noir-surface p-5 sm:p-8 space-y-6 scroll-mt-16"
@@ -142,9 +142,14 @@ export default function SystemsPage() {
               <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
                 {FUTURE_PROJECT.code}
               </div>
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-noir-bone mt-0.5">
-                {FUTURE_PROJECT.name}
-              </h2>
+              <div className="flex items-center space-x-2.5 mt-0.5">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-noir-bone tracking-widest">
+                  {FUTURE_PROJECT.name}
+                </h2>
+                <span className="text-[10px] px-2 py-0.5 bg-noir-bg border border-noir-border text-noir-dim tracking-widest">
+                  CIPHERED TITLE
+                </span>
+              </div>
             </div>
 
             <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-bone text-noir-bg text-[10px] font-bold tracking-widest uppercase">

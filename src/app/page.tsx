@@ -202,15 +202,15 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Future Horizon Flagship: LANDS OF GODS (Unrevealed / Redacted) */}
+        {/* Future Horizon Flagship: Masked Name (L***S O* G***) */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-noir-ochre tracking-widest uppercase">
-              {"//"} FUTURE FLAGSHIP PROJECT (UNREVEALED)
+              {"//"} FUTURE FLAGSHIP PROJECT (UNANNOUNCED)
             </span>
             <span className="inline-flex items-center space-x-1 text-[10px] text-noir-dim tracking-widest uppercase">
               <Lock size={11} className="text-noir-ochre" />
-              <span>LORE &amp; MECHANICS SEALED</span>
+              <span>NAME &amp; LORE REDACTED</span>
             </span>
           </div>
 
@@ -220,9 +220,14 @@ export default function HomePage() {
                 <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
                   {FUTURE_PROJECT.code}
                 </div>
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-noir-bone tracking-tight">
-                  {FUTURE_PROJECT.name}
-                </h2>
+                <div className="flex items-center space-x-2.5">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-noir-bone tracking-widest">
+                    {FUTURE_PROJECT.name}
+                  </h2>
+                  <span className="text-[10px] px-2 py-0.5 bg-noir-bg border border-noir-border text-noir-dim tracking-widest">
+                    CIPHERED TITLE
+                  </span>
+                </div>
                 <p className="text-xs text-noir-ash">{FUTURE_PROJECT.subtitle}</p>
               </div>
 
@@ -286,7 +291,7 @@ export default function HomePage() {
 
             <div className="pt-2 flex items-center justify-end">
               <Link
-                href="/systems#lands-of-gods"
+                href={`/systems#${FUTURE_PROJECT.id}`}
                 className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-noir-bone text-noir-bg text-[11px] font-bold tracking-wider hover:bg-noir-ochre transition-colors"
               >
                 <span>READ FULL FUTURE PROJECT DOSSIER</span>
