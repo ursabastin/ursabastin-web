@@ -198,10 +198,15 @@ export default function DossierShell({ children }: DossierShellProps) {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-display font-bold text-sm tracking-widest text-noir-bone group-hover:text-noir-ochre transition-colors">
-                  URSABASTIN
-                </span>
-                <span className="text-[10px] text-noir-dim tracking-wider">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display font-bold text-sm leading-none tracking-widest text-noir-bone group-hover:text-noir-ochre transition-colors">
+                    URSABASTIN
+                  </span>
+                  <span className="font-mono text-[10px] leading-none tracking-wider text-noir-ash font-normal">
+                    also sabios
+                  </span>
+                </div>
+                <span className="text-[10px] text-noir-dim tracking-wider mt-1">
                   HUMAN DIRECTION × AI EXECUTION
                 </span>
               </div>
@@ -314,8 +319,10 @@ export default function DossierShell({ children }: DossierShellProps) {
               height={16}
               className="rounded-sm border border-noir-border"
             />
-            <span>
-              URSABASTIN {"//"} © {new Date().getFullYear()}
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="text-noir-bone font-semibold">URSABASTIN</span>
+              <span className="text-[9px] text-noir-dim">also sabios</span>
+              <span>{"//"} © {new Date().getFullYear()}</span>
             </span>
           </div>
         </footer>
