@@ -4,13 +4,29 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Volume2, VolumeX, Copy, Check, ArrowUpRight } from "lucide-react";
+import { Volume2, VolumeX, Copy, Check, ArrowUpRight, Mail } from "lucide-react";
 import DesktopSideline3D from "@/components/DesktopSideline3D";
 
 const NAV_ITEMS = [
   { index: "00", label: "OVERVIEW", href: "/" },
   { index: "01", label: "PRODUCTS", href: "/systems" },
 ];
+
+const TAGGED_RECIPIENT = "ursabastin+site@gmail.com";
+const DISPLAY_EMAIL = "ursabastin@gmail.com";
+const EMAIL_SUBJECT = "[URSABASTIN.ME // SIGNAL] — Direct Inquiry";
+const EMAIL_BODY = [
+  "// ORIGIN: ursabastin.me",
+  "// FILTER TAG: #URSABASTIN-WEB",
+  "----------------------------------------",
+  "",
+  "Message:",
+  "",
+  "",
+  "----------------------------------------",
+  "Name / Handle: ",
+  "Topic (Product / Collaboration / General): ",
+].join("\n");
 
 interface DossierShellProps {
   children: React.ReactNode;
@@ -116,10 +132,33 @@ export default function DossierShell({ children }: DossierShellProps) {
     }
   };
 
+  // Smart Direct Email Launcher:
+  // - On Mobile (Android/iOS): Triggers native mailto: (opens Gmail/Mail app with pre-filled tag & template)
+  // - On Desktop: Opens Gmail Web Compose directly in a new tab with pre-filled tag & template
+  const handleDirectEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    playTick(460, 0.05);
+
+    const encodedTo = encodeURIComponent(TAGGED_RECIPIENT);
+    const encodedSubject = encodeURIComponent(EMAIL_SUBJECT);
+    const encodedBody = encodeURIComponent(EMAIL_BODY);
+
+    const isMobile =
+      typeof navigator !== "undefined" &&
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      window.location.href = `mailto:${TAGGED_RECIPIENT}?subject=${encodedSubject}&body=${encodedBody}`;
+    } else {
+      const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedTo}&su=${encodedSubject}&body=${encodedBody}`;
+      window.open(gmailWebUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
   const handleCopyEmail = () => {
     playTick(480, 0.05);
     if (typeof window !== "undefined") {
-      navigator.clipboard.writeText("contact@ursabastin.me");
+      navigator.clipboard.writeText(DISPLAY_EMAIL);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     }
@@ -224,19 +263,33 @@ export default function DossierShell({ children }: DossierShellProps) {
 
         {/* Footer (No visible policies link — policies are accessible by direct URL only) */}
         <footer className="pt-6 border-t border-noir-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-noir-ash">
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Direct Tagged Email Launcher (Opens Gmail Web on Desktop / Mail App on Mobile) */}
+            <a
+              href={`mailto:${TAGGED_RECIPIENT}?subject=${encodeURIComponent(
+                EMAIL_SUBJECT
+              )}&body=${encodeURIComponent(EMAIL_BODY)}`}
+              onClick={handleDirectEmail}
+              title="Open pre-tagged email in Gmail (Desktop) or Mail app (Mobile)"
+              className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-bone text-noir-bg font-bold tracking-wider hover:bg-noir-ochre transition-colors"
+            >
+              <Mail size={12} />
+              <span>DIRECT EMAIL</span>
+              <ArrowUpRight size={11} />
+            </a>
+
+            {/* Quick Copy Button */}
             <button
               onClick={handleCopyEmail}
-              className="inline-flex items-center space-x-1.5 text-noir-bone hover:text-noir-ochre transition-colors"
+              title="Copy email address"
+              className="inline-flex items-center space-x-1 px-2 py-1 bg-noir-surface border border-noir-border text-noir-ash hover:text-noir-bone hover:border-noir-bone transition-colors"
             >
               {copiedEmail ? (
-                <Check size={12} className="text-noir-ochre" />
+                <Check size={11} className="text-noir-ochre" />
               ) : (
-                <Copy size={12} className="text-noir-ash" />
+                <Copy size={11} />
               )}
-              <span>
-                {copiedEmail ? "COPIED TO CLIPBOARD" : "contact@ursabastin.me"}
-              </span>
+              <span>{copiedEmail ? "COPIED" : DISPLAY_EMAIL}</span>
             </button>
 
             <span className="text-noir-dim">/</span>
