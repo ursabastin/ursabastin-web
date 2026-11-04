@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import DossierShell from "@/components/DossierShell";
 import CipherTitle from "@/components/CipherTitle";
+import CommercialProofSection from "@/components/CommercialProofSection";
 import { SHIPPED_SYSTEMS, FUTURE_PROJECT } from "@/data/projects";
 
 export default function HomePage() {
@@ -207,6 +208,9 @@ export default function HomePage() {
             })}
           </div>
         </section>
+
+        {/* Verified Past Execution & Proof of Deeds (SNEASER 2.0 30-Day Blitz) */}
+        <CommercialProofSection />
 
         {/* Future Horizon Flagship: Interactive Ciphered Title (L***S O* G***) */}
         <section className="space-y-3">

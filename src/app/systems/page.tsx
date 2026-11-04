@@ -4,12 +4,13 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Sparkles, Lock } from "lucide-react";
 import DossierShell from "@/components/DossierShell";
 import CipherTitle from "@/components/CipherTitle";
+import CommercialProofSection from "@/components/CommercialProofSection";
 import { SHIPPED_SYSTEMS, FUTURE_PROJECT } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "01 // Products & Future Horizon — URSABASTIN",
+  title: "01 // Products, Proof of Deeds & Future Horizon — URSABASTIN",
   description:
-    "AI-built products and the unannounced future flagship IP (L***S O* G***) by Ursabastin.",
+    "AI-built products, verified 30-day D2C commerce execution proof (₹21.9L GMV / ₹5L realized / ₹2L profit), and the unannounced future flagship IP (L***S O* G***) by Ursabastin.",
 };
 
 export default function SystemsPage() {
@@ -20,7 +21,7 @@ export default function SystemsPage() {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-noir-ochre tracking-widest uppercase">
-              {"//"} 01 — PRODUCTS &amp; FUTURE HORIZON
+              {"//"} 01 — PRODUCTS, EXECUTION PROOF &amp; FUTURE HORIZON
             </span>
             <Link
               href="/"
@@ -32,10 +33,10 @@ export default function SystemsPage() {
           </div>
 
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-noir-bone tracking-tight">
-            Product Vision by Me. Built 100% by AI.
+            Product Vision by Me. Built 100% by AI. Backed by Real Execution.
           </h1>
           <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
-            Every current project below was created by combining multiple AI platforms—telling them what the product needed to be, how it should work, and iterating until the finished system existed, while I learn the underlying mechanics completely offline without AI.
+            Every current software project below was created by combining multiple AI platforms—telling them what the product needed to be, how it should work, and iterating until the finished system existed, alongside verified proof of my past 30-day viral commerce execution.
           </p>
         </div>
 
@@ -135,6 +136,9 @@ export default function SystemsPage() {
             );
           })}
         </div>
+
+        {/* Verified Past Commercial Execution (SNEASER 2.0) */}
+        <CommercialProofSection />
 
         {/* Future Horizon Detailed Section: Interactive Ciphered Title */}
         <article
