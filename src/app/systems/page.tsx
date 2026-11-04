@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Sparkles, Lock } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Sparkles, Lock, Gamepad2 } from "lucide-react";
 import DossierShell from "@/components/DossierShell";
 import CipherTitle from "@/components/CipherTitle";
 import CommercialProofSection from "@/components/CommercialProofSection";
@@ -137,7 +137,7 @@ export default function SystemsPage() {
           })}
         </div>
 
-        {/* Verified Past Commercial Execution (SNEASER 2.0) */}
+        {/* Verified Past Commercial Execution */}
         <CommercialProofSection />
 
         {/* Future Horizon Detailed Section: Interactive Ciphered Title */}
@@ -258,6 +258,48 @@ export default function SystemsPage() {
             </div>
           </div>
         </article>
+
+        {/* Daily Reality // Wuthering Waves */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-noir-ash tracking-widest uppercase">
+              {"//"} DAILY REALITY • WHAT I PLAY
+            </span>
+            <span className="inline-flex items-center space-x-1 text-[10px] text-noir-dim tracking-widest uppercase">
+              <Gamepad2 size={12} className="text-noir-ochre" />
+              <span>PERSONAL ROTATION</span>
+            </span>
+          </div>
+
+          <div className="p-4 sm:p-5 bg-noir-surface border border-noir-border space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-2.5">
+                <h2 className="font-display text-base sm:text-lg font-bold text-noir-bone">
+                  Wuthering Waves
+                </h2>
+                <span className="text-[10px] text-noir-dim tracking-wider uppercase">
+                  Kuro Games • Solaris-3
+                </span>
+              </div>
+              <span className="text-[9px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-widest uppercase">
+                DAILY REALITY
+              </span>
+            </div>
+
+            <p className="text-xs text-noir-ash leading-relaxed">
+              Outside of directing AI builds and studying offline,{" "}
+              <strong className="text-noir-bone">Wuthering Waves</strong> is
+              part of my daily reality. Set on the post-apocalyptic world of{" "}
+              <span className="text-noir-bone">Solaris-3</span> after{" "}
+              <em>The Lament</em>, it centers around fast, precision-heavy
+              action combat—frame-tight parries, extreme dodge-counters,
+              absorbing Tacet Discord <span className="text-noir-bone">Echoes</span>,
+              and Intro/Outro Concerto swaps. Playing it every day keeps me
+              connected to the exact kind of responsive combat feel and ruined-world
+              atmosphere I care about.
+            </p>
+          </div>
+        </section>
       </div>
     </DossierShell>
   );
