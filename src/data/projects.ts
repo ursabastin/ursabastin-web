@@ -77,23 +77,23 @@ export const SHIPPED_SYSTEMS: SystemProject[] = [
     ],
   },
   {
-    id: "entrance-engine",
+    id: "project-03",
     index: "03",
-    name: "ENTRANCE ENGINE",
-    subtitle: "End-to-End Exam Platform Product Blueprint & Research Vault",
-    status: "100% AI-SYNTHESIZED",
+    name: "E******E E****E",
+    subtitle: "Unannounced Platform Product Blueprint & Research Vault (Title Masked)",
+    status: "100% AI-SYNTHESIZED • SEALED",
     year: "2026",
     repoUrl: "https://github.com/ursabastin",
     humanDirection:
-      "Directed what needed to be figured out before building an exam platform: how students actually practice, how questions should be generated, how pricing should work, and how the product should be structured.",
+      "Directed what needed to be figured out before building an upcoming platform: user behavior research, automated content generation rules, pricing structure, and product architecture.",
     aiExecution:
       "100% researched and synthesized by AI across 14 structured product, design, pricing, and architecture documents.",
     whatItDoes: [
-      "Maps out the complete product blueprint, user flow, question-generation rules, and pricing model for a competitive exam preparation platform.",
-      "Demonstrates how multi-platform AI orchestration can turn a raw product idea into a complete, ready-to-execute specification.",
+      "Maps out the complete product blueprint, user flow, generation rules, and pricing model prior to public launch.",
+      "Project name (E******E E****E) and domain specifics remain masked until formal launch and ownership.",
     ],
     metrics: [
-      { label: "HUMAN ROLE", value: "Vision & Prompts" },
+      { label: "PROJECT NAME", value: "E******E E****E" },
       { label: "EXECUTION", value: "100% AI-Synthesized" },
       { label: "SCOPE", value: "14 Blueprints" },
     ],
