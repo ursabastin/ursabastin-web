@@ -1,6 +1,301 @@
-import CyberpunkComingSoon from "@/components/CyberpunkComingSoon";
+"use client";
 
-export default function Home() {
-  return <CyberpunkComingSoon />;
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Sparkles,
+  Lock,
+} from "lucide-react";
+import DossierShell from "@/components/DossierShell";
+import { SHIPPED_SYSTEMS, FUTURE_PROJECT } from "@/data/projects";
+
+export default function HomePage() {
+  const [expandedId, setExpandedId] = useState<string | null>("brain-os");
+
+  const toggleProject = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <DossierShell>
+      <div className="space-y-12">
+        {/* Core Disclosure & Positioning */}
+        <section className="space-y-4">
+          <div className="inline-flex items-center space-x-2 px-2.5 py-1 bg-noir-ochre-muted border border-noir-border text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+            <Sparkles size={11} />
+            <span>HUMAN PRODUCT DIRECTION • AI EXECUTION • OFFLINE STUDY</span>
+          </div>
+
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-noir-bone tracking-tight leading-snug">
+            I know what I want to build. Right now I use AI across platforms to create it—while learning how it all works completely offline.
+          </h1>
+
+          <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
+            I do not claim titles or pretend I wrote code I didn&apos;t write. Everything showcased here was built by directing AI models across multiple platforms to turn a product idea into reality.
+          </p>
+
+          <p className="text-xs text-noir-bone/90 leading-relaxed border-l-2 border-noir-ochre pl-3.5 py-1 bg-noir-surface/60">
+            At the same time, I am committed to learning everything I currently do with AI through complete offline, no-AI study. It is going to take time—an ape in a modern world figuring out the machinery from the ground up—but both tracks run together.
+          </p>
+        </section>
+
+        {/* The Three-Part Reality */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="p-4 bg-noir-surface border border-noir-border space-y-1">
+            <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+              01 // THE VISION
+            </div>
+            <div className="text-xs sm:text-sm font-bold text-noir-bone">
+              Knowing What to Build
+            </div>
+            <p className="text-xs text-noir-ash leading-relaxed">
+              Defining the product, what problem it solves, how it should behave, and rejecting what doesn&apos;t fit.
+            </p>
+          </div>
+
+          <div className="p-4 bg-noir-surface border border-noir-border space-y-1">
+            <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+              02 // RIGHT NOW (WITH AI)
+            </div>
+            <div className="text-xs sm:text-sm font-bold text-noir-bone">
+              Multi-Platform AI Creation
+            </div>
+            <p className="text-xs text-noir-ash leading-relaxed">
+              Combining multiple AI systems to generate 100% of the code, architecture, and product files today.
+            </p>
+          </div>
+
+          <div className="p-4 bg-noir-surface border border-noir-border space-y-1">
+            <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+              03 // THE LONG GAME (NO AI)
+            </div>
+            <div className="text-xs sm:text-sm font-bold text-noir-bone">
+              Offline Mastery
+            </div>
+            <p className="text-xs text-noir-ash leading-relaxed">
+              Slowly learning every mechanism underneath completely offline, without AI, until I can build it with my own hands.
+            </p>
+          </div>
+        </section>
+
+        {/* Current AI-Built Products Showcase */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-noir-ash tracking-widest uppercase">
+              {"//"} CURRENT AI-BUILT PRODUCTS ({SHIPPED_SYSTEMS.length})
+            </span>
+            <Link
+              href="/systems"
+              className="inline-flex items-center space-x-1 text-[11px] font-semibold text-noir-ochre hover:underline"
+            >
+              <span>VIEW FULL DETAILS</span>
+              <ArrowRight size={12} />
+            </Link>
+          </div>
+
+          <div className="border border-noir-border divide-y divide-noir-border bg-noir-surface">
+            {SHIPPED_SYSTEMS.map((sys) => {
+              const isExpanded = expandedId === sys.id;
+              return (
+                <div key={sys.id} className="transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => toggleProject(sys.id)}
+                    className="w-full text-left p-4 sm:p-5 hover:bg-noir-card/60 transition-colors flex items-start justify-between gap-4"
+                  >
+                    <div className="flex items-start space-x-3.5">
+                      <span className="text-xs text-noir-ochre font-bold pt-0.5">
+                        {sys.index}
+                      </span>
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <h2 className="font-display text-base sm:text-lg font-bold text-noir-bone">
+                            {sys.name}
+                          </h2>
+                          <span className="text-[10px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-semibold tracking-widest">
+                            {sys.status}
+                          </span>
+                        </div>
+                        <p className="text-xs text-noir-ash">{sys.subtitle}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center space-x-2 shrink-0 pt-1 text-noir-dim">
+                      <span className="hidden sm:inline text-[10px] tracking-widest">
+                        {isExpanded ? "HIDE" : "OPEN"}
+                      </span>
+                      {isExpanded ? (
+                        <ChevronUp size={15} className="text-noir-bone" />
+                      ) : (
+                        <ChevronDown size={15} />
+                      )}
+                    </div>
+                  </button>
+
+                  {isExpanded && (
+                    <div className="px-4 sm:px-5 pb-5 pt-3 bg-noir-bg/50 border-t border-noir-border space-y-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="p-3 bg-noir-surface border border-noir-border space-y-1">
+                          <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
+                            WHAT I ASKED FOR
+                          </div>
+                          <p className="text-xs text-noir-bone leading-relaxed">
+                            {sys.humanDirection}
+                          </p>
+                        </div>
+
+                        <div className="p-3 bg-noir-surface border border-noir-border space-y-1">
+                          <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+                            WHAT AI CREATED
+                          </div>
+                          <p className="text-xs text-noir-bone leading-relaxed">
+                            {sys.aiExecution}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2">
+                        {sys.metrics.map((m) => (
+                          <div
+                            key={m.label}
+                            className="p-2.5 bg-noir-surface border border-noir-border"
+                          >
+                            <div className="text-[9px] text-noir-dim tracking-widest uppercase">
+                              {m.label}
+                            </div>
+                            <div className="text-xs font-bold text-noir-bone mt-0.5">
+                              {m.value}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="pt-1 flex flex-wrap items-center justify-end gap-3 text-[11px]">
+                        {sys.liveUrl && (
+                          <a
+                            href={sys.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center space-x-1 px-3 py-1.5 bg-noir-bone text-noir-bg font-bold tracking-wider hover:bg-noir-ochre transition-colors"
+                          >
+                            <span>VISIT LIVE PRODUCT</span>
+                            <ArrowUpRight size={12} />
+                          </a>
+                        )}
+                        <Link
+                          href={`/systems#${sys.id}`}
+                          className="inline-flex items-center space-x-1 px-3 py-1.5 bg-noir-surface border border-noir-border text-noir-bone font-semibold hover:border-noir-bone transition-colors"
+                        >
+                          <span>FULL BREAKDOWN</span>
+                          <ArrowRight size={12} />
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Future Horizon Flagship: LANDS OF GODS (Unrevealed / Redacted) */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-noir-ochre tracking-widest uppercase">
+              {"//"} FUTURE FLAGSHIP PROJECT (UNREVEALED)
+            </span>
+            <span className="inline-flex items-center space-x-1 text-[10px] text-noir-dim tracking-widest uppercase">
+              <Lock size={11} className="text-noir-ochre" />
+              <span>LORE &amp; MECHANICS SEALED</span>
+            </span>
+          </div>
+
+          <div className="border-2 border-noir-bone bg-noir-surface p-5 sm:p-7 space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-noir-border pb-4">
+              <div className="space-y-1">
+                <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+                  {FUTURE_PROJECT.code}
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-noir-bone tracking-tight">
+                  {FUTURE_PROJECT.name}
+                </h2>
+                <p className="text-xs text-noir-ash">{FUTURE_PROJECT.subtitle}</p>
+              </div>
+
+              <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-bone text-noir-bg text-[10px] font-bold tracking-widest uppercase">
+                <Lock size={10} />
+                <span>{FUTURE_PROJECT.status}</span>
+              </span>
+            </div>
+
+            {/* Guiding North Star Quote */}
+            <blockquote className="p-3.5 bg-noir-bg border-l-2 border-noir-ochre text-xs sm:text-sm font-semibold text-noir-bone italic">
+              &ldquo;{FUTURE_PROJECT.quote}&rdquo;
+            </blockquote>
+
+            <div className="space-y-2.5 text-xs text-noir-ash leading-relaxed">
+              <p className="text-noir-bone/90">{FUTURE_PROJECT.overview}</p>
+              <p>{FUTURE_PROJECT.humanAndAiTrack}</p>
+            </div>
+
+            {/* 3 Core Pillars */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {FUTURE_PROJECT.pillars.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="p-3.5 bg-noir-bg border border-noir-border space-y-1"
+                >
+                  <div className="text-xs font-bold text-noir-bone">
+                    {pillar.title}
+                  </div>
+                  <p className="text-[11px] text-noir-ash leading-relaxed">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Sealed Vault Status */}
+            <div className="space-y-2">
+              <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
+                INTERNAL CODEX MODULES (PUBLIC ACCESS RESTRICTED)
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {FUTURE_PROJECT.redactedModules.map((mod) => (
+                  <div
+                    key={mod.code}
+                    className="p-2.5 bg-noir-bg border border-noir-border flex items-center justify-between gap-2 text-[11px]"
+                  >
+                    <div className="truncate">
+                      <span className="text-noir-ochre font-bold mr-2">
+                        {mod.code}
+                      </span>
+                      <span className="text-noir-bone">{mod.label}</span>
+                    </div>
+                    <span className="shrink-0 text-[9px] px-1.5 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-wider">
+                      {mod.state}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-2 flex items-center justify-end">
+              <Link
+                href="/systems#lands-of-gods"
+                className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-noir-bone text-noir-bg text-[11px] font-bold tracking-wider hover:bg-noir-ochre transition-colors"
+              >
+                <span>READ FULL FUTURE PROJECT DOSSIER</span>
+                <ArrowRight size={12} />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    </DossierShell>
+  );
 }
-

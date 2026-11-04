@@ -3,19 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --background: #F4F3ED;
-  --foreground: #08080A;
+  --background: #ECE9DF;
+  --foreground: #181816;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F4F3ED;
-  color: #08080A;
+  background-color: #ECE9DF;
+  color: #181816;
 }
 
 body {
-  background-color: #F4F3ED;
-  color: #08080A;
+  background-color: #ECE9DF;
+  color: #181816;
   font-family: var(--font-mono), monospace;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
@@ -24,146 +24,33 @@ body {
 }
 
 ::selection {
-  background: #FFE600;
-  color: #08080A;
+  background: #181816;
+  color: #F4F1E8;
 }
 
-/* Custom Minimalist Scrollbar */
+/* Custom Minimalist Warm Stone Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #E6E4D9;
+  background: #ECE9DF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #08080A;
-  border-radius: 0px;
+  background: #B5AFA2;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF003C;
+  background: #181816;
 }
 
-/* Cyberpunk Agitator Paper Grid */
-.bg-agitator-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(8, 8, 10, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 8, 10, 0.06) 1px, transparent 1px);
+/* Subtle Architectural Warm Paper Grid */
+.bg-noir-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 22, 0.045) 1px, transparent 1px);
 }
 
-.bg-dot-matrix {
-  background-size: 16px 16px;
-  background-image: radial-gradient(rgba(8, 8, 10, 0.12) 1.5px, transparent 1.5px);
+/* Subtle Matte Paper Grain Overlay */
+.noir-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
 }
-
-/* CRT Scanline Overlay */
-.scanline-overlay {
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.06) 50%
-  );
-  background-size: 100% 4px;
-  pointer-events: none;
-}
-
-/* Glitch Slicing Animations */
-@keyframes glitch1 {
-  0% {
-    clip-path: inset(40% 0 61% 0);
-    transform: translate(-4px, 2px);
-  }
-  20% {
-    clip-path: inset(92% 0 1% 0);
-    transform: translate(3px, -2px);
-  }
-  40% {
-    clip-path: inset(10% 0 80% 0);
-    transform: translate(-3px, 1px);
-  }
-  60% {
-    clip-path: inset(70% 0 15% 0);
-    transform: translate(4px, -1px);
-  }
-  80% {
-    clip-path: inset(25% 0 58% 0);
-    transform: translate(-2px, 3px);
-  }
-  100% {
-    clip-path: inset(50% 0 30% 0);
-    transform: translate(2px, -2px);
-  }
-}
-
-@keyframes glitch2 {
-  0% {
-    clip-path: inset(25% 0 58% 0);
-    transform: translate(4px, -2px);
-  }
-  20% {
-    clip-path: inset(54% 0 7% 0);
-    transform: translate(-3px, 2px);
-  }
-  40% {
-    clip-path: inset(80% 0 5% 0);
-    transform: translate(2px, -1px);
-  }
-  60% {
-    clip-path: inset(12% 0 70% 0);
-    transform: translate(-4px, 1px);
-  }
-  80% {
-    clip-path: inset(62% 0 20% 0);
-    transform: translate(3px, -2px);
-  }
-  100% {
-    clip-path: inset(30% 0 45% 0);
-    transform: translate(-2px, 2px);
-  }
-}
-
-@keyframes scanline {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(1000%);
-  }
-}
-
-/* Chromatic aberration text */
-.glitch-text-wrapper {
-  position: relative;
-  display: inline-block;
-}
-
-.glitch-text-wrapper::before,
-.glitch-text-wrapper::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.glitch-text-wrapper::before {
-  left: -2px;
-  text-shadow: 2px 0 #FF003C;
-  animation: glitch1 3s infinite linear alternate-reverse;
-  clip-path: inset(0 0 0 0);
-  opacity: 0.85;
-}
-
-.glitch-text-wrapper::after {
-  left: 2px;
-  text-shadow: -2px 0 #00F0FF;
-  animation: glitch2 2.5s infinite linear alternate-reverse;
-  clip-path: inset(0 0 0 0);
-  opacity: 0.85;
-}
-
-/* Static noise overlay */
-.noise-bg {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-}
-

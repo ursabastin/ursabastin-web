@@ -16,13 +16,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "URSABASTIN // COMING SOON — Cyberpunk Agitator Intercept",
-  description: "Signal breach detected. Sovereign systems, House of Sabastin, and autonomous intelligence architectures are undergoing reconstructive compilation. Broadcast active.",
-  keywords: ["URSABASTIN", "Coming Soon", "Cyberpunk Agitator", "House of Sabastin", "Sovereign Systems", "Autonomous AI", "Digital Sovereignty"],
+  title: "URSABASTIN — AI-Orchestrated Product Showcase",
+  description:
+    "Products conceived and directed by Ursabastin, built end-to-end by orchestrating AI across multiple platforms.",
+  keywords: [
+    "URSABASTIN",
+    "Ursabastin",
+    "Brain OS",
+    "OmniFlow PRO",
+    "AI Product Creation",
+  ],
   authors: [{ name: "URSABASTIN" }],
   openGraph: {
-    title: "URSABASTIN // COMING SOON [SIGNAL BREACH]",
-    description: "Sovereign Systems & Autonomous Architectures compiling. Stay tuned to the frequency.",
+    title: "URSABASTIN — AI-Orchestrated Product Showcase",
+    description:
+      "Human product vision and direction. 100% AI-generated code and execution across multiple platforms.",
     url: "https://ursabastin.me",
     siteName: "URSABASTIN",
     locale: "en_US",
@@ -30,8 +38,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "URSABASTIN // COMING SOON",
-    description: "Sovereign Systems & Autonomous Architectures compiling. Stay tuned to the frequency.",
+    title: "URSABASTIN — AI-Orchestrated Product Showcase",
+    description:
+      "Human product vision and direction. 100% AI-generated code and execution across multiple platforms.",
   },
   icons: {
     icon: "/favicon.ico",
@@ -39,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F3ED",
+  themeColor: "#ECE9DF",
   width: "device-width",
   initialScale: 1,
 };
@@ -52,11 +61,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-agitator-paper text-agitator-black font-mono antialiased selection:bg-agitator-yellow selection:text-agitator-black min-h-screen`}
+        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-noir-bg text-noir-bone font-mono antialiased selection:bg-noir-bone selection:text-noir-bg min-h-screen`}
       >
         {children}
       </body>
     </html>
   );
 }
-
