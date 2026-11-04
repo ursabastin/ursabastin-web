@@ -148,7 +148,7 @@ export default function DossierShell({ children }: DossierShellProps) {
               <div className="relative w-8 h-8 rounded-sm overflow-hidden border border-noir-border group-hover:border-noir-bone transition-colors bg-noir-surface">
                 <Image
                   src="/ursabastin-pfp.png"
-                  alt="Ursabastin"
+                  alt="Ursabastin Logo"
                   width={32}
                   height={32}
                   className="object-cover"
@@ -249,8 +249,17 @@ export default function DossierShell({ children }: DossierShellProps) {
             </a>
           </div>
 
-          <div className="text-[10px] text-noir-dim tracking-wider">
-            URSABASTIN {"//"} © {new Date().getFullYear()}
+          <div className="flex items-center space-x-2 text-[10px] text-noir-dim tracking-wider">
+            <Image
+              src="/ursabastin-pfp.png"
+              alt="URSABASTIN Logo"
+              width={16}
+              height={16}
+              className="rounded-sm border border-noir-border"
+            />
+            <span>
+              URSABASTIN {"//"} © {new Date().getFullYear()}
+            </span>
           </div>
         </footer>
       </div>

@@ -16,6 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ursabastin.me"),
   title: "URSABASTIN — AI-Orchestrated Product Showcase",
   description:
     "Products conceived and directed by Ursabastin, built end-to-end by orchestrating AI across multiple platforms.",
@@ -33,17 +34,31 @@ export const metadata: Metadata = {
       "Human product vision and direction. 100% AI-generated code and execution across multiple platforms.",
     url: "https://ursabastin.me",
     siteName: "URSABASTIN",
+    images: [
+      {
+        url: "/ursabastin-pfp.png",
+        width: 74,
+        height: 74,
+        alt: "URSABASTIN Logo",
+      },
+    ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "URSABASTIN — AI-Orchestrated Product Showcase",
     description:
       "Human product vision and direction. 100% AI-generated code and execution across multiple platforms.",
+    images: ["/ursabastin-pfp.png"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/ursabastin-pfp.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/ursabastin-pfp.png",
+    apple: "/ursabastin-pfp.png",
   },
 };
 
