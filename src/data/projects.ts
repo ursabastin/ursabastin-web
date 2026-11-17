@@ -19,13 +19,8 @@ export interface FutureProjectSpec {
   name: string;
   subtitle: string;
   status: string;
-  quote: string;
-  overview: string;
-  humanAndAiTrack: string;
-  pillars: { title: string; detail: string }[];
-  antiGenericRules: string[];
-  redactedModules: { code: string; label: string; state: string }[];
-  metrics: { label: string; value: string }[];
+  overview?: string;
+  metrics?: { label: string; value: string }[];
 }
 
 export const SHIPPED_SYSTEMS: SystemProject[] = [
@@ -80,62 +75,13 @@ export const SHIPPED_SYSTEMS: SystemProject[] = [
 
 export const FUTURE_PROJECT: FutureProjectSpec = {
   id: "logs",
-  code: "PROJECT HORIZON // IP-01 [LOGS]",
+  code: "ACTIVE SHOWCASE // 01",
   name: "logs",
-  subtitle: "Original Dark Fiction & Interactive Game IP",
-  status: "ACTIVE PROJECT • LORE SEALED",
-  quote: "Why do you play? You reach the water because you are thirsty.",
-  overview:
-    "My long-term project: an original interactive game experience built around mortal survival, strict physical laws, and psychological tension. Story details, world anomalies, and core mechanics are intentionally kept under lock and key while the master design codex is being compiled.",
-  humanAndAiTrack:
-    "Every raw concept, subconscious fragment, and world rule comes from my own mind. Right now, I use AI to organize and structure the 11-document Master Game Design Codex—while I spend the coming years learning the offline engineering and engine foundations required to build it properly.",
-  pillars: [
-    {
-      title: "Emotional Thirst as North Star",
-      detail:
-        "People do not reach for a game merely to press buttons or pass time—they reach for it because they are thirsty for genuine tension, consequence, and awe that ordinary life starves them of.",
-    },
-    {
-      title: "100% Original Proprietary Cosmology",
-      detail:
-        "Zero borrowed public-domain mythology. A completely original universe with its own strict physical laws, grounded atmospheric texture, and hard-science thresholds.",
-    },
-    {
-      title: "The Law of Hard Cost",
-      detail:
-        "Nothing in the world is free. Every boundary, shelter, and decision carries a strict, non-negotiable cost—respecting human limits rather than power-fantasy clichés.",
-    },
-  ],
-  antiGenericRules: [
-    "No 'chosen one' prophecies, convenient magic amulets, or melodramatic villain speeches.",
-    "No mindless button-mashing or artificial stat inflation—every mechanic obeys strict physical and environmental rules.",
-    "No premature story spoilers—narrative fragments are logged privately until the world is ready to be experienced firsthand.",
-  ],
-  redactedModules: [
-    {
-      code: "CODEX-01",
-      label: "Master Game Design Codex & Core Loop [logs]",
-      state: "ACTIVE IN VAULT",
-    },
-    {
-      code: "CODEX-02",
-      label: "Foundational Cosmology & Physical Laws [█████ ██████]",
-      state: "SEALED // UNREVEALED",
-    },
-    {
-      code: "CODEX-03",
-      label: "Subconscious Fragment Ledger (Fragments 001–005)",
-      state: "SEALED // ~12% LOGGED",
-    },
-    {
-      code: "CODEX-04",
-      label: "Long-Term Sovereign IP & PC/Console Architecture",
-      state: "BLUEPRINT LOCKED",
-    },
-  ],
+  subtitle: "Active project showcase in active development.",
+  status: "ACTIVE SHOWCASE",
+  overview: "Active project showcase.",
   metrics: [
     { label: "PROJECT NAME", value: "logs" },
-    { label: "ORIGIN", value: "100% Original Lore" },
-    { label: "STATUS", value: "Active Project" },
+    { label: "STATUS", value: "Active Showcase" },
   ],
 };

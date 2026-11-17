@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Sparkles, Lock, Gamepad2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Sparkles, Gamepad2 } from "lucide-react";
 import DossierShell from "@/components/DossierShell";
 import CipherTitle from "@/components/CipherTitle";
 import CommercialProofSection from "@/components/CommercialProofSection";
@@ -142,10 +142,10 @@ export default function SystemsPage() {
         {/* Verified Past Commercial Execution */}
         <CommercialProofSection />
 
-        {/* Active Flagship Section: logs */}
+        {/* Active Showcase Section: logs */}
         <article
           id={FUTURE_PROJECT.id}
-          className="border-2 border-noir-bone bg-noir-surface p-4 sm:p-8 space-y-5 sm:space-y-6 scroll-mt-16"
+          className="border border-noir-border bg-noir-surface p-4 sm:p-7 space-y-4 scroll-mt-16"
         >
           <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-4">
             <div className="min-w-0">
@@ -162,103 +162,32 @@ export default function SystemsPage() {
               </div>
             </div>
 
-            <span className="w-fit shrink-0 inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-bone text-noir-bg text-[9px] sm:text-[10px] font-bold tracking-wider sm:tracking-widest uppercase">
-              <Lock size={10} className="shrink-0" />
+            <span className="w-fit shrink-0 inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-ochre-muted border border-noir-border text-noir-ochre text-[9px] sm:text-[10px] font-bold tracking-wider sm:tracking-widest uppercase">
               <span>{FUTURE_PROJECT.status}</span>
             </span>
           </div>
 
-          <div className="text-xs sm:text-sm font-semibold text-noir-ash leading-snug">
+          <p className="text-xs text-noir-ash leading-relaxed">
             {FUTURE_PROJECT.subtitle}
-          </div>
+          </p>
 
-          <blockquote className="p-3.5 sm:p-4 bg-noir-bg border-l-2 border-noir-ochre text-xs sm:text-sm font-semibold text-noir-bone italic">
-            &ldquo;{FUTURE_PROJECT.quote}&rdquo;
-          </blockquote>
-
-          <div className="space-y-3 text-xs sm:text-sm text-noir-ash leading-relaxed">
-            <p className="text-noir-bone">{FUTURE_PROJECT.overview}</p>
-            <p>{FUTURE_PROJECT.humanAndAiTrack}</p>
-          </div>
-
-          {/* Metrics: 1-col horizontal rows on mobile, 3-col cards on desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5">
-            {FUTURE_PROJECT.metrics.map((m) => (
-              <div
-                key={m.label}
-                className="px-3 py-2 sm:p-3 bg-noir-bg border border-noir-border flex items-center justify-between sm:block gap-2"
-              >
-                <div className="text-[9px] text-noir-dim tracking-wider sm:tracking-widest uppercase">
-                  {m.label}
-                </div>
-                <div className="text-xs sm:text-sm font-bold text-noir-bone sm:mt-0.5">
-                  {m.value}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Core Pillars */}
-          <div className="space-y-2.5">
-            <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
-              FOUNDATIONAL DESIGN PILLARS
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-              {FUTURE_PROJECT.pillars.map((pillar) => (
+          {FUTURE_PROJECT.metrics && (
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-1">
+              {FUTURE_PROJECT.metrics.map((m) => (
                 <div
-                  key={pillar.title}
-                  className="p-3.5 sm:p-4 bg-noir-bg border border-noir-border space-y-1.5"
+                  key={m.label}
+                  className="px-3 py-2 sm:p-3 bg-noir-bg border border-noir-border flex items-center justify-between sm:block gap-2"
                 >
-                  <div className="text-xs font-bold text-noir-bone">
-                    {pillar.title}
+                  <div className="text-[9px] text-noir-dim tracking-wider sm:tracking-widest uppercase">
+                    {m.label}
                   </div>
-                  <p className="text-xs text-noir-ash leading-relaxed">
-                    {pillar.detail}
-                  </p>
+                  <div className="text-xs sm:text-sm font-bold text-noir-bone sm:mt-0.5">
+                    {m.value}
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Anti-Generic Manifesto */}
-          <div className="space-y-2">
-            <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
-              THE ANTI-GENERIC MANIFESTO
-            </div>
-            <ul className="space-y-2 text-xs text-noir-ash leading-relaxed">
-              {FUTURE_PROJECT.antiGenericRules.map((rule, idx) => (
-                <li key={idx} className="flex items-start space-x-2.5">
-                  <span className="text-noir-ochre pt-0.5">▪</span>
-                  <span>{rule}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Sealed Vault Modules */}
-          <div className="space-y-2">
-            <div className="text-[9px] sm:text-[10px] font-bold text-noir-dim tracking-wider sm:tracking-widest uppercase">
-              SEALED MASTER CODEX (STORY &amp; ANOMALIES UNREVEALED)
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-              {FUTURE_PROJECT.redactedModules.map((mod) => (
-                <div
-                  key={mod.code}
-                  className="p-2.5 sm:p-3 bg-noir-bg border border-noir-border flex items-center justify-between gap-2 text-xs"
-                >
-                  <div className="min-w-0 flex-1 truncate">
-                    <span className="text-noir-ochre font-bold mr-1.5">
-                      {mod.code}
-                    </span>
-                    <span className="text-noir-bone">{mod.label}</span>
-                  </div>
-                  <span className="shrink-0 text-[8px] sm:text-[9px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-wider whitespace-nowrap">
-                    {mod.state}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+          )}
         </article>
 
         {/* Daily Reality // Wuthering Waves + Loop Video */}
