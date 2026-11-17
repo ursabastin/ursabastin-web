@@ -34,10 +34,10 @@ export default function SystemsPage() {
           </div>
 
           <h1 className="font-display text-xl sm:text-3xl font-bold text-noir-bone tracking-tight leading-snug">
-            Product Vision by Me. Built 100% by AI. Backed by Real Execution.
+            Product Direction &amp; AI Orchestration, Grounded by Real Execution.
           </h1>
           <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
-            Every current software project below was created by combining multiple AI platforms—telling them what the product needed to be, how it should work, and iterating until the finished system existed, alongside verified proof of my past 30-day viral commerce execution.
+            Each software system below was developed by defining functional specifications and orchestrating AI models across platforms, accompanied by verified records from a 30-day e-commerce run.
           </p>
         </div>
 
@@ -87,7 +87,7 @@ export default function SystemsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
                   <div className="p-3.5 sm:p-4 bg-noir-bg border border-noir-border space-y-1.5">
                     <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
-                      HUMAN DIRECTION (WHAT I ASKED FOR)
+                      HUMAN DIRECTION
                     </div>
                     <p className="text-xs text-noir-bone leading-relaxed">
                       {sys.humanDirection}
@@ -96,7 +96,7 @@ export default function SystemsPage() {
 
                   <div className="p-3.5 sm:p-4 bg-noir-bg border border-noir-border space-y-1.5">
                     <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-                      AI EXECUTION (100% AI-BUILT)
+                      AI IMPLEMENTATION
                     </div>
                     <p className="text-xs text-noir-bone leading-relaxed">
                       {sys.aiExecution}

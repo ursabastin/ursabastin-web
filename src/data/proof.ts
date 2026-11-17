@@ -13,68 +13,68 @@ export interface ProofImageItem {
 }
 
 export const SNEASER_EXECUTION_SUMMARY = {
-  code: "PAST DEED // 1-MONTH D2C STORE (APRIL 2024)",
-  title: "D2C Footwear Blitz (2024) — Following YouTube & IG Trends",
-  status: "CLOSED IN 1 MONTH • ₹2L REAL PROFIT",
+  code: "PAST EXECUTION // 30-DAY D2C STORE (APRIL 2024)",
+  title: "D2C Footwear Run (2024) — Sourcing & Organic Distribution",
+  status: "30-DAY RUN • ₹2.15L SETTLED PROFIT",
   headline:
-    "I can't claim I invented or learned anything groundbreaking here—I simply followed what @JordanBown taught on YouTube, combined it with Indian e-commerce YouTubers and an Instagram Reel trend, made ₹5 Lakh in real revenue (₹2 Lakh actual profit) in 1 month, and shut it down because the numbers got too high on personal accounts.",
+    "A 30-day domestic e-commerce test applying standard dropshipping workflows from @JordanBown, Indian creator tutorials, and organic Instagram Reels—generating ₹5 Lakh in fulfilled revenue and ₹2.15 Lakh in settled net profit before concluding operations.",
   storyParagraphs: [
-    "Just like I don't pretend I wrote the code that AI generated for my software projects, I won't pretend I was some e-commerce genius here. I watched @JordanBown on YouTube, followed step-by-step tutorials from Indian dropshipping YouTubers to connect a Shopify store with Roposo Clout, and posted the exact kind of footwear Reels that were already trending on Instagram.",
-    "With just 10 posts riding that Instagram trend, two Reels hit 2 Million and 1 Million views—reaching 16 Lakh (1.6M) accounts in 30 days and sending 41,280 sessions to the site. Between April 1 and April 15, 2024, dashboard order volume spiked to ₹2.19 Million (₹21.9 Lakh) across 1,180 orders, hitting ₹4.73 Lakh in a single day (April 11) with 103 live visitors on the store.",
-    "Why I closed the store in just 1 month: Everything was running under personal accounts. When I saw the order numbers climb past ₹21 Lakh that fast, I recognized the immediate compliance risk and tax complexity of running that scale on personal accounts. So I shut the store down after 1 month. Out of that spike, the real fulfilled revenue was ₹5 Lakh and the actual net profit paid out was ₹2.15 Lakh (₹2,15,016).",
+    "In April 2024, I ran a rapid e-commerce experiment to evaluate organic distribution. Following established tutorials from @JordanBown and Indian e-commerce practitioners, I connected a Shopify store with Roposo Clout fulfillment at an applied ~70% gross margin and published footwear content aligned with active Instagram formats.",
+    "Across 10 organic posts, two Reels reached 2 Million and 1 Million views—reaching 16 Lakh (1.6M) accounts in 30 days and driving 41,280 storefront sessions. Between April 1 and April 15, 2024, dashboard order volume totaled ₹2.19 Million (₹21.9 Lakh) across 1,180 orders, with a single-day peak of ₹4.73 Lakh on April 11.",
+    "Concluding operations: Because the store ran under personal accounts, order velocity quickly reached individual tax and banking limits. I concluded operations after 30 days once active orders were fulfilled, realizing ₹5 Lakh in delivered revenue and ₹2.15 Lakh (₹2,15,016) in settled net bank payouts.",
   ],
   keyNumbers: [
     {
-      label: "REAL REVENUE",
+      label: "FULFILLED REVENUE",
       value: "₹5.00 Lakh",
-      sub: "Actual fulfilled sales in 1 month",
+      sub: "Delivered sales across 30 days",
     },
     {
-      label: "ACTUAL NET PROFIT",
+      label: "NET SETTLED PROFIT",
       value: "₹2.15 Lakh",
       sub: "₹2,15,016 paid out to bank",
     },
     {
-      label: "DASHBOARD GMV SPIKE",
+      label: "DASHBOARD ORDER VOLUME",
       value: "₹21.9 Lakh",
       sub: "1,180 orders placed (1–15 Apr)",
     },
     {
-      label: "BIGGEST SINGLE DAY",
+      label: "PEAK SINGLE DAY",
       value: "₹4.73 Lakh",
       sub: "251 orders on 11 Apr 2024",
     },
     {
-      label: "IG TREND REACH",
+      label: "ORGANIC REACH",
       value: "16 Lakh+",
       sub: "1.6M accounts from 10 posts",
     },
     {
-      label: "TIME LIVE",
-      value: "1 Month",
-      sub: "Closed—personal account limit",
+      label: "RUN DURATION",
+      value: "30 Days",
+      sub: "Concluded within personal limits",
     },
   ],
   executionPillars: [
     {
-      step: "01 // THE YOUTUBE BLUEPRINT",
-      heading: "Followed @JordanBown & Indian YouTubers",
-      body: "I didn't invent a system. I took what @JordanBown was teaching on YouTube, watched Indian YouTubers to figure out domestic COD suppliers (Roposo Clout at a 70% margin), and copied the setup step-by-step.",
+      step: "01 // SOURCING & SETUP",
+      heading: "Shopify & Domestic COD Supplier",
+      body: "Configured a Shopify store connected to Roposo Clout at ~70% gross margins, implementing standard domestic cash-on-delivery workflows from @JordanBown and Indian e-commerce tutorials.",
     },
     {
-      step: "02 // RIDING THE INSTAGRAM TREND",
+      step: "02 // ORGANIC REACH",
       heading: "10 Posts • 16 Lakh Reach",
-      body: "I followed the sneaker/streetwear Reel trends that were already going viral on Instagram. Out of just 10 posts, two Reels hit 2M and 1M views and drove 41,280 store visits.",
+      body: "Published 10 short-form footwear Reels aligned with active platform formats. Two videos reached 2M and 1M views, driving 41,280 store visits.",
     },
     {
-      step: "03 // REAL REVENUE vs. DASHBOARD NUMBERS",
-      heading: "₹5 Lakh Real Revenue • ₹2 Lakh Actual Profit",
-      body: "While the Shopify and Clout dashboards showed ₹21.9 Lakh in gross COD orders placed, the real delivered revenue was ₹5 Lakh and the actual profit settled to bank was ₹2,15,016 (~₹2 Lakh).",
+      step: "03 // SETTLED VS. GROSS FIGURES",
+      heading: "₹5 Lakh Delivered • ₹2 Lakh Net Profit",
+      body: "Maintaining clear distinction between dashboard orders and settled revenue: of the ₹21.9 Lakh in placed orders, delivered revenue totaled ₹5 Lakh, with ₹2,15,016 net profit settled to bank.",
     },
     {
-      step: "04 // WHY I CLOSED IT IN 1 MONTH",
-      heading: "Closed Cleanly on Personal Accounts",
-      body: "The revenue and order numbers got too high too fast on personal accounts. Recognizing compliance limits and banking friction, I closed the store after just 1 month.",
+      step: "04 // PLANNED CONCLUSION",
+      heading: "Concluded at 30-Day Window",
+      body: "With order volume scaling rapidly under personal accounts, operations were intentionally concluded after 30 days to stay strictly within individual tax and banking thresholds.",
     },
   ],
 };

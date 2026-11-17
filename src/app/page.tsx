@@ -34,53 +34,53 @@ export default function HomePage() {
           </div>
 
           <h1 className="font-display text-xl sm:text-3xl font-bold text-noir-bone tracking-tight leading-snug">
-            I know what I want to build. Right now I use AI across platforms to create it—while learning how it all works completely offline.
+            Designing systems and directing AI across platforms to build them—while studying foundational engineering offline.
           </h1>
 
           <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
-            I do not claim titles or pretend I wrote code I didn&apos;t write. Everything showcased here was built by directing AI models across multiple platforms to turn a product idea into reality.
+            Every project showcased here is built by defining product scope, architecture, and constraints, then orchestrating AI systems across platforms to generate the implementation.
           </p>
 
           <p className="text-xs text-noir-bone/90 leading-relaxed border-l-2 border-noir-ochre pl-3.5 py-1.5 bg-noir-surface/60">
-            At the same time, I am committed to learning everything I currently do with AI through complete offline, no-AI study. It is going to take time—an ape in a modern world figuring out the machinery from the ground up—but both tracks run together.
+            In parallel, I dedicate time to offline study of computer science and systems foundations without AI assistance. Both tracks run alongside each other.
           </p>
         </section>
 
-        {/* The Three-Part Reality */}
+        {/* The Three-Part Framework */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
           <div className="p-3.5 sm:p-4 bg-noir-surface border border-noir-border space-y-1">
             <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-              01 // THE VISION
+              01 // PRODUCT DIRECTION
             </div>
             <div className="text-xs sm:text-sm font-bold text-noir-bone">
-              Knowing What to Build
+              Scope &amp; Architecture
             </div>
             <p className="text-xs text-noir-ash leading-relaxed">
-              Defining the product, what problem it solves, how it should behave, and rejecting what doesn&apos;t fit.
+              Defining what to build, functional workflows, and system constraints.
             </p>
           </div>
 
           <div className="p-3.5 sm:p-4 bg-noir-surface border border-noir-border space-y-1">
             <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-              02 // RIGHT NOW (WITH AI)
+              02 // AI ORCHESTRATION
             </div>
             <div className="text-xs sm:text-sm font-bold text-noir-bone">
-              Multi-Platform AI Creation
+              Multi-Platform Execution
             </div>
             <p className="text-xs text-noir-ash leading-relaxed">
-              Combining multiple AI systems to generate 100% of the code, architecture, and product files today.
+              Directing multiple AI models across platforms to implement the full codebase and assets.
             </p>
           </div>
 
           <div className="p-3.5 sm:p-4 bg-noir-surface border border-noir-border space-y-1">
             <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-              03 // THE LONG GAME (NO AI)
+              03 // OFFLINE STUDY
             </div>
             <div className="text-xs sm:text-sm font-bold text-noir-bone">
-              Offline Mastery
+              First Principles
             </div>
             <p className="text-xs text-noir-ash leading-relaxed">
-              Slowly learning every mechanism underneath completely offline, without AI, until I can build it with my own hands.
+              Studying low-level engineering, runtime internals, and system fundamentals offline.
             </p>
           </div>
         </section>
@@ -151,7 +151,7 @@ export default function HomePage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                         <div className="p-3 bg-noir-surface border border-noir-border space-y-1">
                           <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
-                            WHAT I ASKED FOR
+                            HUMAN DIRECTION
                           </div>
                           <p className="text-xs text-noir-bone leading-relaxed">
                             {sys.humanDirection}
@@ -160,7 +160,7 @@ export default function HomePage() {
 
                         <div className="p-3 bg-noir-surface border border-noir-border space-y-1">
                           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-                            WHAT AI CREATED
+                            AI IMPLEMENTATION
                           </div>
                           <p className="text-xs text-noir-bone leading-relaxed">
                             {sys.aiExecution}

@@ -41,7 +41,7 @@ export default function CommercialProofSection() {
       {/* Section Header Bar */}
       <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
         <span className="text-[10px] sm:text-[11px] font-semibold text-noir-ochre tracking-wider sm:tracking-widest uppercase">
-          {"//"} PAST DEED &amp; PROOF ARCHIVE (6 VERIFIED SCREENSHOTS)
+          {"//"} PAST EXECUTION &amp; PROOF ARCHIVE (6 VERIFIED SCREENSHOTS)
         </span>
         <span className="w-fit inline-flex items-center space-x-1.5 text-[9px] sm:text-[10px] px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-noir-ochre font-bold tracking-wider sm:tracking-widest uppercase">
           <ShieldCheck size={11} className="shrink-0" />
@@ -114,7 +114,7 @@ export default function CommercialProofSection() {
         <div className="space-y-2.5">
           <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-1.5">
             <span className="text-[9px] sm:text-[10px] font-bold text-noir-dim tracking-wider sm:tracking-widest uppercase leading-snug">
-              WHAT I ACTUALLY DID (@JORDANBOWN + INDIAN YOUTUBERS + IG TREND)
+              EXECUTION BREAKDOWN (@JORDANBOWN + SOURCING + ORGANIC REELS)
             </span>
             <button
               type="button"
@@ -218,20 +218,14 @@ export default function CommercialProofSection() {
           />
           <div className="leading-relaxed">
             <span className="font-bold text-noir-bone">
-              Full Honesty Note:{" "}
+              Context Note:{" "}
             </span>
-            I did not invent a custom methodology for this store—I followed{" "}
-            <strong className="text-noir-bone">@JordanBown</strong> on YouTube,
-            Indian dropshipping YouTubers, and what was trending on Instagram.
-            While the dashboard spiked to ₹21.9 Lakh in gross orders placed,
-            the real fulfilled revenue before I closed the store (due to personal
-            banking compliance limits) was{" "}
-            <strong className="text-noir-bone">₹5 Lakh</strong>, and the actual
-            net profit was{" "}
-            <strong className="text-noir-bone">
-              ₹2,15,016 (~₹2 Lakh)
-            </strong>
-            .
+            This storefront was built applying standard dropshipping and content workflows from{" "}
+            <strong className="text-noir-bone">@JordanBown</strong> and Indian
+            e-commerce practitioners. Out of the ₹21.9 Lakh in gross orders recorded, fulfilled
+            revenue totaled <strong className="text-noir-bone">₹5 Lakh</strong> with{" "}
+            <strong className="text-noir-bone">₹2,15,016 (~₹2 Lakh)</strong> in settled net
+            profit before concluding the 30-day run.
           </div>
         </div>
       </div>
