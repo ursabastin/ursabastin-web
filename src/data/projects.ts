@@ -76,39 +76,17 @@ export const SHIPPED_SYSTEMS: SystemProject[] = [
       { label: "CAPABILITY", value: "Download + Convert" },
     ],
   },
-  {
-    id: "project-03",
-    index: "03",
-    name: "E******E E****E",
-    subtitle: "Unannounced Platform Product Blueprint & Research Vault (Title Masked)",
-    status: "100% AI-SYNTHESIZED • SEALED",
-    year: "2026",
-    repoUrl: "https://github.com/ursabastin",
-    humanDirection:
-      "Directed what needed to be figured out before building an upcoming platform: user behavior research, automated content generation rules, pricing structure, and product architecture.",
-    aiExecution:
-      "100% researched and synthesized by AI across 14 structured product, design, pricing, and architecture documents.",
-    whatItDoes: [
-      "Maps out the complete product blueprint, user flow, generation rules, and pricing model prior to public launch.",
-      "Project name (E******E E****E) and domain specifics remain masked until formal launch and ownership.",
-    ],
-    metrics: [
-      { label: "PROJECT NAME", value: "E******E E****E" },
-      { label: "EXECUTION", value: "100% AI-Synthesized" },
-      { label: "SCOPE", value: "14 Blueprints" },
-    ],
-  },
 ];
 
 export const FUTURE_PROJECT: FutureProjectSpec = {
-  id: "future-ip-01",
-  code: "FUTURE HORIZON // IP-01 [TITLE REDACTED]",
-  name: "L***S O* G***",
-  subtitle: "Unannounced Original Dark Fiction & Interactive Game IP (Title Masked Prior to Ownership)",
-  status: "FUTURE PROJECT • NAME & LORE SEALED",
+  id: "logs",
+  code: "PROJECT HORIZON // IP-01 [LOGS]",
+  name: "logs",
+  subtitle: "Original Dark Fiction & Interactive Game IP",
+  status: "ACTIVE PROJECT • LORE SEALED",
   quote: "Why do you play? You reach the water because you are thirsty.",
   overview:
-    "My long-term future project: an original interactive game experience built around mortal survival, strict physical laws, and psychological tension. The complete title, story details, world anomalies, and core mechanics are intentionally masked with ciphers until formal IP ownership and development milestones are locked.",
+    "My long-term project: an original interactive game experience built around mortal survival, strict physical laws, and psychological tension. Story details, world anomalies, and core mechanics are intentionally kept under lock and key while the master design codex is being compiled.",
   humanAndAiTrack:
     "Every raw concept, subconscious fragment, and world rule comes from my own mind. Right now, I use AI to organize and structure the 11-document Master Game Design Codex—while I spend the coming years learning the offline engineering and engine foundations required to build it properly.",
   pillars: [
@@ -129,7 +107,6 @@ export const FUTURE_PROJECT: FutureProjectSpec = {
     },
   ],
   antiGenericRules: [
-    "Full project title (L***S O* G***) and core world terminology are masked publicly to prevent premature copying prior to formal trademark registration.",
     "No 'chosen one' prophecies, convenient magic amulets, or melodramatic villain speeches.",
     "No mindless button-mashing or artificial stat inflation—every mechanic obeys strict physical and environmental rules.",
     "No premature story spoilers—narrative fragments are logged privately until the world is ready to be experienced firsthand.",
@@ -137,7 +114,7 @@ export const FUTURE_PROJECT: FutureProjectSpec = {
   redactedModules: [
     {
       code: "CODEX-01",
-      label: "Master Game Design Codex & Core Loop [L***S O* G***]",
+      label: "Master Game Design Codex & Core Loop [logs]",
       state: "ACTIVE IN VAULT",
     },
     {
@@ -157,8 +134,8 @@ export const FUTURE_PROJECT: FutureProjectSpec = {
     },
   ],
   metrics: [
-    { label: "PROJECT NAME", value: "L***S O* G***" },
+    { label: "PROJECT NAME", value: "logs" },
     { label: "ORIGIN", value: "100% Original Lore" },
-    { label: "PROTECTION", value: "Title & Plot Masked" },
+    { label: "STATUS", value: "Active Project" },
   ],
 };

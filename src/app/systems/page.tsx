@@ -9,9 +9,9 @@ import ViewportLoopVideo from "@/components/ViewportLoopVideo";
 import { SHIPPED_SYSTEMS, FUTURE_PROJECT } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "01 // Products, Proof of Deeds & Future Horizon — URSABASTIN",
+  title: "01 // Products, Proof of Deeds & Active Flagship — URSABASTIN",
   description:
-    "AI-built products, verified 30-day D2C commerce execution proof (₹21.9L GMV / ₹5L realized / ₹2L profit), and the unannounced future flagship IP (L***S O* G***) by Ursabastin.",
+    "AI-built products, verified 30-day D2C commerce execution proof (₹21.9L GMV / ₹5L realized / ₹2L profit), and the active flagship project logs by Ursabastin.",
 };
 
 export default function SystemsPage() {
@@ -142,7 +142,7 @@ export default function SystemsPage() {
         {/* Verified Past Commercial Execution */}
         <CommercialProofSection />
 
-        {/* Future Horizon Detailed Section: Interactive Ciphered Title */}
+        {/* Active Flagship Section: logs */}
         <article
           id={FUTURE_PROJECT.id}
           className="border-2 border-noir-bone bg-noir-surface p-4 sm:p-8 space-y-5 sm:space-y-6 scroll-mt-16"
@@ -152,12 +152,12 @@ export default function SystemsPage() {
               <div className="text-[9px] sm:text-[10px] font-bold text-noir-ochre tracking-wider sm:tracking-widest uppercase">
                 {FUTURE_PROJECT.code}
               </div>
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-1">
-                <h2 className="text-lg sm:text-2xl">
-                  <CipherTitle pattern={FUTURE_PROJECT.name} />
+              <div className="flex flex-wrap items-baseline gap-2 mt-1">
+                <h2 className="font-display text-lg sm:text-2xl font-bold text-noir-bone">
+                  {FUTURE_PROJECT.name}
                 </h2>
-                <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 bg-noir-bg border border-noir-border text-noir-dim tracking-widest">
-                  LIVE CIPHER MASK
+                <span className="font-mono text-xs sm:text-sm text-noir-dim">
+                  - active project
                 </span>
               </div>
             </div>

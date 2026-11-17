@@ -224,8 +224,8 @@ export default function CommercialProofSection() {
             <strong className="text-noir-bone">@JordanBown</strong> on YouTube,
             Indian dropshipping YouTubers, and what was trending on Instagram.
             While the dashboard spiked to ₹21.9 Lakh in gross orders placed,
-            the real fulfilled revenue before I closed the store (out of fear
-            for my mom&apos;s bank accounts) was{" "}
+            the real fulfilled revenue before I closed the store (due to personal
+            banking compliance limits) was{" "}
             <strong className="text-noir-bone">₹5 Lakh</strong>, and the actual
             net profit was{" "}
             <strong className="text-noir-bone">

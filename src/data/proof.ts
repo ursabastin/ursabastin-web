@@ -17,11 +17,11 @@ export const SNEASER_EXECUTION_SUMMARY = {
   title: "D2C Footwear Blitz (2024) — Following YouTube & IG Trends",
   status: "CLOSED IN 1 MONTH • ₹2L REAL PROFIT",
   headline:
-    "I can't claim I invented or learned anything groundbreaking here—I simply followed what @JordanBown taught on YouTube, combined it with Indian e-commerce YouTubers and an Instagram Reel trend, made ₹5 Lakh in real revenue (₹2 Lakh actual profit) in 1 month, and shut it down because the numbers got too high on my mom's accounts.",
+    "I can't claim I invented or learned anything groundbreaking here—I simply followed what @JordanBown taught on YouTube, combined it with Indian e-commerce YouTubers and an Instagram Reel trend, made ₹5 Lakh in real revenue (₹2 Lakh actual profit) in 1 month, and shut it down because the numbers got too high on personal accounts.",
   storyParagraphs: [
     "Just like I don't pretend I wrote the code that AI generated for my software projects, I won't pretend I was some e-commerce genius here. I watched @JordanBown on YouTube, followed step-by-step tutorials from Indian dropshipping YouTubers to connect a Shopify store with Roposo Clout, and posted the exact kind of footwear Reels that were already trending on Instagram.",
     "With just 10 posts riding that Instagram trend, two Reels hit 2 Million and 1 Million views—reaching 16 Lakh (1.6M) accounts in 30 days and sending 41,280 sessions to the site. Between April 1 and April 15, 2024, dashboard order volume spiked to ₹2.19 Million (₹21.9 Lakh) across 1,180 orders, hitting ₹4.73 Lakh in a single day (April 11) with 103 live visitors on the store.",
-    "Why I closed the store in just 1 month: Everything was set up under my mother's personal bank accounts. When I saw the order numbers climb past ₹21 Lakh that fast, I got scared of what that volume would do to her accounts and taxes. So I shut the store down after 1 month. Out of that spike, the real fulfilled revenue was ₹5 Lakh and the actual net profit paid out was ₹2.15 Lakh (₹2,15,016).",
+    "Why I closed the store in just 1 month: Everything was running under personal accounts. When I saw the order numbers climb past ₹21 Lakh that fast, I recognized the immediate compliance risk and tax complexity of running that scale on personal accounts. So I shut the store down after 1 month. Out of that spike, the real fulfilled revenue was ₹5 Lakh and the actual net profit paid out was ₹2.15 Lakh (₹2,15,016).",
   ],
   keyNumbers: [
     {
@@ -52,7 +52,7 @@ export const SNEASER_EXECUTION_SUMMARY = {
     {
       label: "TIME LIVE",
       value: "1 Month",
-      sub: "Closed—scared for mom's account",
+      sub: "Closed—personal account limit",
     },
   ],
   executionPillars: [
@@ -73,8 +73,8 @@ export const SNEASER_EXECUTION_SUMMARY = {
     },
     {
       step: "04 // WHY I CLOSED IT IN 1 MONTH",
-      heading: "Scared Because It Was on My Mom's Accounts",
-      body: "The revenue and order numbers got too high too fast, and everything was linked to my mom's accounts. I got scared of the trouble it could cause for her, so I closed the store after just 1 month.",
+      heading: "Closed Cleanly on Personal Accounts",
+      body: "The revenue and order numbers got too high too fast on personal accounts. Recognizing compliance limits and banking friction, I closed the store after just 1 month.",
     },
   ],
 };
@@ -108,7 +108,7 @@ export const PROOF_IMAGES: ProofImageItem[] = [
     caption:
       "Photo of my laptop screen on Roposo Clout Payments showing the actual net profit paid out (₹2,15,016 total after product & shipping costs).",
     technicalNote:
-      "Includes single weekly payout CITIN24458152083 of ₹1,45,730.50 on 26 Apr 2024.",
+      "Includes single weekly payout of ₹1,45,730.50 on 26 Apr 2024 [Ref: CITIN********083].",
   },
   {
     id: "proof-day-473k",
@@ -123,7 +123,7 @@ export const PROOF_IMAGES: ProofImageItem[] = [
     caption:
       "Single-day spike on April 11, 2024: ₹4,73,020 in orders placed, 9,650 sessions, 251 orders, and 103 people on the store at once.",
     technicalNote:
-      "This was the point where the volume started getting scary on my mom's accounts.",
+      "This was the point where daily order volume began exceeding personal account limits.",
   },
   {
     id: "proof-reach-16l",

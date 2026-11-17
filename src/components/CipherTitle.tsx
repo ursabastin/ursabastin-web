@@ -11,7 +11,7 @@ interface CipherTitleProps {
 }
 
 export default function CipherTitle({
-  pattern = "L***S O* G***",
+  pattern = "E******E E****E",
   className = "",
 }: CipherTitleProps) {
   const [glyphs, setGlyphs] = useState<string[]>(() =>

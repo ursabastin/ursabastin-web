@@ -217,15 +217,15 @@ export default function HomePage() {
         {/* Verified Past Execution & Proof of Deeds */}
         <CommercialProofSection />
 
-        {/* Future Horizon Flagship: Interactive Ciphered Title (L***S O* G***) */}
+        {/* Flagship Project: logs */}
         <section className="space-y-3">
           <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-1.5">
             <span className="text-[10px] sm:text-[11px] font-semibold text-noir-ochre tracking-wider sm:tracking-widest uppercase">
-              {"//"} FUTURE FLAGSHIP PROJECT (UNANNOUNCED)
+              {"//"} FLAGSHIP PROJECT
             </span>
             <span className="inline-flex items-center space-x-1 text-[9px] sm:text-[10px] text-noir-dim tracking-wider sm:tracking-widest uppercase">
               <Lock size={11} className="text-noir-ochre shrink-0" />
-              <span>NAME &amp; LORE REDACTED</span>
+              <span>ACTIVE PROJECT • LORE SEALED</span>
             </span>
           </div>
 
@@ -235,12 +235,12 @@ export default function HomePage() {
                 <div className="text-[9px] sm:text-[10px] font-bold text-noir-ochre tracking-wider sm:tracking-widest uppercase">
                   {FUTURE_PROJECT.code}
                 </div>
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                  <h2 className="text-lg sm:text-2xl">
-                    <CipherTitle pattern={FUTURE_PROJECT.name} />
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <h2 className="font-display text-lg sm:text-2xl font-bold text-noir-bone">
+                    {FUTURE_PROJECT.name}
                   </h2>
-                  <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 bg-noir-bg border border-noir-border text-noir-dim tracking-widest">
-                    LIVE CIPHER MASK
+                  <span className="font-mono text-xs sm:text-sm text-noir-dim">
+                    - active project
                   </span>
                 </div>
                 <p className="text-xs text-noir-ash leading-snug">
@@ -311,7 +311,7 @@ export default function HomePage() {
                 href={`/systems#${FUTURE_PROJECT.id}`}
                 className="w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 bg-noir-bone text-noir-bg text-[11px] font-bold tracking-wider hover:bg-noir-ochre transition-colors"
               >
-                <span>READ FULL FUTURE PROJECT DOSSIER</span>
+                <span>READ FULL PROJECT DOSSIER</span>
                 <ArrowRight size={12} />
               </Link>
             </div>
