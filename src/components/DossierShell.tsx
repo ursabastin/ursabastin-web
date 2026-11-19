@@ -10,6 +10,7 @@ import DesktopSideline3D from "@/components/DesktopSideline3D";
 const NAV_ITEMS = [
   { index: "00", label: "OVERVIEW", href: "/" },
   { index: "01", label: "PRODUCTS", href: "/systems" },
+  { index: "02", label: "ACADEMICS", href: "/academics" },
 ];
 
 const TAGGED_RECIPIENT = "ursabastin+site@gmail.com";
@@ -240,7 +241,7 @@ export default function DossierShell({ children }: DossierShellProps) {
           {/* Navigation Index */}
           <nav
             aria-label="Primary Navigation"
-            className="mt-4 sm:mt-5 flex items-center gap-x-6 gap-y-2 text-[11px]"
+            className="mt-4 sm:mt-5 flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 text-[11px]"
           >
             {NAV_ITEMS.map((item) => {
               const active = isRouteActive(item.href);
