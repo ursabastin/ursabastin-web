@@ -78,12 +78,17 @@ export default function AcademicsPortal() {
 
         <div className="inline-flex items-center space-x-2 px-2.5 py-1 bg-noir-ochre-muted border border-noir-border text-[9px] sm:text-[10px] font-bold text-noir-ochre tracking-wider sm:tracking-widest uppercase">
           <GraduationCap size={12} className="shrink-0" />
-          <span>{ACADEMIC_META.curriculum} • DEGREE ARCHITECTURE</span>
+          <span>{ACADEMIC_META.curriculum} • SYSTEMS VAULT</span>
         </div>
 
-        <h1 className="font-display text-xl sm:text-3xl font-bold text-noir-bone tracking-tight leading-snug">
-          {ACADEMIC_META.title}
-        </h1>
+        <div className="space-y-1">
+          <h1 className="font-display text-xl sm:text-3xl font-bold text-noir-bone tracking-tight leading-snug">
+            Curriculum Engine &amp; Systems Vault
+          </h1>
+          <div className="text-[11px] sm:text-xs font-mono font-semibold text-noir-ochre tracking-wider uppercase">
+            {ACADEMIC_META.title}
+          </div>
+        </div>
 
         <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
           {ACADEMIC_META.description}

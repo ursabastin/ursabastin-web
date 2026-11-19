@@ -331,8 +331,8 @@ export default function NoiseImmunityLab() {
             ref={analogCanvasRef}
             className="w-full h-[185px] border border-noir-border bg-noir-surface block"
           />
-          <p className="text-[11px] text-noir-ash leading-relaxed">
-            Every millivolt of noise adds directly to the continuous signal—shape distortion cannot be cleanly separated once mixed.
+          <p className="text-[11px] font-medium text-[#A82835] leading-relaxed">
+            Analog: Voltage shifts = permanently ruined data.
           </p>
         </div>
 
@@ -362,8 +362,8 @@ export default function NoiseImmunityLab() {
               {recoveredBits.join(" ")}
             </span>
           </div>
-          <p className="text-[11px] text-noir-ash leading-relaxed">
-            As long as electrical hum stays below the forbidden gap (0.8 V – 2.0 V), the receiver still reads the exact stream <strong>1 0 1 1 0 1 0 0</strong> without a single bit error.
+          <p className="text-[11px] font-medium text-[#1B6B46] leading-relaxed">
+            Digital: Noise shakes the wire, receiver still reads exact [1, 0, 1, 1, 0, 1, 0, 0].
           </p>
         </div>
       </div>

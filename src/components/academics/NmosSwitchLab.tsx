@@ -241,6 +241,28 @@ export default function NmosSwitchLab() {
             >
               GND (0 V)
             </text>
+
+            {/* Animated Current Flow Pulses when Switch is Closed */}
+            {gateHigh && (
+              <g>
+                <path
+                  d="M 176 30 L 176 48 M 176 88 L 176 106 M 176 140 L 176 246"
+                  fill="none"
+                  stroke="#34d399"
+                  strokeWidth="3.2"
+                  strokeDasharray="6 6"
+                  strokeLinecap="round"
+                >
+                  <animate
+                    attributeName="stroke-dashoffset"
+                    from="12"
+                    to="0"
+                    dur="0.7s"
+                    repeatCount="indefinite"
+                  />
+                </path>
+              </g>
+            )}
           </svg>
         </div>
 
@@ -463,8 +485,36 @@ export default function NmosSwitchLab() {
             >
               {gateHigh ? "(Saturation • 1)" : "(Open Circuit • 0)"}
             </text>
+
+            {/* Animated Current Flow through Induced N-Channel when Gate = +5 V */}
+            {gateHigh && (
+              <g>
+                <path
+                  d="M 196 30 L 196 48 M 196 88 L 196 106 M 196 140 L 196 174 L 178 174 L 178 209 L 196 209 L 196 246"
+                  fill="none"
+                  stroke="#34d399"
+                  strokeWidth="3.2"
+                  strokeDasharray="6 6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <animate
+                    attributeName="stroke-dashoffset"
+                    from="12"
+                    to="0"
+                    dur="0.7s"
+                    repeatCount="indefinite"
+                  />
+                </path>
+              </g>
+            )}
           </svg>
         </div>
+      </div>
+
+      {/* Physical Switch Punchline Callout */}
+      <div className="p-3 sm:p-3.5 bg-noir-bg border border-noir-border border-l-4 border-l-noir-ochre text-xs text-noir-bone font-medium leading-relaxed">
+        <strong>Core Hardware Principle:</strong> Hardware is just billions of microscopic light switches. That is why every computer at the bottom only counts in <strong>0</strong> and <strong>1</strong>.
       </div>
 
       {/* Textbook Hardware Telemetry Strip */}

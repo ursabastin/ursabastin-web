@@ -135,19 +135,462 @@ export default function OdometerBitClusterLab() {
 
   return (
     <div className="space-y-5">
-      {/* Part A: Core Vocabulary & 4 Number Systems Cards */}
+      {/* Part A (SHOW FIRST): Interactive Live Odometer (0–31) & SVG Bit Compression */}
+      <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-3">
+          <div className="space-y-0.5">
+            <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+              LAB 2A // LIVE 4-BASE ODOMETER (0 – 31) &amp; BIT COMPRESSION
+            </div>
+            <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
+              Watch Binary, Octal &amp; Hexadecimal Count Together
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setValue((v) => Math.max(0, v - 1))}
+              className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 bg-noir-bg border border-noir-border hover:border-noir-bone text-xs font-mono font-bold text-noir-bone inline-flex items-center justify-center space-x-1 transition-colors"
+            >
+              <Minus size={13} />
+              <span>STEP −1</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setValue((v) => Math.min(31, v + 1))}
+              className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 bg-noir-bone text-noir-bg hover:bg-noir-ochre text-xs font-mono font-bold inline-flex items-center justify-center space-x-1 transition-colors"
+            >
+              <Plus size={13} />
+              <span>STEP +1</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Slider & Milestone Chips */}
+        <div className="p-3 sm:p-4 bg-noir-bg border border-noir-border space-y-3">
+          <div className="flex items-center justify-between gap-2 text-xs font-mono">
+            <label htmlFor="odometer-slider" className="font-bold text-noir-bone uppercase">
+              PHYSICAL ITEM COUNT (0 – 31)
+            </label>
+            <span className="font-bold text-noir-ochre">{clamped}</span>
+          </div>
+
+          <input
+            id="odometer-slider"
+            type="range"
+            min={0}
+            max={31}
+            value={clamped}
+            onChange={(e) => setValue(Number(e.target.value))}
+            className="w-full accent-[#9A6B10] cursor-pointer"
+          />
+
+          <div className="flex flex-wrap gap-1.5">
+            {MILESTONES.map((m) => (
+              <button
+                key={m.val}
+                type="button"
+                onClick={() => setValue(m.val)}
+                className={`min-h-[36px] px-2.5 py-1 border text-[10px] font-mono font-bold transition-colors ${
+                  clamped === m.val
+                    ? "bg-noir-bone text-noir-bg border-noir-bone"
+                    : "bg-noir-surface border-noir-border text-noir-ash hover:border-noir-bone"
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 4 Simultaneous Odometer Displays with Rollover / Hex Emphasis */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="p-3 bg-noir-bg border border-noir-border font-mono space-y-1">
+            <div className="text-[9px] text-noir-dim tracking-wider uppercase">
+              DECIMAL (r = 10)
+            </div>
+            <div className="text-lg sm:text-xl font-bold text-noir-bone">
+              ({clamped})<sub>10</sub>
+            </div>
+          </div>
+
+          <div className="p-3 bg-noir-bg border border-[#1E5680]/50 font-mono space-y-1">
+            <div className="text-[9px] text-[#1E5680] font-bold tracking-wider uppercase">
+              BINARY (r = 2)
+            </div>
+            <div className="text-lg sm:text-xl font-bold text-[#1E5680] tracking-wider">
+              ({bin5})<sub>2</sub>
+            </div>
+          </div>
+
+          <div
+            className={`p-3 bg-noir-bg border font-mono space-y-1 transition-all ${
+              clamped === 8
+                ? "border-[#1B6B46] ring-2 ring-[#1B6B46]/35 bg-[#1B6B46]/5"
+                : "border-[#1B6B46]/50"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-1 text-[9px] text-[#1B6B46] font-bold tracking-wider uppercase">
+              <span>OCTAL (r = 8)</span>
+              {clamped === 8 && (
+                <span className="px-1 py-0.5 bg-[#1B6B46] text-[#F4F1E8] text-[8px] animate-pulse">
+                  7 → (10)₈!
+                </span>
+              )}
+            </div>
+            <div className="text-lg sm:text-xl font-bold text-[#1B6B46]">
+              ({octStr})<sub>8</sub>
+            </div>
+          </div>
+
+          <div
+            className={`p-3 bg-noir-bg border font-mono space-y-1 transition-all ${
+              clamped >= 10 && clamped <= 16
+                ? "border-noir-ochre ring-2 ring-[#9A6B10]/35 bg-noir-ochre-muted/50"
+                : "border-noir-ochre"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-1 text-[9px] text-noir-ochre font-bold tracking-wider uppercase">
+              <span>HEX (r = 16)</span>
+              {clamped >= 10 && clamped <= 15 && (
+                <span className="px-1 py-0.5 bg-noir-ochre text-[#F4F1E8] text-[8px] animate-pulse">
+                  HEX {hexStr} = {clamped}
+                </span>
+              )}
+              {clamped === 16 && (
+                <span className="px-1 py-0.5 bg-[#1B6B46] text-[#F4F1E8] text-[8px] animate-pulse">
+                  F → (10)₁₆!
+                </span>
+              )}
+            </div>
+            <div className="text-lg sm:text-xl font-bold text-noir-ochre">
+              ({hexStr})<sub>16</sub>
+            </div>
+          </div>
+        </div>
+
+        {/* Dynamic Plain-English Rollover Callout */}
+        <div
+          className="p-3 bg-noir-bg border-l-4 border border-noir-border space-y-1 text-xs"
+          style={{ borderLeftColor: callout.color }}
+        >
+          <div
+            className="text-[10px] font-mono font-bold uppercase tracking-wider"
+            style={{ color: callout.color }}
+          >
+            {callout.tag}
+          </div>
+          <p className="text-noir-bone leading-relaxed">{callout.body}</p>
+        </div>
+
+        {/* Live SVG Bit Compression Folding Diagrams (Mobile-Large Dual Panel) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {/* Diagram 1: 3 Bits Fold -> 1 Octal Digit */}
+          <div className="p-3 bg-noir-bg border border-noir-border space-y-2">
+            <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+              <span className="font-bold text-[#1B6B46] uppercase">
+                BIT COMPRESSION • 3 BITS → 1 OCTAL
+              </span>
+              <span className="text-noir-dim">2³ = 8</span>
+            </div>
+
+            <svg
+              viewBox="0 0 320 155"
+              className="w-full h-auto block"
+              role="img"
+              aria-label="Live bit compression diagram folding two groups of 3 binary bits into octal digits"
+            >
+              <rect
+                x="3"
+                y="3"
+                width="314"
+                height="149"
+                fill="#F4F1E8"
+                stroke="#CFCAC0"
+                strokeWidth="1"
+              />
+              <text
+                x="160"
+                y="19"
+                textAnchor="middle"
+                fontSize="9.5"
+                fontWeight="700"
+                fontFamily="monospace"
+                fill="#4E4C46"
+              >
+                GROUP 3 BITS FROM RIGHT (4 • 2 • 1 WEIGHTS)
+              </text>
+
+              {/* High 3 bits: x = 20, 56, 92 */}
+              {octalClusters[0].bits.split("").map((b, i) => {
+                const bx = 20 + i * 36;
+                return (
+                  <g key={`oct-h-${i}`}>
+                    <rect
+                      x={bx}
+                      y="27"
+                      width="32"
+                      height="28"
+                      fill={b === "1" ? "rgba(30, 86, 128, 0.14)" : "#ECE9DF"}
+                      stroke="#1E5680"
+                      strokeWidth="1.4"
+                    />
+                    <text
+                      x={bx + 16}
+                      y="46"
+                      textAnchor="middle"
+                      fontSize="13.5"
+                      fontWeight="700"
+                      fontFamily="monospace"
+                      fill="#1E5680"
+                    >
+                      {b}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Low 3 bits: x = 196, 232, 268 */}
+              {octalClusters[1].bits.split("").map((b, i) => {
+                const bx = 196 + i * 36;
+                return (
+                  <g key={`oct-l-${i}`}>
+                    <rect
+                      x={bx}
+                      y="27"
+                      width="32"
+                      height="28"
+                      fill={b === "1" ? "rgba(30, 86, 128, 0.14)" : "#ECE9DF"}
+                      stroke="#1E5680"
+                      strokeWidth="1.4"
+                    />
+                    <text
+                      x={bx + 16}
+                      y="46"
+                      textAnchor="middle"
+                      fontSize="13.5"
+                      fontWeight="700"
+                      fontFamily="monospace"
+                      fill="#1E5680"
+                    >
+                      {b}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Folding Funnel Brackets */}
+              <path d="M 22 59 L 22 68 L 122 68 L 122 59" fill="none" stroke="#1B6B46" strokeWidth="1.6" />
+              <line x1="72" y1="68" x2="72" y2="85" stroke="#1B6B46" strokeWidth="1.8" />
+              <polygon points="72,91 67,83 77,83" fill="#1B6B46" />
+
+              <path d="M 198 59 L 198 68 L 298 68 L 298 59" fill="none" stroke="#1B6B46" strokeWidth="1.6" />
+              <line x1="248" y1="68" x2="248" y2="85" stroke="#1B6B46" strokeWidth="1.8" />
+              <polygon points="248,91 243,83 253,83" fill="#1B6B46" />
+
+              <text x="160" y="79" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#1B6B46">
+                FOLD ×3
+              </text>
+
+              {/* Output Octal Digit Pills */}
+              <rect
+                x="42"
+                y="93"
+                width="60"
+                height="34"
+                fill="rgba(27, 107, 70, 0.12)"
+                stroke="#1B6B46"
+                strokeWidth="1.8"
+              />
+              <text x="72" y="116" textAnchor="middle" fontSize="16" fontWeight="800" fontFamily="monospace" fill="#1B6B46">
+                {octalClusters[0].digit}
+              </text>
+
+              <rect
+                x="218"
+                y="93"
+                width="60"
+                height="34"
+                fill="rgba(27, 107, 70, 0.12)"
+                stroke="#1B6B46"
+                strokeWidth="1.8"
+              />
+              <text x="248" y="116" textAnchor="middle" fontSize="16" fontWeight="800" fontFamily="monospace" fill="#1B6B46">
+                {octalClusters[1].digit}
+              </text>
+
+              <text x="160" y="145" textAnchor="middle" fontSize="10.5" fontWeight="700" fontFamily="monospace" fill="#181816">
+                ({bin6})
+                <tspan baselineShift="sub" fontSize="8">2</tspan>
+                {" = "}({octStr})
+                <tspan baselineShift="sub" fontSize="8">8</tspan>
+              </text>
+            </svg>
+          </div>
+
+          {/* Diagram 2: 4 Bits Fold -> 1 Hex Nibble */}
+          <div className="p-3 bg-noir-bg border border-noir-border space-y-2">
+            <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+              <span className="font-bold text-noir-ochre uppercase">
+                BIT COMPRESSION • 4 BITS → 1 HEX NIBBLE
+              </span>
+              <span className="text-noir-dim">2⁴ = 16</span>
+            </div>
+
+            <svg
+              viewBox="0 0 320 155"
+              className="w-full h-auto block"
+              role="img"
+              aria-label="Live bit compression diagram folding two 4-bit nibbles into hexadecimal digits"
+            >
+              <rect
+                x="3"
+                y="3"
+                width="314"
+                height="149"
+                fill="#F4F1E8"
+                stroke="#CFCAC0"
+                strokeWidth="1"
+              />
+              <text
+                x="160"
+                y="19"
+                textAnchor="middle"
+                fontSize="9.5"
+                fontWeight="700"
+                fontFamily="monospace"
+                fill="#4E4C46"
+              >
+                8 BITS (1 BYTE) = TWO 4-BIT NIBBLES (8 • 4 • 2 • 1)
+              </text>
+
+              {/* Upper Nibble: x = 14, 46, 78, 110 */}
+              {hexNibbles[0].bits.split("").map((b, i) => {
+                const bx = 14 + i * 32;
+                return (
+                  <g key={`hex-u-${i}`}>
+                    <rect
+                      x={bx}
+                      y="27"
+                      width="28"
+                      height="28"
+                      fill={b === "1" ? "rgba(30, 86, 128, 0.14)" : "#ECE9DF"}
+                      stroke="#1E5680"
+                      strokeWidth="1.4"
+                    />
+                    <text
+                      x={bx + 14}
+                      y="46"
+                      textAnchor="middle"
+                      fontSize="13"
+                      fontWeight="700"
+                      fontFamily="monospace"
+                      fill="#1E5680"
+                    >
+                      {b}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Lower Nibble: x = 182, 214, 246, 278 */}
+              {hexNibbles[1].bits.split("").map((b, i) => {
+                const bx = 182 + i * 32;
+                return (
+                  <g key={`hex-l-${i}`}>
+                    <rect
+                      x={bx}
+                      y="27"
+                      width="28"
+                      height="28"
+                      fill={b === "1" ? "rgba(30, 86, 128, 0.14)" : "#ECE9DF"}
+                      stroke="#1E5680"
+                      strokeWidth="1.4"
+                    />
+                    <text
+                      x={bx + 14}
+                      y="46"
+                      textAnchor="middle"
+                      fontSize="13"
+                      fontWeight="700"
+                      fontFamily="monospace"
+                      fill="#1E5680"
+                    >
+                      {b}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Folding Funnel Brackets */}
+              <path d="M 16 59 L 16 68 L 136 68 L 136 59" fill="none" stroke="#9A6B10" strokeWidth="1.6" />
+              <line x1="76" y1="68" x2="76" y2="85" stroke="#9A6B10" strokeWidth="1.8" />
+              <polygon points="76,91 71,83 81,83" fill="#9A6B10" />
+
+              <path d="M 184 59 L 184 68 L 304 68 L 304 59" fill="none" stroke="#9A6B10" strokeWidth="1.6" />
+              <line x1="244" y1="68" x2="244" y2="85" stroke="#9A6B10" strokeWidth="1.8" />
+              <polygon points="244,91 239,83 249,83" fill="#9A6B10" />
+
+              <text x="160" y="79" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#9A6B10">
+                FOLD ×4
+              </text>
+
+              {/* Output Hex Digit Pills */}
+              <rect
+                x="46"
+                y="93"
+                width="60"
+                height="34"
+                fill="rgba(154, 107, 16, 0.14)"
+                stroke="#9A6B10"
+                strokeWidth="1.8"
+              />
+              <text x="76" y="116" textAnchor="middle" fontSize="16" fontWeight="800" fontFamily="monospace" fill="#9A6B10">
+                {hexNibbles[0].digit}
+              </text>
+
+              <rect
+                x="214"
+                y="93"
+                width="60"
+                height="34"
+                fill="rgba(154, 107, 16, 0.14)"
+                stroke="#9A6B10"
+                strokeWidth="1.8"
+              />
+              <text x="244" y="116" textAnchor="middle" fontSize="16" fontWeight="800" fontFamily="monospace" fill="#9A6B10">
+                {hexNibbles[1].digit}
+              </text>
+
+              <text x="160" y="145" textAnchor="middle" fontSize="10.5" fontWeight="700" fontFamily="monospace" fill="#181816">
+                ({bin8})
+                <tspan baselineShift="sub" fontSize="8">2</tspan>
+                {" = "}({hexNibbles[0].digit}{hexNibbles[1].digit})
+                <tspan baselineShift="sub" fontSize="8">16</tspan>
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        {/* Compression Takeaway Banner */}
+        <div className="p-3 bg-noir-bg border border-noir-border border-l-4 border-l-noir-ochre text-xs text-noir-bone leading-relaxed">
+          <strong>Why Octal &amp; Hex Exist:</strong> Octal and Hex are just zip-files for binary so human programmers don&apos;t go blind reading long strings of 0s and 1s.
+        </div>
+      </div>
+
+      {/* Part B: Core Vocabulary & 4 Number Systems Cards (Below Odometer) */}
       <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
         <div className="space-y-1.5 border-b border-noir-border pb-3">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            CONCEPT 2A // RADIX, BIT CLUSTERS &amp; THE 4 NUMBER SYSTEMS
+            CONCEPT 2B // CORE VOCABULARY &amp; THE 4 RADICES
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
             Decimal, Binary, Octal &amp; Hexadecimal (r ∈ &#123;2, 8, 10, 16&#125;)
           </h3>
           <p className="text-xs text-noir-ash leading-relaxed">
             In a <strong>positional number system</strong>, every column carries a power of its{" "}
-            <strong>radix (base r)</strong>. Computers only speak <strong>Binary (r = 2)</strong> in silicon, while{" "}
-            <strong>Octal (r = 8)</strong> and <strong>Hexadecimal (r = 16)</strong> exist purely as human shorthands that pack 3 or 4 binary bits into a single clean digit.
+            <strong>radix (base r)</strong>. Every physical count above stays identical — only the grouping radix changes.
           </p>
         </div>
 
@@ -209,184 +652,6 @@ export default function OdometerBitClusterLab() {
               <p className="text-xs text-noir-ash leading-relaxed">{card.note}</p>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Part B: Interactive Widget 3 — Side-by-Side Odometer (0–31) & Bit Clustering */}
-      <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-3">
-          <div className="space-y-0.5">
-            <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-              WIDGET 3 // SIDE-BY-SIDE ODOMETER (0 – 31) &amp; BIT CLUSTERING
-            </div>
-            <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-              Watch Binary, Octal &amp; Hexadecimal Count Together
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setValue((v) => Math.max(0, v - 1))}
-              className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 bg-noir-bg border border-noir-border hover:border-noir-bone text-xs font-mono font-bold text-noir-bone inline-flex items-center justify-center space-x-1 transition-colors"
-            >
-              <Minus size={13} />
-              <span>STEP −1</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setValue((v) => Math.min(31, v + 1))}
-              className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 bg-noir-bone text-noir-bg hover:bg-noir-ochre text-xs font-mono font-bold inline-flex items-center justify-center space-x-1 transition-colors"
-            >
-              <Plus size={13} />
-              <span>STEP +1</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Slider & Milestone Chips */}
-        <div className="p-3 sm:p-4 bg-noir-bg border border-noir-border space-y-3">
-          <div className="flex items-center justify-between gap-2 text-xs font-mono">
-            <label htmlFor="odometer-slider" className="font-bold text-noir-bone uppercase">
-              COUNTER VALUE (0 – 31)
-            </label>
-            <span className="font-bold text-noir-ochre">{clamped}</span>
-          </div>
-
-          <input
-            id="odometer-slider"
-            type="range"
-            min={0}
-            max={31}
-            value={clamped}
-            onChange={(e) => setValue(Number(e.target.value))}
-            className="w-full accent-[#9A6B10] cursor-pointer"
-          />
-
-          <div className="flex flex-wrap gap-1.5">
-            {MILESTONES.map((m) => (
-              <button
-                key={m.val}
-                type="button"
-                onClick={() => setValue(m.val)}
-                className={`min-h-[36px] px-2.5 py-1 border text-[10px] font-mono font-bold transition-colors ${
-                  clamped === m.val
-                    ? "bg-noir-bone text-noir-bg border-noir-bone"
-                    : "bg-noir-surface border-noir-border text-noir-ash hover:border-noir-bone"
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* 4 Simultaneous Odometer Displays */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="p-3 bg-noir-bg border border-noir-border font-mono space-y-1">
-            <div className="text-[9px] text-noir-dim tracking-wider uppercase">
-              DECIMAL (r = 10)
-            </div>
-            <div className="text-lg sm:text-xl font-bold text-noir-bone">
-              ({clamped})<sub>10</sub>
-            </div>
-          </div>
-
-          <div className="p-3 bg-noir-bg border border-[#1E5680]/50 font-mono space-y-1">
-            <div className="text-[9px] text-[#1E5680] font-bold tracking-wider uppercase">
-              BINARY (r = 2)
-            </div>
-            <div className="text-lg sm:text-xl font-bold text-[#1E5680] tracking-wider">
-              ({bin5})<sub>2</sub>
-            </div>
-          </div>
-
-          <div className="p-3 bg-noir-bg border border-[#1B6B46]/50 font-mono space-y-1">
-            <div className="text-[9px] text-[#1B6B46] font-bold tracking-wider uppercase">
-              OCTAL (r = 8)
-            </div>
-            <div className="text-lg sm:text-xl font-bold text-[#1B6B46]">
-              ({octStr})<sub>8</sub>
-            </div>
-          </div>
-
-          <div className="p-3 bg-noir-bg border border-noir-ochre font-mono space-y-1">
-            <div className="text-[9px] text-noir-ochre font-bold tracking-wider uppercase">
-              HEXADECIMAL (r = 16)
-            </div>
-            <div className="text-lg sm:text-xl font-bold text-noir-ochre">
-              ({hexStr})<sub>16</sub>
-            </div>
-          </div>
-        </div>
-
-        {/* Dynamic Plain-English Callout Strip */}
-        <div
-          className="p-3 bg-noir-bg border-l-2 space-y-1 text-xs"
-          style={{ borderColor: callout.color }}
-        >
-          <div
-            className="text-[10px] font-mono font-bold uppercase tracking-wider"
-            style={{ color: callout.color }}
-          >
-            {callout.tag}
-          </div>
-          <p className="text-noir-bone leading-relaxed">{callout.body}</p>
-        </div>
-
-        {/* Bottom Visual Bit-Clustering Boxes (3-Bit Octal & 4-Bit Hex Nibbles) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {/* 3-Bit Octal Clustering */}
-          <div className="p-3.5 bg-noir-bg border border-noir-border space-y-2.5">
-            <div className="text-[10px] font-bold text-[#1B6B46] uppercase tracking-wider">
-              3-BIT CLUSTERING → OCTAL (2<sup>3</sup> = 8)
-            </div>
-            <p className="text-[11px] text-noir-ash leading-relaxed">
-              Group bits in threes from the right (padded to 6 bits): each trio converts directly to one Octal digit (0–7).
-            </p>
-            <div className="grid grid-cols-2 gap-2 font-mono">
-              {octalClusters.map((grp, idx) => (
-                <div
-                  key={idx}
-                  className="p-2 bg-noir-surface border border-noir-border text-center"
-                >
-                  <div className="text-[9px] text-noir-dim">3-BIT GROUP {idx === 0 ? "HIGH" : "LOW"}</div>
-                  <div className="text-sm font-bold text-[#1E5680] tracking-widest mt-0.5">
-                    {grp.bits}
-                  </div>
-                  <div className="text-xs font-bold text-[#1B6B46] border-t border-noir-border mt-1 pt-1">
-                    → {grp.digit}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 4-Bit Hex Nibbles */}
-          <div className="p-3.5 bg-noir-bg border border-noir-border space-y-2.5">
-            <div className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
-              4-BIT NIBBLES → HEXADECIMAL (2<sup>4</sup> = 16)
-            </div>
-            <p className="text-[11px] text-noir-ash leading-relaxed">
-              Group bits in fours from the right (padded to 8 bits / 1 byte): each 4-bit nibble maps cleanly to 0–F.
-            </p>
-            <div className="grid grid-cols-2 gap-2 font-mono">
-              {hexNibbles.map((nib, idx) => (
-                <div
-                  key={idx}
-                  className="p-2 bg-noir-surface border border-noir-border text-center"
-                >
-                  <div className="text-[9px] text-noir-dim">NIBBLE {idx === 0 ? "UPPER" : "LOWER"}</div>
-                  <div className="text-sm font-bold text-[#1E5680] tracking-widest mt-0.5">
-                    {nib.bits}
-                  </div>
-                  <div className="text-xs font-bold text-noir-ochre border-t border-noir-border mt-1 pt-1">
-                    → {nib.digit}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
 

@@ -137,16 +137,13 @@ export default function PositionalWeightLab() {
   return (
     <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-3">
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            WIDGET 4 // RULE 1A: BASE r → DECIMAL (Σ d<sub>i</sub> × r<sup>i</sup>)
+            LAB 3 // RULE 1A: POSITIONAL WEIGHT LADDER (BASE r → DECIMAL)
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
             Positional Weight Grid &amp; University Exam Generator
           </h3>
-          <p className="text-xs text-noir-ash leading-relaxed">
-            <strong>Rule 1A:</strong> To convert any base <strong>r</strong> number into Decimal, multiply every digit by its column weight <strong>r<sup>i</sup></strong> and add the terms. Left of the dot uses positive powers (<strong>r<sup>0</sup> = 1, r<sup>1</sup>, r<sup>2</sup>…</strong>); right of the dot uses negative powers (<strong>r<sup>−1</sup> = 1/r, r<sup>−2</sup> = 1/r<sup>2</sup>…</strong>).
-          </p>
         </div>
 
         <div className="grid grid-cols-2 sm:flex gap-1.5 shrink-0">
@@ -225,16 +222,22 @@ export default function PositionalWeightLab() {
               return (
                 <React.Fragment key={`${idx}-${t.power}`}>
                   {showRadixPointBefore && (
-                    <div className="flex flex-col items-center justify-center px-2 bg-noir-ochre-muted border border-noir-border font-mono">
-                      <span className="text-[8px] text-noir-ochre font-bold uppercase">
-                        DOT
+                    <div className="flex flex-col items-center justify-center px-2.5 py-2 bg-noir-ochre-muted border-2 border-noir-ochre font-mono">
+                      <span className="text-[8px] text-noir-ochre font-extrabold tracking-wider uppercase">
+                        ANCHOR DOT
                       </span>
-                      <span className="text-xl font-bold text-noir-bone leading-none">
+                      <span className="text-2xl font-extrabold text-noir-ochre leading-none">
                         .
                       </span>
                     </div>
                   )}
-                  <div className="min-w-[68px] flex-1 sm:flex-initial p-2 bg-noir-bg border border-noir-border text-center space-y-1 font-mono flex flex-col justify-between">
+                  <div
+                    className={`min-w-[74px] flex-1 sm:flex-initial p-2 bg-noir-bg border text-center space-y-1 font-mono flex flex-col justify-between ${
+                      t.isFraction
+                        ? "border-[#1E5680]/60 border-b-2 border-b-[#1E5680]"
+                        : "border-noir-border border-b-2 border-b-noir-bone"
+                    }`}
+                  >
                     <div className="flex items-center justify-between gap-1 text-[8px] text-noir-dim">
                       <span>i={t.power}</span>
                       {isFirstInt && (
@@ -259,6 +262,12 @@ export default function PositionalWeightLab() {
                     <div className="text-[10px] text-[#1E5680] font-semibold">
                       × {base}
                       <sup>{t.power}</sup>
+                      {t.isFraction && (
+                        <div className="text-[9px] text-noir-ochre font-bold leading-tight mt-0.5">
+                          1/{Math.pow(base, Math.abs(t.power))} ={" "}
+                          {Number(t.weight.toFixed(4))}
+                        </div>
+                      )}
                     </div>
                     <div className="text-[10px] pt-1 border-t border-noir-border font-bold text-[#1B6B46]">
                       = {Number(t.product.toFixed(6))}
@@ -349,6 +358,16 @@ export default function PositionalWeightLab() {
           </div>
         </>
       )}
+
+      {/* Rule 1A Engineering Intuition (Below Interactive Ladder) */}
+      <div className="p-3.5 bg-noir-bg border border-noir-border border-l-4 border-l-noir-ochre text-xs text-noir-ash leading-relaxed space-y-1">
+        <div className="text-[10px] font-mono font-bold text-noir-ochre uppercase tracking-wider">
+          RULE 1A INTUITION // POSITIONAL WEIGHT LADDER
+        </div>
+        <p>
+          Every column is a multiplier pedestal anchored around the <strong className="text-noir-bone">radix dot (.)</strong>: moving left multiplies weight by <strong className="text-noir-bone">r</strong> each step (<strong className="text-noir-bone">r<sup>0</sup> = 1, r<sup>1</sup>, r<sup>2</sup>…</strong>), while moving right divides weight by <strong className="text-noir-bone">r</strong> each step (<strong className="text-noir-bone">r<sup>−1</sup> = 1/r, r<sup>−2</sup> = 1/r<sup>2</sup>…</strong>). Sum <strong className="text-noir-bone">Σ d<sub>i</sub> × r<sup>i</sup></strong> to land in Decimal.
+        </p>
+      </div>
     </div>
   );
 }

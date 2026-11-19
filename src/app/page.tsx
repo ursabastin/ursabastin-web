@@ -234,31 +234,31 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 bg-noir-ochre-muted border border-noir-border text-[9px] sm:text-[10px] font-bold text-noir-ochre tracking-wider uppercase">
                 <GraduationCap size={12} className="shrink-0" />
-                <span>{ACADEMIC_META.tag}</span>
+                <span>SYSTEMS LAB • NEP 2024 • BCA SCIENCE</span>
               </div>
               <span className="text-[9px] sm:text-[10px] px-2 py-0.5 bg-noir-bone text-noir-bg font-bold tracking-wider uppercase">
-                FY • SEM 1 ACTIVE
+                SEMESTER 1 • ACTIVE
               </span>
             </div>
 
             <div className="space-y-1.5">
               <h2 className="font-display text-lg sm:text-xl font-bold text-noir-bone tracking-tight leading-snug">
-                {ACADEMIC_META.title}
+                MES Abasaheb Garware College — Computer Hardware &amp; Discrete Logic
               </h2>
               <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
-                {ACADEMIC_META.description}
+                Interactive circuit simulations, transistor physics, and binary conversion engines built from first principles.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-2 text-[10px] font-mono">
-              <span className="px-2 py-1 bg-noir-bg border border-noir-border text-noir-ash">
-                FY / SY / TY
+              <span className="px-2 py-1 bg-noir-bg border border-noir-border text-noir-ochre font-semibold">
+                ELC-113: UNIT 1.1 ACTIVE
               </span>
               <span className="px-2 py-1 bg-noir-bg border border-noir-border text-noir-bone font-semibold">
-                FY SEM 1: ACTIVE
+                5 VISUAL STATIONS
               </span>
-              <span className="px-2 py-1 bg-noir-bg border border-noir-border text-noir-ochre font-semibold">
-                ELC-113 UNIT 1.1: 100% COMPLETE
+              <span className="px-2 py-1 bg-noir-bg border border-noir-border text-noir-ash">
+                MOBILE-READY LAB
               </span>
             </div>
 
@@ -274,7 +274,7 @@ export default function HomePage() {
                 href="/academics"
                 className="inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 bg-noir-bone text-noir-bg font-bold tracking-wider hover:bg-noir-ochre transition-colors"
               >
-                <span>OPEN ACADEMICS PORTAL</span>
+                <span>ENTER INTERACTIVE LAB</span>
                 <ArrowRight size={12} />
               </Link>
             </div>

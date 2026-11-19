@@ -120,7 +120,7 @@ export default function MobileQrModal() {
               </div>
 
               <p className="text-xs text-center text-noir-ash leading-relaxed">
-                Scan to open this interactive laboratory on your phone during college lectures or abhyasika study blocks.
+                Scan with your smartphone to pull up this interactive simulator during college lectures or abhyasika study blocks.
               </p>
             </div>
 

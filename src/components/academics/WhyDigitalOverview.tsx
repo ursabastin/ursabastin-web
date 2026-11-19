@@ -5,30 +5,13 @@ import React from "react";
 export default function WhyDigitalOverview() {
   return (
     <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
-      <div className="space-y-2 border-b border-noir-border pb-3.5">
+      <div className="space-y-1 border-b border-noir-border pb-3">
         <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-          CONCEPT 1.1 // WHY DIGITAL ELECTRONICS EXIST
+          CONCEPT 1.1 // SHOW FIRST: ANALOG VS DIGITAL SIGNALS
         </div>
         <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
           From Continuous Analog Waves to Two-State Digital Logic
         </h3>
-        <div className="space-y-2 text-xs text-noir-ash leading-relaxed">
-          <p>
-            In nature, physical quantities like sound, temperature, and light are{" "}
-            <strong className="text-noir-bone">analog (continuous signals)</strong>—they can take{" "}
-            <em>infinite intermediate values</em> smoothly, much like turning a fan regulator or dimmer knob. The trouble is that every real wire picks up{" "}
-            <strong className="text-noir-bone">electrical noise</strong> (interference from nearby wires, heat, and power supplies). Once noise mixes into an analog voltage, the receiver cannot tell which part was the original signal and which part was interference—and every copy or amplifier makes that distortion worse.
-          </p>
-          <p>
-            <strong className="text-noir-bone">Digital electronics</strong> solves this by forcing signals into only{" "}
-            <strong className="text-noir-bone">two discrete logic levels</strong>: a low voltage for{" "}
-            <strong className="text-noir-bone">Logic 0 (LOW / OFF)</strong> and a high voltage for{" "}
-            <strong className="text-noir-bone">Logic 1 (HIGH / ON)</strong>—each single digit is called a{" "}
-            <strong className="text-noir-bone">bit</strong> (binary digit). Because there is a wide buffer zone called the{" "}
-            <strong className="text-noir-bone">noise margin</strong> between 0 and 1, logic gates perform{" "}
-            <strong className="text-noir-bone">signal regeneration</strong>: small electrical bumps are completely wiped out, leaving an exact, crystal-clear 0 or 1.
-          </p>
-        </div>
       </div>
 
       {/* Two Separate Mobile-Large Analogy Diagrams (Full width on phone, side-by-side on desktop) */}
@@ -362,6 +345,25 @@ export default function WhyDigitalOverview() {
             </text>
           </svg>
         </div>
+      </div>
+
+      {/* Plain-English Engineering Intuition (After the Diagrams) */}
+      <div className="p-3.5 sm:p-4 bg-noir-bg border border-noir-border space-y-2 text-xs text-noir-ash leading-relaxed">
+        <p>
+          In nature, sound, temperature, and light are{" "}
+          <strong className="text-noir-bone">analog (continuous signals)</strong>—they glide smoothly across{" "}
+          <em>infinite intermediate values</em> like turning a fan dimmer knob. Every real copper wire picks up{" "}
+          <strong className="text-noir-bone">electrical noise</strong> (interference from heat, motors, and nearby traces). Once noise mixes into an analog voltage, the receiver cannot tell signal from interference—and every copy makes the blur worse.
+        </p>
+        <p>
+          <strong className="text-noir-bone">Digital electronics</strong> snaps signals into only{" "}
+          <strong className="text-noir-bone">two safe bands</strong>:{" "}
+          <strong className="text-noir-bone">Logic 0 (LOW / OFF)</strong> and{" "}
+          <strong className="text-noir-bone">Logic 1 (HIGH / ON)</strong>—each single digit is a{" "}
+          <strong className="text-noir-bone">bit</strong>. A wide middle buffer called the{" "}
+          <strong className="text-noir-bone">noise margin</strong> lets gates perform{" "}
+          <strong className="text-noir-bone">signal regeneration</strong>, stripping away small voltage bumps so every copy stays bit-for-bit identical.
+        </p>
       </div>
 
       {/* 4 Clear Pillars in Plain English Using Textbook Terms */}

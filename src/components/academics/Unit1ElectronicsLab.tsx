@@ -24,11 +24,11 @@ const UPCOMING_TOPICS = [
 ];
 
 const SECTION_LINKS = [
-  { href: "#sec-1", code: "01", label: "Physical Origin" },
-  { href: "#sec-2", code: "02", label: "4 Systems & Odometer" },
-  { href: "#sec-3", code: "03", label: "Rule 1A: Positional Weights" },
-  { href: "#sec-4", code: "04", label: "Rule 1B: Division & Multiply" },
-  { href: "#sec-5", code: "05", label: "12-Path Conversion Compass" },
+  { href: "#sec-1", code: "STATION 01", label: "The Silicon Origin" },
+  { href: "#sec-2", code: "STATION 02", label: "4 Languages & Bit Compression" },
+  { href: "#sec-3", code: "STATION 03", label: "Rule 1A: Weight Ladder" },
+  { href: "#sec-4", code: "STATION 04", label: "Rule 1B: Division Slicer" },
+  { href: "#sec-5", code: "STATION 05", label: "12-Path Conversion Compass" },
 ];
 
 export default function Unit1ElectronicsLab() {
@@ -49,25 +49,25 @@ export default function Unit1ElectronicsLab() {
         </div>
 
         <div className="px-3 py-1.5 bg-noir-surface border border-noir-border text-[10px] font-mono text-noir-ash tracking-wider uppercase">
-          ACADEMICS / FY / SEM 1 / DIGITAL ELECTRONICS / UNIT 1.1
+          ACADEMICS / FY / SEM 1 / SYSTEMS LAB / ELC-113 UNIT 1.1
         </div>
 
         <div className="inline-flex items-center space-x-2 px-2.5 py-1 bg-noir-ochre-muted border border-noir-border text-[9px] sm:text-[10px] font-bold text-noir-ochre tracking-wider sm:tracking-widest uppercase">
           <Cpu size={12} className="shrink-0" />
-          <span>ELC-113-TH • UNIT 1.1 • 100% COMPLETE • FY SEM 1</span>
+          <span>ELC-113-TH • UNIT 1.1 • 5 VISUAL STATIONS</span>
         </div>
 
         <h1 className="font-display text-xl sm:text-3xl font-bold text-noir-bone tracking-tight leading-snug">
-          Unit 1.1: Number Systems &amp; Inter-conversions
+          Unit 1.1: Number Systems &amp; Silicon Switching Lab
         </h1>
 
         <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
-          Complete single-page interactive study vault covering why digital hardware uses binary, the four positional number systems with a live 0–31 odometer, Rule 1A (Positional Weights), Rule 1B (Successive Division &amp; Fractional Multiplication), and the 12-Variation Conversion Compass.
+          Show first, explain second: interactive TTL noise margins &amp; animated MOSFET switching physics, a live 0–31 odometer with 3/4-bit compression diagrams, Rule 1A positional ladders, Rule 1B division slicing, and the 12-path exam conversion compass.
         </p>
 
-        {/* 5-Section Jump Navigation */}
+        {/* 5-Station Jump Navigation */}
         <nav
-          aria-label="Unit 1.1 Study Sections"
+          aria-label="Unit 1.1 Visual Stations"
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1"
         >
           {SECTION_LINKS.map((sec) => (
@@ -85,72 +85,72 @@ export default function Unit1ElectronicsLab() {
         </nav>
       </section>
 
-      {/* SECTION 1: The Physical Origin of Digital Hardware */}
+      {/* STATION 01: The Silicon Origin (Simulators First, Theory Second) */}
       <section id="sec-1" className="space-y-5 scroll-mt-16">
         <div className="border-b border-noir-border pb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] sm:text-[11px] font-bold text-noir-ochre tracking-widest uppercase">
-            {"//"} SECTION 01 — THE PHYSICAL ORIGIN OF DIGITAL HARDWARE
+            {"//"} STATION 01 — THE SILICON ORIGIN (SWITCHING &amp; NOISE)
           </span>
           <span className="text-[10px] font-mono text-noir-dim">
-            WIDGETS 1 &amp; 2
+            SIMULATORS FIRST • 1.1A &amp; 1.1B
           </span>
         </div>
 
-        <WhyDigitalOverview />
         <NoiseImmunityLab />
         <NmosSwitchLab />
+        <WhyDigitalOverview />
       </section>
 
-      {/* SECTION 2: The 4 Number Systems & Odometer (0-31) */}
+      {/* STATION 02: The 4 Number Languages & Bit Compression */}
       <section id="sec-2" className="space-y-5 scroll-mt-16">
         <div className="border-b border-noir-border pb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] sm:text-[11px] font-bold text-noir-ochre tracking-widest uppercase">
-            {"//"} SECTION 02 — THE 4 NUMBER SYSTEMS (r ∈ &#123;2, 8, 10, 16&#125;)
+            {"//"} STATION 02 — 4 NUMBER LANGUAGES &amp; BIT COMPRESSION (r ∈ &#123;2, 8, 10, 16&#125;)
           </span>
           <span className="text-[10px] font-mono text-noir-dim">
-            WIDGET 3 • ODOMETER &amp; BIT CLUSTERING
+            LIVE 0–31 ODOMETER • FOLDING SVGs
           </span>
         </div>
 
         <OdometerBitClusterLab />
       </section>
 
-      {/* SECTION 3: Positional Weight Engine (Rule 1A: Base r -> Decimal) */}
+      {/* STATION 03: Positional Weight Ladder (Rule 1A: Base r -> Decimal) */}
       <section id="sec-3" className="space-y-5 scroll-mt-16">
         <div className="border-b border-noir-border pb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] sm:text-[11px] font-bold text-noir-ochre tracking-widest uppercase">
-            {"//"} SECTION 03 — POSITIONAL WEIGHT ENGINE (RULE 1A: BASE r → DECIMAL)
+            {"//"} STATION 03 — POSITIONAL WEIGHT LADDER (RULE 1A: BASE r → DECIMAL)
           </span>
           <span className="text-[10px] font-mono text-noir-dim">
-            WIDGET 4 • EXAM GENERATOR
+            1/r FRACTIONAL PEDESTALS • EXAM SOLVER
           </span>
         </div>
 
         <PositionalWeightLab />
       </section>
 
-      {/* SECTION 4: Successive Division Ladder & Fractional Multiplier (Rule 1B: Decimal -> Any Base) */}
+      {/* STATION 04: The Division Slicer (Rule 1B: Decimal -> Any Base) */}
       <section id="sec-4" className="space-y-5 scroll-mt-16">
         <div className="border-b border-noir-border pb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] sm:text-[11px] font-bold text-noir-ochre tracking-widest uppercase">
-            {"//"} SECTION 04 — DIVISION LADDER &amp; MULTIPLIER (RULE 1B: DECIMAL → ANY BASE)
+            {"//"} STATION 04 — THE DIVISION &amp; FRACTION SLICER (RULE 1B: DECIMAL → ANY BASE)
           </span>
           <span className="text-[10px] font-mono text-noir-dim">
-            WIDGET 5 • INTEGER ↑ &amp; FRACTION ↓
+            INTEGER ↑ &amp; FRACTION ↓
           </span>
         </div>
 
         <DecimalConversionLab />
       </section>
 
-      {/* SECTION 5: Universal Conversion Compass (12-Variation Matrix) */}
+      {/* STATION 05: Universal Conversion Compass (12-Variation Matrix) */}
       <section id="sec-5" className="space-y-5 scroll-mt-16">
         <div className="border-b border-noir-border pb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] sm:text-[11px] font-bold text-noir-ochre tracking-widest uppercase">
-            {"//"} SECTION 05 — UNIVERSAL CONVERSION COMPASS (12-VARIATION MATRIX)
+            {"//"} STATION 05 — UNIVERSAL CONVERSION COMPASS (ALL 12 PATHS)
           </span>
           <span className="text-[10px] font-mono text-noir-dim">
-            WIDGET 6 • ALL 12 PATHS
+            FLOWCHART • VISUAL ROUTES • FILTERABLE MATRIX
           </span>
         </div>
 

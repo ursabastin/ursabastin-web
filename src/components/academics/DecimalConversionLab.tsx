@@ -20,7 +20,7 @@ interface FractionStep {
   remainderFrac: number;
 }
 
-const PRESETS = ["25.625", "175.5", "300.25", "45.75"];
+const PRESETS = ["25.625", "95", "108", "175.5", "300.25"];
 
 type ParsedDecimal =
   | { valid: false; error: string }
@@ -137,19 +137,13 @@ export default function DecimalConversionLab() {
   return (
     <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-3">
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            WIDGET 5 // RULE 1B: DECIMAL → ANY BASE (DIVISION &amp; MULTIPLICATION)
+            LAB 4 // RULE 1B: THE DIVISION &amp; FRACTION SLICER (DEC → ANY)
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
             Successive Division Ladder &amp; Fractional Multiplier
           </h3>
-          <p className="text-xs text-noir-ash leading-relaxed">
-            <strong>Rule 1B:</strong> Split the Decimal number at the dot. For the{" "}
-            <strong>integer part</strong>, repeatedly divide by base <strong>r</strong> (remainders peel off LSB first, so read{" "}
-            <strong>↑ bottom-to-top</strong>). For the <strong>fractional part</strong>, repeatedly multiply by base <strong>r</strong> (integer carries cross the dot in order, so read{" "}
-            <strong>↓ top-to-bottom</strong>).
-          </p>
         </div>
 
         <div className="grid grid-cols-3 sm:flex gap-1.5 shrink-0">
@@ -368,6 +362,16 @@ export default function DecimalConversionLab() {
           </div>
         </>
       )}
+
+      {/* Rule 1B Concise Intuition (Below Slicer) */}
+      <div className="p-3.5 bg-noir-bg border border-noir-border border-l-4 border-l-[#1B6B46] text-xs text-noir-ash leading-relaxed space-y-1">
+        <div className="text-[10px] font-mono font-bold text-[#1B6B46] uppercase tracking-wider">
+          RULE 1B INTUITION // PEELING AN ONION FROM THE DOT OUTWARD
+        </div>
+        <p>
+          Dividing the integer repeatedly by <strong className="text-noir-bone">r</strong> peels off the smallest digit (<strong className="text-noir-bone">LSB</strong>) first, so reading <strong className="text-noir-bone">↑ bottom-to-top</strong> rebuilds MSB → LSB. Multiplying the fraction pushes integer carries across the dot in natural order, so read <strong className="text-noir-bone">↓ top-to-bottom</strong>.
+        </p>
+      </div>
     </div>
   );
 }

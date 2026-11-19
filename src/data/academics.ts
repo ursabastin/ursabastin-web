@@ -44,10 +44,10 @@ export const ACADEMIC_META = {
   institution: "MES Abasaheb Garware College",
   degree: "BCA (Science)",
   curriculum: "NEP 2024",
-  tag: "ACADEMIC VAULT • NEP 2024",
+  tag: "SYSTEMS LAB • NEP 2024",
   title: "MES Abasaheb Garware College • BCA (Science)",
   description:
-    "Interactive lecture logs, discrete mathematical foundations, and digital electronics laboratory models.",
+    "First-principles hardware simulations, transistor physics, discrete mathematical logic, and interactive exam-proof conversion engines.",
 } as const;
 
 export const ACADEMIC_YEARS: AcademicYear[] = [
@@ -71,7 +71,7 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
             credits: 2,
             status: "active",
             summary:
-              "Physical switching limits, number systems, digital codes, binary arithmetic, Boolean gates, and combinational circuits.",
+              "Transistor switching physics, bit-compressed number systems, exam-proof base inter-conversions, Boolean gates, and combinational circuits.",
             units: [
               {
                 id: "unit-1",
@@ -80,13 +80,13 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
                 status: "active",
                 href: "/academics/unit-1-electronics",
                 description:
-                  "Complete Unit 1.1 interactive vault: physical origin of digital hardware, 4 number systems odometer, positional weights (Rule 1A), successive division & fractional multiplication (Rule 1B), and the 12-variation conversion compass.",
+                  "5-Station visual hardware lab: silicon switching physics & noise immunity, 0-31 odometer with 3/4-bit compression diagrams, Rule 1A positional weights, Rule 1B division slicer, and the 12-path conversion compass.",
                 blocks: [
-                  "1.1 Physical Origin of Digital Hardware",
-                  "1.2 The 4 Number Systems & Odometer",
-                  "1.3 Rule 1A: Positional Weights (Base r → Dec)",
-                  "1.4 Rule 1B: Division & Multiplication (Dec → Any)",
-                  "1.5 Universal 12-Variation Conversion Compass",
+                  "01 // The Silicon Origin (Switching & Noise)",
+                  "02 // 4 Number Languages & Bit Compression",
+                  "03 // Rule 1A: Positional Weight Ladder",
+                  "04 // Rule 1B: The Division & Fraction Slicer",
+                  "05 // Universal 12-Path Conversion Compass",
                 ],
               },
               {
@@ -110,11 +110,11 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
               {
                 id: "elc-114-pr",
                 code: "ELC-114-PR",
-                title: "ELC-114-PR: Practical Lab Work",
+                title: "ELC-114-PR: Physical Breadboard Practicals",
                 status: "locked",
                 lockLabel: "Unlocks Next",
                 description:
-                  "Hardware breadboard verification, IC truth-table testing, and combinational circuit lab journals.",
+                  "Physical breadboard hardware wiring, IC truth-table verification, and combinational circuit lab journals.",
               },
             ],
           },
@@ -125,7 +125,7 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
             credits: 2,
             status: "preview",
             summary:
-              "Flowcharts, structured control flow, functions, arrays, pointers, and memory layout fundamentals.",
+              "Algorithmic flowcharts, structured control paths, pointers, and raw C memory layouts.",
           },
           {
             id: "mtc-113-th",
@@ -134,7 +134,7 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
             credits: 2,
             status: "preview",
             summary:
-              "Sets, relations, propositional logic, combinatorics, and discrete graph representations.",
+              "Set mechanics, relational structures, propositional logic, and discrete graph topologies.",
           },
           {
             id: "sec-101-ca",
@@ -143,7 +143,7 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
             credits: 2,
             status: "preview",
             summary:
-              "Semantic HTML5 document architecture, responsive CSS layout systems, and client-side scripting.",
+              "Semantic document trees, responsive layout engines, and interactive browser DOM scripting.",
           },
           {
             id: "aec-101-eng",
@@ -152,7 +152,7 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
             credits: 2,
             status: "preview",
             summary:
-              "Technical communication clarity, comprehension analysis, and formal academic writing.",
+              "Precision technical writing, analytical reading, and clear engineering exposition.",
           },
         ],
       },

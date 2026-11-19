@@ -363,9 +363,206 @@ const BASES: { b: Base; label: string }[] = [
   { b: 16, label: "Base 16 (Hex)" },
 ];
 
+type FilterMode = "all" | "decimal" | "highway";
+
+function renderVisualRoute(from: Base, to: Base): React.ReactNode {
+  const key = `${from}->${to}`;
+
+  if (key === "2->10") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-noir-border font-bold text-noir-bone">
+          (1101.101)₂
+        </span>
+        <span className="text-noir-ochre font-bold">→ ×rⁱ →</span>
+        <span className="px-2 py-1 bg-noir-surface border border-noir-border text-[#1E5680]">
+          8 + 4 + 0 + 1 . +0.5 + 0 + 0.125
+        </span>
+        <span className="text-noir-ochre font-bold">→ Σ →</span>
+        <span className="px-2 py-1 bg-[#1B6B46]/15 border border-[#1B6B46] font-bold text-[#1B6B46]">
+          (13.625)₁₀
+        </span>
+      </div>
+    );
+  }
+  if (key === "8->10") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-noir-border font-bold text-noir-bone">
+          (23.4)₈
+        </span>
+        <span className="text-noir-ochre font-bold">→ ×8ⁱ →</span>
+        <span className="px-2 py-1 bg-noir-surface border border-noir-border text-[#1E5680]">
+          (2×8¹) + (3×8⁰) + (4×8⁻¹)
+        </span>
+        <span className="text-noir-ochre font-bold">→ Σ →</span>
+        <span className="px-2 py-1 bg-[#1B6B46]/15 border border-[#1B6B46] font-bold text-[#1B6B46]">
+          (19.5)₁₀
+        </span>
+      </div>
+    );
+  }
+  if (key === "16->10") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-noir-border font-bold text-noir-bone">
+          (1A.8)₁₆
+        </span>
+        <span className="text-noir-ochre font-bold">→ A=10 →</span>
+        <span className="px-2 py-1 bg-noir-surface border border-noir-border text-[#1E5680]">
+          (1×16¹) + (10×16⁰) + (8×16⁻¹)
+        </span>
+        <span className="text-noir-ochre font-bold">→ Σ →</span>
+        <span className="px-2 py-1 bg-[#1B6B46]/15 border border-[#1B6B46] font-bold text-[#1B6B46]">
+          (26.5)₁₀
+        </span>
+      </div>
+    );
+  }
+  if (key === "10->2" || key === "10->8" || key === "10->16") {
+    const sample =
+      key === "10->2"
+        ? { src: "25.625", intOp: "25 ÷ 2 ↑ 11001", fracOp: ".625 × 2 ↓ .101", dst: "(11001.101)₂" }
+        : key === "10->8"
+        ? { src: "175.5", intOp: "175 ÷ 8 ↑ 257", fracOp: ".5 × 8 ↓ .4", dst: "(257.4)₈" }
+        : { src: "300.25", intOp: "300 ÷ 16 ↑ 12C", fracOp: ".25 × 16 ↓ .4", dst: "(12C.4)₁₆" };
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-noir-border font-bold text-noir-bone">
+          ({sample.src})₁₀
+        </span>
+        <span className="text-noir-ochre font-bold">→ SPLIT AT (.) →</span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1B6B46]/50 text-[#1B6B46] font-bold">
+          {sample.intOp}
+        </span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1E5680]/50 text-[#1E5680] font-bold">
+          {sample.fracOp}
+        </span>
+        <span className="text-noir-ochre font-bold">→</span>
+        <span className="px-2 py-1 bg-[#1B6B46]/15 border border-[#1B6B46] font-bold text-[#1B6B46]">
+          {sample.dst}
+        </span>
+      </div>
+    );
+  }
+  if (key === "2->8") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-[#1E5680]/50 text-[#1E5680] font-bold">
+          [101] → 5
+        </span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1E5680]/50 text-[#1E5680] font-bold">
+          [110] → 6
+        </span>
+        <span className="font-bold text-noir-ochre">.</span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1E5680]/50 text-[#1E5680] font-bold">
+          [110] → 6
+        </span>
+        <span className="text-noir-ochre font-bold">⇒</span>
+        <span className="px-2 py-1 bg-[#1B6B46]/15 border border-[#1B6B46] font-bold text-[#1B6B46]">
+          (56.6)₈
+        </span>
+      </div>
+    );
+  }
+  if (key === "8->2") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-[#1B6B46]/50 text-[#1B6B46] font-bold">
+          5 → 101
+        </span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1B6B46]/50 text-[#1B6B46] font-bold">
+          7 → 111
+        </span>
+        <span className="font-bold text-noir-ochre">.</span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1B6B46]/50 text-[#1B6B46] font-bold">
+          2 → 010
+        </span>
+        <span className="text-noir-ochre font-bold">⇒</span>
+        <span className="px-2 py-1 bg-[#1E5680]/15 border border-[#1E5680] font-bold text-[#1E5680]">
+          (101111.010)₂
+        </span>
+      </div>
+    );
+  }
+  if (key === "2->16") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-[#1E5680]/50 text-[#1E5680] font-bold">
+          [1101] → D
+        </span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1E5680]/50 text-[#1E5680] font-bold">
+          [1010] → A
+        </span>
+        <span className="font-bold text-noir-ochre">.</span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1E5680]/50 text-[#1E5680] font-bold">
+          [1010] → A
+        </span>
+        <span className="text-noir-ochre font-bold">⇒</span>
+        <span className="px-2 py-1 bg-noir-ochre-muted border border-noir-ochre font-bold text-noir-ochre">
+          (DA.A)₁₆
+        </span>
+      </div>
+    );
+  }
+  if (key === "16->2") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-noir-ochre text-noir-ochre font-bold">
+          3 → 0011
+        </span>
+        <span className="px-2 py-1 bg-noir-surface border border-noir-ochre text-noir-ochre font-bold">
+          F → 1111
+        </span>
+        <span className="font-bold text-noir-ochre">.</span>
+        <span className="px-2 py-1 bg-noir-surface border border-noir-ochre text-noir-ochre font-bold">
+          C → 1100
+        </span>
+        <span className="text-noir-ochre font-bold">⇒</span>
+        <span className="px-2 py-1 bg-[#1E5680]/15 border border-[#1E5680] font-bold text-[#1E5680]">
+          (00111111.1100)₂
+        </span>
+      </div>
+    );
+  }
+  if (key === "8->16") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+        <span className="px-2 py-1 bg-noir-surface border border-[#1B6B46] font-bold text-[#1B6B46]">
+          (157)₈
+        </span>
+        <span className="text-noir-ochre font-bold">→ 3-BIT EXPAND →</span>
+        <span className="px-2 py-1 bg-noir-surface border border-[#1E5680] font-bold text-[#1E5680]">
+          001 101 111 = [0110][1111]
+        </span>
+        <span className="text-noir-ochre font-bold">→ 4-BIT FOLD →</span>
+        <span className="px-2 py-1 bg-noir-ochre-muted border border-noir-ochre font-bold text-noir-ochre">
+          (6F)₁₆
+        </span>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+      <span className="px-2 py-1 bg-noir-surface border border-noir-ochre font-bold text-noir-ochre">
+        (2B)₁₆
+      </span>
+      <span className="text-noir-ochre font-bold">→ 4-BIT EXPAND →</span>
+      <span className="px-2 py-1 bg-noir-surface border border-[#1E5680] font-bold text-[#1E5680]">
+        0010 1011 = [101][011]
+      </span>
+      <span className="text-noir-ochre font-bold">→ 3-BIT FOLD →</span>
+      <span className="px-2 py-1 bg-[#1B6B46]/15 border border-[#1B6B46] font-bold text-[#1B6B46]">
+        (53)₈
+      </span>
+    </div>
+  );
+}
+
 export default function ConversionCompassLab() {
   const [fromBase, setFromBase] = useState<Base>(8);
   const [toBase, setToBase] = useState<Base>(16);
+  const [tableFilter, setTableFilter] = useState<FilterMode>("all");
 
   const handleFromSelect = (nextFrom: Base) => {
     if (nextFrom === toBase) {
@@ -384,70 +581,156 @@ export default function ConversionCompassLab() {
   const activePath =
     PATHS.find((p) => p.from === fromBase && p.to === toBase) ?? PATHS[10];
 
+  const visiblePaths =
+    tableFilter === "all"
+      ? PATHS
+      : PATHS.filter((p) => p.category === tableFilter);
+
   return (
     <div className="space-y-5">
-      {/* Part A: 2-Question Decision Flowchart */}
+      {/* Part A: 2-Question Decision Flowchart SVG + Rules */}
       <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
         <div className="space-y-1 border-b border-noir-border pb-3">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            CONCEPT 5A // THE 2-QUESTION DECISION FLOWCHART
+            LAB 5A // VISUAL 2-QUESTION DECISION FLOWCHART
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-            How to Choose the Right Rule in 5 Seconds on Any Exam
+            Choose the Exact Conversion Rule in 5 Seconds
           </h3>
-          <p className="text-xs text-noir-ash leading-relaxed">
-            Instead of memorizing 12 separate formulas, ask two simple questions whenever you see a number conversion question:
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {/* Question 1 */}
-          <div className="p-3.5 bg-noir-bg border-2 border-noir-bone space-y-2.5">
-            <div className="text-[10px] font-mono font-bold text-noir-ochre uppercase tracking-wider">
-              QUESTION 1 // DOES IT INVOLVE DECIMAL (BASE 10)?
-            </div>
-            <div className="space-y-2 text-xs">
-              <div className="p-2.5 bg-noir-surface border border-noir-border">
-                <div className="font-bold text-noir-bone">
-                  Going TO Decimal (Base r → 10)
-                </div>
-                <p className="text-noir-ash mt-0.5 leading-relaxed">
-                  Use <strong>Rule 1A</strong>: Multiply each digit by{" "}
-                  <strong>r<sup>i</sup></strong> and sum all weights.
-                </p>
-              </div>
-              <div className="p-2.5 bg-noir-surface border border-noir-border">
-                <div className="font-bold text-noir-bone">
-                  Coming FROM Decimal (10 → Base r)
-                </div>
-                <p className="text-noir-ash mt-0.5 leading-relaxed">
-                  Use <strong>Rule 1B</strong>: Divide integer by <strong>r (↑)</strong>; multiply fraction by <strong>r (↓)</strong>.
-                </p>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+          {/* Mobile-Large Visual Decision Tree SVG */}
+          <div className="lg:col-span-5 border border-noir-border bg-noir-bg p-2.5">
+            <svg
+              viewBox="0 0 320 220"
+              className="w-full h-auto block"
+              role="img"
+              aria-label="Two-question decision flowchart for choosing Rule 1A, Rule 1B, or the Binary Highway"
+            >
+              <rect
+                x="3"
+                y="3"
+                width="314"
+                height="214"
+                fill="#F4F1E8"
+                stroke="#CFCAC0"
+                strokeWidth="1"
+              />
+
+              {/* Start Question Box */}
+              <rect x="60" y="12" width="200" height="28" fill="#181816" />
+              <text
+                x="160"
+                y="30"
+                textAnchor="middle"
+                fontSize="10"
+                fontWeight="700"
+                fontFamily="monospace"
+                fill="#F4F1E8"
+              >
+                Q1: IS DECIMAL (10) INVOLVED?
+              </text>
+
+              {/* Left Branch: YES */}
+              <path d="M 105 40 L 105 50 L 81 50 L 81 66" fill="none" stroke="#9A6B10" strokeWidth="1.8" />
+              <polygon points="81,70 77,63 85,63" fill="#9A6B10" />
+              <text x="58" y="54" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#9A6B10">
+                YES (10)
+              </text>
+
+              <rect x="12" y="71" width="138" height="44" fill="#ECE9DF" stroke="#9A6B10" strokeWidth="1.6" />
+              <text x="81" y="88" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#181816">
+                Base r → 10
+              </text>
+              <text x="81" y="104" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace" fill="#9A6B10">
+                RULE 1A: Σ dᵢ × rⁱ
+              </text>
+
+              <line x1="81" y1="115" x2="81" y2="127" stroke="#9A6B10" strokeWidth="1.6" />
+
+              <rect x="12" y="127" width="138" height="44" fill="#ECE9DF" stroke="#9A6B10" strokeWidth="1.6" />
+              <text x="81" y="144" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#181816">
+                10 → Base r
+              </text>
+              <text x="81" y="160" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace" fill="#9A6B10">
+                RULE 1B: ÷r (↑) ×r (↓)
+              </text>
+
+              {/* Right Branch: NO */}
+              <path d="M 215 40 L 215 50 L 239 50 L 239 66" fill="none" stroke="#1E5680" strokeWidth="1.8" />
+              <polygon points="239,70 235,63 243,63" fill="#1E5680" />
+              <text x="262" y="54" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#1E5680">
+                NO (2/8/16)
+              </text>
+
+              <rect x="170" y="71" width="138" height="44" fill="#ECE9DF" stroke="#1E5680" strokeWidth="1.6" />
+              <text x="239" y="88" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#1E5680">
+                BINARY HIGHWAY
+              </text>
+              <text x="239" y="104" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace" fill="#181816">
+                3-Bit (Oct) / 4-Bit (Hex)
+              </text>
+
+              <line x1="239" y1="115" x2="239" y2="127" stroke="#1B6B46" strokeWidth="1.6" />
+
+              <rect x="170" y="127" width="138" height="44" fill="#ECE9DF" stroke="#1B6B46" strokeWidth="1.6" />
+              <text x="239" y="144" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#1B6B46">
+                OCTAL ↔ HEX BRIDGE
+              </text>
+              <text x="239" y="160" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace" fill="#181816">
+                Expand → 2 → Regroup
+              </text>
+
+              {/* Footer Rule Pill */}
+              <rect x="12" y="182" width="296" height="25" fill="#ECE9DF" stroke="#CFCAC0" strokeWidth="1" />
+              <text x="160" y="198" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="monospace" fill="#181816">
+                NEVER GO THROUGH DECIMAL BETWEEN 2, 8 &amp; 16
+              </text>
+            </svg>
           </div>
 
-          {/* Question 2 */}
-          <div className="p-3.5 bg-noir-bg border-2 border-[#1E5680] space-y-2.5">
-            <div className="text-[10px] font-mono font-bold text-[#1E5680] uppercase tracking-wider">
-              QUESTION 2 // ONLY BASES 2, 8 &amp; 16 (NO DECIMAL)?
-            </div>
-            <div className="space-y-2 text-xs">
-              <div className="p-2.5 bg-noir-surface border border-noir-border">
-                <div className="font-bold text-[#1E5680]">
-                  Use the Binary Highway (Zero Decimal Math!)
-                </div>
-                <p className="text-noir-ash mt-0.5 leading-relaxed">
-                  Because <strong>2<sup>3</sup> = 8</strong> and <strong>2<sup>4</sup> = 16</strong>, group/expand <strong>3 bits</strong> per Octal digit and <strong>4 bits</strong> per Hex nibble directly from the radix point.
-                </p>
+          {/* Q1 & Q2 Reference Cards */}
+          <div className="lg:col-span-7 grid grid-cols-1 gap-3">
+            {/* Question 1 */}
+            <div className="p-3.5 bg-noir-bg border-2 border-noir-bone space-y-2">
+              <div className="text-[10px] font-mono font-bold text-noir-ochre uppercase tracking-wider">
+                QUESTION 1 // DOES IT INVOLVE DECIMAL (BASE 10)?
               </div>
-              <div className="p-2.5 bg-noir-surface border border-noir-border">
-                <div className="font-bold text-[#1B6B46]">
-                  Octal ↔ Hexadecimal? Bridge via Binary!
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="p-2.5 bg-noir-surface border border-noir-border">
+                  <div className="font-bold text-noir-bone">Base r → 10 (To Dec)</div>
+                  <p className="text-noir-ash mt-0.5 leading-relaxed">
+                    <strong>Rule 1A:</strong> Multiply each digit by <strong>r<sup>i</sup></strong> and sum.
+                  </p>
                 </div>
-                <p className="text-noir-ash mt-0.5 leading-relaxed">
-                  Expand source digits into binary bits, then immediately re-group into target bit clusters (<strong>3-bit ↔ 4-bit</strong>).
-                </p>
+                <div className="p-2.5 bg-noir-surface border border-noir-border">
+                  <div className="font-bold text-noir-bone">10 → Base r (From Dec)</div>
+                  <p className="text-noir-ash mt-0.5 leading-relaxed">
+                    <strong>Rule 1B:</strong> Divide int by <strong>r (↑)</strong>; multiply frac by <strong>r (↓)</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Question 2 */}
+            <div className="p-3.5 bg-noir-bg border-2 border-[#1E5680] space-y-2">
+              <div className="text-[10px] font-mono font-bold text-[#1E5680] uppercase tracking-wider">
+                QUESTION 2 // ONLY BASES 2, 8 &amp; 16 (NO DECIMAL)?
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="p-2.5 bg-noir-surface border border-noir-border">
+                  <div className="font-bold text-[#1E5680]">Binary Highway</div>
+                  <p className="text-noir-ash mt-0.5 leading-relaxed">
+                    Group/expand <strong>3 bits</strong> per Octal digit (<strong>2³</strong>) and <strong>4 bits</strong> per Hex nibble (<strong>2⁴</strong>).
+                  </p>
+                </div>
+                <div className="p-2.5 bg-noir-surface border border-noir-border">
+                  <div className="font-bold text-[#1B6B46]">Octal ↔ Hex Bridge</div>
+                  <p className="text-noir-ash mt-0.5 leading-relaxed">
+                    Expand source into bits, then regroup (<strong>3-bit ↔ 4-bit</strong>) directly.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -458,10 +741,10 @@ export default function ConversionCompassLab() {
       <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
         <div className="space-y-0.5 border-b border-noir-border pb-3">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            WIDGET 6 // UNIVERSAL CONVERSION COMPASS (SOURCE → TARGET)
+            LAB 5B // UNIVERSAL CONVERSION COMPASS (SOURCE → TARGET)
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-            Select Any Source &amp; Target Base to Reveal Method + Solved Exam Problem
+            Select Any Source &amp; Target Base to Reveal Route Diagram + Exam Solution
           </h3>
         </div>
 
@@ -535,6 +818,14 @@ export default function ConversionCompassLab() {
             </span>
           </div>
 
+          {/* Live Per-Pair Visual Route Pipeline */}
+          <div className="space-y-1.5 p-2.5 bg-noir-surface/60 border border-noir-border">
+            <div className="text-[9px] font-bold text-noir-ochre uppercase tracking-wider">
+              VISUAL ROUTE DIAGRAM
+            </div>
+            {renderVisualRoute(activePath.from, activePath.to)}
+          </div>
+
           <div className="space-y-1">
             <div className="text-[10px] font-bold text-noir-dim uppercase tracking-wider">
               ACADEMIC PROCEDURE
@@ -555,15 +846,38 @@ export default function ConversionCompassLab() {
         </div>
       </div>
 
-      {/* Part C: Complete 12-Variation Master Cheat Sheet Table */}
+      {/* Part C: Filterable 12-Variation Master Cheat Sheet Table */}
       <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-3">
-        <div className="space-y-0.5">
-          <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            MASTER CHEAT SHEET // ALL 12 INTER-CONVERSION PATHS
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="space-y-0.5">
+            <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
+              MASTER CHEAT SHEET // ALL 12 INTER-CONVERSION PATHS
+            </div>
+            <h3 className="font-display text-sm sm:text-base font-bold text-noir-bone">
+              Filter by Rule or Click Any Row to Load Above
+            </h3>
           </div>
-          <h3 className="font-display text-sm sm:text-base font-bold text-noir-bone">
-            Click Any Row to Load Its Step-by-Step Solution Above
-          </h3>
+
+          <div className="flex flex-wrap gap-1.5 shrink-0">
+            {([
+              { id: "all" as FilterMode, label: "ALL (12)" },
+              { id: "decimal" as FilterMode, label: "DECIMAL RULES 1A/1B (6)" },
+              { id: "highway" as FilterMode, label: "BINARY HIGHWAY (6)" },
+            ]).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setTableFilter(tab.id)}
+                className={`min-h-[36px] px-2.5 py-1 border text-[10px] font-mono font-bold transition-colors ${
+                  tableFilter === tab.id
+                    ? "bg-noir-bone text-noir-bg border-noir-bone"
+                    : "bg-noir-bg border-noir-border text-noir-ash hover:border-noir-bone"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="border border-noir-border bg-noir-bg overflow-x-auto">
@@ -577,7 +891,7 @@ export default function ConversionCompassLab() {
               </tr>
             </thead>
             <tbody className="divide-y divide-noir-border">
-              {PATHS.map((p) => {
+              {visiblePaths.map((p) => {
                 const isSelected = p.from === fromBase && p.to === toBase;
                 return (
                   <tr
