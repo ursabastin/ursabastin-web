@@ -15,6 +15,7 @@ export interface AcademicSubject {
   id: string;
   code: string;
   title: string;
+  department?: string;
   credits: number;
   status: AcademicStatus;
   summary: string;
@@ -66,6 +67,7 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
             id: "elc-113-th",
             code: "ELC-113-TH",
             title: "Principles of Digital Electronics",
+            department: "Department of Electronic Science • MES Garware College",
             credits: 2,
             status: "active",
             summary:
@@ -74,14 +76,17 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
               {
                 id: "unit-1",
                 code: "UNIT 01",
-                title: "Unit 1: Data Representation and Computer Arithmetic",
+                title: "Unit 1.1: Number Systems & Inter-conversions",
                 status: "active",
                 href: "/academics/unit-1-electronics",
                 description:
-                  "Why digital electronics exist (analog vs. digital, noise immunity, transistor switching) and the four core number systems: Decimal, Binary, Octal, and Hexadecimal.",
+                  "Complete Unit 1.1 interactive vault: physical origin of digital hardware, 4 number systems odometer, positional weights (Rule 1A), successive division & fractional multiplication (Rule 1B), and the 12-variation conversion compass.",
                 blocks: [
-                  "1.1 Why Digital Electronics Exist",
-                  "1.2 Number Systems (Dec, Bin, Oct, Hex)",
+                  "1.1 Physical Origin of Digital Hardware",
+                  "1.2 The 4 Number Systems & Odometer",
+                  "1.3 Rule 1A: Positional Weights (Base r → Dec)",
+                  "1.4 Rule 1B: Division & Multiplication (Dec → Any)",
+                  "1.5 Universal 12-Variation Conversion Compass",
                 ],
               },
               {
@@ -156,7 +161,7 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
         code: "SEM 2",
         label: "Semester 2",
         status: "locked",
-        lockLabel: "Unlocks Next",
+        lockLabel: "Unlocks in Semester 2 (Dec 2026 / Jan 2027)",
         subjects: [],
       },
     ],

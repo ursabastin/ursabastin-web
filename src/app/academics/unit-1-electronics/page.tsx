@@ -5,9 +5,9 @@ import Unit1ElectronicsLab from "@/components/academics/Unit1ElectronicsLab";
 
 export const metadata: Metadata = {
   title:
-    "Unit 1: Why Digital Electronics Exist & Number Systems — ELC-113-TH — URSABASTIN",
+    "Unit 1.1: Number Systems & Inter-conversions — ELC-113-TH — URSABASTIN",
   description:
-    "Interactive Digital Electronics Unit 1 notebook: why digital electronics exist (analog vs. digital, TTL noise margins, textbook MOSFET switch) and Decimal, Binary, Octal, and Hexadecimal number systems.",
+    "Complete interactive Unit 1.1 Digital Electronics vault: physical origin of digital hardware, 4 number systems odometer (0–31), Rule 1A positional weights, Rule 1B division ladder & fractional multiplier, and the 12-variation conversion compass.",
 };
 
 export default function Unit1ElectronicsPage() {

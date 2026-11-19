@@ -269,6 +269,11 @@ export default function AcademicsPortal() {
                       <h2 className="font-display text-base sm:text-xl font-bold text-noir-bone">
                         {subject.title}
                       </h2>
+                      {subject.department && (
+                        <div className="text-[11px] font-mono text-noir-ochre font-semibold">
+                          {subject.department}
+                        </div>
+                      )}
                       <p className="text-xs text-noir-ash leading-relaxed">
                         {subject.summary}
                       </p>
@@ -279,7 +284,7 @@ export default function AcademicsPortal() {
                         <span>{subject.units.length} MODULES INDEXED</span>
                         <span>•</span>
                         <span className="text-noir-ochre font-semibold">
-                          UNIT 1 LAB READY
+                          ELC-113 UNIT 1.1: 100% COMPLETE
                         </span>
                       </div>
                     )}
@@ -347,6 +352,11 @@ export default function AcademicsPortal() {
             <h2 className="font-display text-lg sm:text-2xl font-bold text-noir-bone">
               {selectedSubject.code}: {selectedSubject.title}
             </h2>
+            {selectedSubject.department && (
+              <div className="text-xs font-mono text-noir-ochre font-semibold">
+                {selectedSubject.department}
+              </div>
+            )}
             <p className="text-xs text-noir-ash leading-relaxed">
               {selectedSubject.summary}
             </p>
@@ -367,7 +377,7 @@ export default function AcademicsPortal() {
                           {unit.code}
                         </span>
                         <span className="px-2 py-0.5 bg-noir-ochre-muted border border-noir-border text-[9px] sm:text-[10px] font-bold text-noir-ochre tracking-wider uppercase">
-                          ACTIVE • INTERACTIVE DASHBOARD
+                          ACTIVE • 100% COMPLETE
                         </span>
                       </div>
 
