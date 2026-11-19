@@ -163,11 +163,11 @@ export default function NoiseImmunityLab() {
           // Labels for voltage bands
           ctx.font = "600 9px monospace";
           ctx.fillStyle = "#1B6B46";
-          ctx.fillText("HIGH 2.0V–5.0V (1)", 6, y50 + 11);
+          ctx.fillText("HIGH 2.0 V – 5.0 V (1)", 6, y50 + 11);
           ctx.fillStyle = "#9A6B10";
-          ctx.fillText("FORBIDDEN 0.8V–2.0V", 6, (y20 + y08) / 2 + 3);
+          ctx.fillText("FORBIDDEN 0.8 V – 2.0 V", 6, (y20 + y08) / 2 + 3);
           ctx.fillStyle = "#1E5680";
-          ctx.fillText("LOW 0.0V–0.8V (0)", 6, y00 - 4);
+          ctx.fillText("LOW 0.0 V – 0.8 V (0)", 6, y00 - 4);
 
           // Draw bit transitions with TTL levels + electrical noise
           const slotW = w / BIT_STREAM.length;
@@ -275,7 +275,7 @@ export default function NoiseImmunityLab() {
           </label>
           <div className="flex items-center space-x-2 text-xs font-mono">
             <span className="font-bold text-noir-bone">{noisePct}%</span>
-            <span className="text-noir-dim">({noiseVolts.toFixed(2)}V peak)</span>
+            <span className="text-noir-dim">({noiseVolts.toFixed(2)} V peak)</span>
           </div>
         </div>
 
@@ -307,7 +307,7 @@ export default function NoiseImmunityLab() {
             ))}
           </div>
           <span className="text-noir-dim font-mono">
-            TTL LOW Margin: 0.4V–0.8V • HIGH Margin: 2.0V–2.4V
+            TTL Thresholds: V<sub>IL(max)</sub> = 0.8 V • V<sub>IH(min)</sub> = 2.0 V
           </span>
         </div>
       </div>
@@ -340,7 +340,7 @@ export default function NoiseImmunityLab() {
         <div className="border border-noir-border bg-noir-bg p-3 space-y-2">
           <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
             <span className="font-bold text-noir-bone uppercase">
-              DIGITAL TTL WAVEFORM (0V–5V)
+              DIGITAL TTL WAVEFORM (0 V – 5 V)
             </span>
             <span
               className="font-bold px-1.5 py-0.5 border border-noir-border bg-noir-surface"
@@ -362,6 +362,9 @@ export default function NoiseImmunityLab() {
               {recoveredBits.join(" ")}
             </span>
           </div>
+          <p className="text-[11px] text-noir-ash leading-relaxed">
+            As long as electrical hum stays below the forbidden gap (0.8 V – 2.0 V), the receiver still reads the exact stream <strong>1 0 1 1 0 1 0 0</strong> without a single bit error.
+          </p>
         </div>
       </div>
     </div>

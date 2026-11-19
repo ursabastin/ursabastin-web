@@ -387,7 +387,7 @@ export default function AcademicsPortal() {
                     </div>
 
                     {unit.blocks && (
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                         {unit.blocks.map((block) => (
                           <div
                             key={block}

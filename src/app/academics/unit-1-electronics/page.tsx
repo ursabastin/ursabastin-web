@@ -5,9 +5,9 @@ import Unit1ElectronicsLab from "@/components/academics/Unit1ElectronicsLab";
 
 export const metadata: Metadata = {
   title:
-    "Unit 1: Data Representation & Computer Arithmetic — ELC-113-TH — URSABASTIN",
+    "Unit 1: Why Digital Electronics Exist & Number Systems — ELC-113-TH — URSABASTIN",
   description:
-    "Interactive Digital Electronics Unit 1 laboratory: TTL noise margins, NMOS silicon switching, positional radix weight calculator, BCD/Gray/ASCII codes, and 2's complement subtraction.",
+    "Interactive Digital Electronics Unit 1 notebook: why digital electronics exist (analog vs. digital, TTL noise margins, textbook MOSFET switch) and Decimal, Binary, Octal, and Hexadecimal number systems.",
 };
 
 export default function Unit1ElectronicsPage() {

@@ -78,11 +78,10 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
                 status: "active",
                 href: "/academics/unit-1-electronics",
                 description:
-                  "Complete single-page interactive laboratory covering signal noise immunity, NMOS switching, positional weights, BCD/Gray/ASCII codes, and 2's complement arithmetic.",
+                  "Why digital electronics exist (analog vs. digital, noise immunity, transistor switching) and the four core number systems: Decimal, Binary, Octal, and Hexadecimal.",
                 blocks: [
-                  "1.1 Physical Reality & Number Systems",
-                  "1.2 Digital Codes",
-                  "1.3 Binary Arithmetic & Complements",
+                  "1.1 Why Digital Electronics Exist",
+                  "1.2 Number Systems (Dec, Bin, Oct, Hex)",
                 ],
               },
               {

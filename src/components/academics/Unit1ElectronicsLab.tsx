@@ -2,13 +2,25 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, Cpu } from "lucide-react";
+import { ArrowLeft, Cpu, Lock } from "lucide-react";
+import WhyDigitalOverview from "@/components/academics/WhyDigitalOverview";
 import NoiseImmunityLab from "@/components/academics/NoiseImmunityLab";
 import NmosSwitchLab from "@/components/academics/NmosSwitchLab";
-import PositionalWeightEngine from "@/components/academics/PositionalWeightEngine";
-import DigitalCodesLab from "@/components/academics/DigitalCodesLab";
-import TwosComplementEngine from "@/components/academics/TwosComplementEngine";
+import NumberSystemsLab from "@/components/academics/NumberSystemsLab";
 import MobileQrModal from "@/components/academics/MobileQrModal";
+
+const UPCOMING_TOPICS = [
+  {
+    code: "UPCOMING TOPIC // 1.3",
+    title: "Digital Codes (BCD, Gray, ASCII & Parity)",
+    status: "LOCKED • NEXT LECTURE",
+  },
+  {
+    code: "UPCOMING TOPIC // 1.4",
+    title: "Binary Arithmetic & Complements",
+    status: "LOCKED • NEXT LECTURE",
+  },
+];
 
 export default function Unit1ElectronicsLab() {
   return (
@@ -37,86 +49,97 @@ export default function Unit1ElectronicsLab() {
         </h1>
 
         <p className="text-xs sm:text-sm text-noir-ash leading-relaxed">
-          Interactive single-page laboratory covering physical TTL noise margins, enhancement-mode NMOS switching, positional radix weights, BCD/Gray/ASCII codes, and 2&apos;s complement arithmetic.
+          Interactive study notebook covering why digital electronics exist (analog vs. digital, TTL noise margins, textbook MOSFET switching) and the four core number systems: Decimal, Binary, Octal, and Hexadecimal.
         </p>
 
-        {/* Jump Navigation Bar */}
+        {/* Jump Navigation Bar (2 Scoped Sections) */}
         <nav
-          aria-label="Unit 1 Curriculum Blocks"
-          className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1"
+          aria-label="Unit 1 Active Topics"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"
         >
           <a
-            href="#block-1-1"
+            href="#section-1-1"
             className="p-2.5 bg-noir-surface border border-noir-border hover:border-noir-bone transition-colors text-[10px] sm:text-[11px] font-mono"
           >
-            <span className="text-noir-ochre font-bold block">BLOCK 1.1</span>
+            <span className="text-noir-ochre font-bold block">SECTION 1.1</span>
             <span className="text-noir-bone font-semibold">
-              Physical Reality &amp; Number Systems
+              Why Digital Electronics Exist
             </span>
           </a>
           <a
-            href="#block-1-2"
+            href="#section-1-2"
             className="p-2.5 bg-noir-surface border border-noir-border hover:border-noir-bone transition-colors text-[10px] sm:text-[11px] font-mono"
           >
-            <span className="text-noir-ochre font-bold block">BLOCK 1.2</span>
+            <span className="text-noir-ochre font-bold block">SECTION 1.2</span>
             <span className="text-noir-bone font-semibold">
-              Digital Codes (BCD, Gray, ASCII)
-            </span>
-          </a>
-          <a
-            href="#block-1-3"
-            className="p-2.5 bg-noir-surface border border-noir-border hover:border-noir-bone transition-colors text-[10px] sm:text-[11px] font-mono"
-          >
-            <span className="text-noir-ochre font-bold block">BLOCK 1.3</span>
-            <span className="text-noir-bone font-semibold">
-              Binary Arithmetic &amp; Complements
+              Number Systems (Decimal, Binary, Octal, Hex)
             </span>
           </a>
         </nav>
       </section>
 
-      {/* BLOCK 1.1: Physical Reality & Number Systems */}
-      <section id="block-1-1" className="space-y-5 scroll-mt-16">
+      {/* SECTION 1.1: Why Digital Electronics Exist */}
+      <section id="section-1-1" className="space-y-5 scroll-mt-16">
         <div className="border-b border-noir-border pb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] sm:text-[11px] font-bold text-noir-ochre tracking-widest uppercase">
-            {"//"} BLOCK 1.1 — PHYSICAL REALITY &amp; NUMBER SYSTEMS
+            {"//"} 1.1 — WHY DIGITAL ELECTRONICS EXIST
           </span>
           <span className="text-[10px] font-mono text-noir-dim">
-            3 INTERACTIVE LABS
+            ANALOGY • NOISE IMMUNITY • SWITCH SYMBOL
           </span>
         </div>
 
+        <WhyDigitalOverview />
         <NoiseImmunityLab />
         <NmosSwitchLab />
-        <PositionalWeightEngine />
       </section>
 
-      {/* BLOCK 1.2: Digital Codes */}
-      <section id="block-1-2" className="space-y-5 scroll-mt-16">
+      {/* SECTION 1.2: Number Systems (Decimal, Binary, Octal, Hexadecimal) */}
+      <section id="section-1-2" className="space-y-5 scroll-mt-16">
         <div className="border-b border-noir-border pb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] sm:text-[11px] font-bold text-noir-ochre tracking-widest uppercase">
-            {"//"} BLOCK 1.2 — DIGITAL CODES
+            {"//"} 1.2 — NUMBER SYSTEMS: DECIMAL, BINARY, OCTAL &amp; HEXADECIMAL
           </span>
           <span className="text-[10px] font-mono text-noir-dim">
-            BCD • GRAY • ASCII PARITY
+            RADIX WEIGHTS • CONVERSIONS • 0–15 TABLE
           </span>
         </div>
 
-        <DigitalCodesLab />
+        <NumberSystemsLab />
       </section>
 
-      {/* BLOCK 1.3: Binary Arithmetic & Complements */}
-      <section id="block-1-3" className="space-y-5 scroll-mt-16">
-        <div className="border-b border-noir-border pb-2 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[10px] sm:text-[11px] font-bold text-noir-ochre tracking-widest uppercase">
-            {"//"} BLOCK 1.3 — BINARY ARITHMETIC &amp; COMPLEMENTS
-          </span>
-          <span className="text-[10px] font-mono text-noir-dim">
-            2&apos;S COMPLEMENT ENGINE
-          </span>
+      {/* Compact Locked Footer Preview for Upcoming Lecture Topics */}
+      <section className="space-y-2.5 pt-2">
+        <div className="text-[10px] font-bold text-noir-dim tracking-widest uppercase">
+          UPCOMING UNIT 1 LECTURE MODULES
         </div>
-
-        <TwosComplementEngine />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {UPCOMING_TOPICS.map((item) => (
+            <div
+              key={item.code}
+              title="Covered next in lectures"
+              className="relative group opacity-50 cursor-not-allowed"
+            >
+              <div className="pointer-events-none select-none p-3.5 bg-noir-surface border border-noir-border flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-[9px] font-mono font-bold text-noir-dim uppercase">
+                    {item.code}
+                  </div>
+                  <div className="text-xs font-semibold text-noir-bone truncate mt-0.5">
+                    {item.title}
+                  </div>
+                </div>
+                <span className="inline-flex items-center space-x-1 px-2 py-0.5 backdrop-blur-sm bg-noir-bg/80 border border-noir-border text-[9px] font-mono font-bold text-noir-dim shrink-0">
+                  <Lock size={10} />
+                  <span>NEXT LECTURE</span>
+                </span>
+              </div>
+              <div className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 right-2 px-2 py-0.5 bg-noir-bone text-noir-bg text-[9px] font-mono whitespace-nowrap z-20">
+                Covered next in lectures
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );
