@@ -20,29 +20,33 @@ const SYSTEM_CARDS = [
     radix: 10 as Radix,
     name: "Decimal",
     digits: "0 – 9",
+    weights: "1, 10, 100, 1000… (powers of 10)",
     exampleVal: "45",
-    note: "Human everyday counting (ten fingers).",
+    note: "Everyday human counting system based on ten fingers. Easy for people, impractical directly inside transistor hardware.",
   },
   {
     radix: 2 as Radix,
     name: "Binary",
     digits: "0, 1",
+    weights: "1, 2, 4, 8, 16, 32… (powers of 2)",
     exampleVal: "101101",
-    note: "Native hardware switch states (OFF / ON).",
+    note: "Native computer language matching physical transistor switches (0 = OFF, 1 = ON). Clear to machines, long for humans.",
   },
   {
     radix: 8 as Radix,
     name: "Octal",
-    digits: "0 – 7",
+    digits: "0 – 7 (8 & 9 invalid)",
+    weights: "1, 8, 64, 512… (powers of 8)",
     exampleVal: "55",
-    note: "Compact 3-bit binary shorthand (2³ = 8).",
+    note: "Compact shorthand for binary because 2³ = 8: every 3 bits pack cleanly into 1 octal digit (used in Unix file permissions).",
   },
   {
     radix: 16 as Radix,
     name: "Hexadecimal",
-    digits: "0 – 9, A – F",
+    digits: "0 – 9, A (10) – F (15)",
+    weights: "1, 16, 256, 4096… (powers of 16)",
     exampleVal: "2D",
-    note: "Compact 4-bit nibble shorthand (2⁴ = 16).",
+    note: "Most common programmer shorthand because 2⁴ = 16: every 4-bit nibble equals 1 Hex digit, so 1 byte = 2 Hex digits.",
   },
 ];
 
@@ -262,7 +266,7 @@ export default function NumberSystemsLab() {
     <div className="space-y-6">
       {/* PART A: The Four Core Number Systems Overview */}
       <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
-        <div className="space-y-1 border-b border-noir-border pb-3">
+        <div className="space-y-1.5 border-b border-noir-border pb-3">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
             CONCEPT 1.2A // THE FOUR POSITIONAL NUMBER SYSTEMS
           </div>
@@ -270,11 +274,35 @@ export default function NumberSystemsLab() {
             Decimal, Binary, Octal &amp; Hexadecimal
           </h3>
           <p className="text-xs text-noir-ash leading-relaxed">
-            Every positional number system follows one universal rule: each digit&apos;s true value equals the digit multiplied by its place weight (<em>r</em><sup>i</sup>), where <strong>r</strong> is the radix (base) and <strong>i</strong> is the position relative to the radix point.
+            In a <strong>positional number system</strong>, a digit&apos;s value depends on both the symbol itself and which column it sits in. Moving one step left multiplies the column weight by the base <strong>r</strong>, while moving right past the decimal/radix point divides by <strong>r</strong>. Click any card below to inspect it live in the converter.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        {/* Plain-English Core Vocabulary Box */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="p-3 bg-noir-bg border border-noir-border space-y-1">
+            <div className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
+              RADIX / BASE (r) &amp; POSITIONAL WEIGHT (r<sup>i</sup>)
+            </div>
+            <p className="text-xs text-noir-ash leading-relaxed">
+              The <strong>radix (r)</strong> counts how many unique digits exist (0 to r − 1). Integer columns to the left of the <strong>radix point (.)</strong> have weights{" "}
+              <strong>r<sup>0</sup>, r<sup>1</sup>, r<sup>2</sup>…</strong>; fractional columns to the right have negative powers{" "}
+              <strong>r<sup>−1</sup>, r<sup>−2</sup>…</strong>.
+            </p>
+          </div>
+
+          <div className="p-3 bg-noir-bg border border-noir-border space-y-1">
+            <div className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
+              MSB, LSB &amp; BIT / NIBBLE / BYTE
+            </div>
+            <p className="text-xs text-noir-ash leading-relaxed">
+              The leftmost digit carries the largest weight (<strong>MSB</strong> — Most Significant Bit/Digit) and the rightmost carries the smallest (<strong>LSB</strong>). One binary digit is a{" "}
+              <strong>bit</strong>; 4 bits form a <strong>nibble</strong> (1 Hex digit); 8 bits form a <strong>byte</strong> (2 Hex digits).
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {SYSTEM_CARDS.map((card) => {
             const selected = base === card.radix;
             return (
@@ -282,27 +310,38 @@ export default function NumberSystemsLab() {
                 key={card.radix}
                 type="button"
                 onClick={() => handleBaseChange(card.radix)}
-                className={`text-left p-3 border transition-colors space-y-1.5 ${
+                className={`text-left p-3.5 border transition-colors space-y-2 ${
                   selected
                     ? "border-2 border-noir-bone bg-noir-ochre-muted/50"
                     : "border-noir-border bg-noir-bg hover:border-noir-bone"
                 }`}
               >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="font-display text-xs sm:text-sm font-bold text-noir-bone">
-                    {card.name}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-sm sm:text-base font-bold text-noir-bone">
+                      {card.name}
+                    </span>
+                    <span className="text-[11px] font-mono text-[#1E5680] font-bold">
+                      ({card.exampleVal})<sub>{card.radix}</sub>
+                    </span>
+                  </div>
+                  <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-noir-surface border border-noir-border text-noir-ochre shrink-0">
+                    Base r = {card.radix}
                   </span>
-                  <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 bg-noir-surface border border-noir-border text-noir-ochre">
-                    r = {card.radix}
-                  </span>
                 </div>
-                <div className="text-[10px] font-mono text-noir-bone">
-                  Digits: <strong>{card.digits}</strong>
+
+                <div className="space-y-0.5 text-[11px] font-mono">
+                  <div className="text-noir-bone">
+                    <span className="text-noir-dim">Allowed Digits: </span>
+                    <strong>{card.digits}</strong>
+                  </div>
+                  <div className="text-noir-ash">
+                    <span className="text-noir-dim">Column Weights: </span>
+                    {card.weights}
+                  </div>
                 </div>
-                <div className="text-[11px] font-mono text-[#1E5680] font-bold">
-                  ({card.exampleVal})<sub>{card.radix}</sub>
-                </div>
-                <p className="text-[10px] text-noir-ash leading-snug">
+
+                <p className="text-xs text-noir-ash leading-relaxed">
                   {card.note}
                 </p>
               </button>
@@ -551,10 +590,10 @@ export default function NumberSystemsLab() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
               {/* Repeated Division Ladder (Decimal Integer -> Target Radix) */}
               <div className="border border-noir-border bg-noir-bg p-3.5 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
-                    REPEATED DIVISION LADDER ({parsed.intDecimal})<sub>10</sub> → BASE-{divTarget}
-                  </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
+                      REPEATED DIVISION LADDER ({parsed.intDecimal})<sub>10</sub> → BASE-{divTarget}
+                    </span>
                   <div className="flex gap-1">
                     {([
                       { t: 2 as DivisionTarget, label: "÷2 (BIN)" },
@@ -576,6 +615,10 @@ export default function NumberSystemsLab() {
                     ))}
                   </div>
                 </div>
+
+                <p className="text-[11px] text-noir-ash leading-relaxed">
+                  Divide the integer repeatedly by target base <strong>{divTarget}</strong> until the quotient becomes <strong>0</strong>, recording each remainder. Then read the remainders from bottom to top (MSB first).
+                </p>
 
                 <div className="border border-noir-border bg-noir-surface overflow-x-auto">
                   <table className="w-full text-left font-mono text-[11px] border-collapse">
@@ -621,6 +664,10 @@ export default function NumberSystemsLab() {
                 <div className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
                   BINARY GROUPING SHORTCUT (INTEGER PART)
                 </div>
+
+                <p className="text-[11px] text-noir-ash leading-relaxed">
+                  To skip decimal math when converting Binary to Octal or Hex, split bits from right to left (LSB → MSB) into <strong>3-bit</strong> or <strong>4-bit</strong> groups, padding extra leading <strong>0</strong>s on the left if needed.
+                </p>
 
                 {/* Binary -> Octal (3-bit groups) */}
                 <div className="p-2.5 bg-noir-surface border border-noir-border space-y-1.5">
@@ -692,6 +739,10 @@ export default function NumberSystemsLab() {
             {showRefTable ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
           </button>
         </div>
+
+        <p className="text-xs text-noir-ash leading-relaxed">
+          <strong>Exam Tip:</strong> Memorizing the first 16 values (<strong>0000 to 1111</strong>, and <strong>A = 10</strong> through <strong>F = 15</strong>) lets you convert directly between Binary, Octal (first 8 rows), and Hexadecimal on sight without ever dividing in decimal.
+        </p>
 
         {showRefTable && (
           <div className="border border-noir-border bg-noir-bg overflow-x-auto">

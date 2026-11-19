@@ -47,7 +47,7 @@ export default function NoiseImmunityLab() {
       {
         const rect = analogCanvas.getBoundingClientRect();
         const w = Math.max(260, Math.floor(rect.width));
-        const h = 156;
+        const h = 185;
         if (analogCanvas.width !== w * dpr || analogCanvas.height !== h * dpr) {
           analogCanvas.width = w * dpr;
           analogCanvas.height = h * dpr;
@@ -100,11 +100,11 @@ export default function NoiseImmunityLab() {
           ctx.stroke();
 
           // Legend text
-          ctx.font = "600 9px monospace";
+          ctx.font = "600 10.5px monospace";
           ctx.fillStyle = "#1E5680";
-          ctx.fillText("--- CLEAN REF", 8, 14);
+          ctx.fillText("--- CLEAN REF", 8, 16);
           ctx.fillStyle = "#A82835";
-          ctx.fillText("— RECEIVED (+NOISE)", 88, 14);
+          ctx.fillText("— RECEIVED (+NOISE)", 104, 16);
         }
       }
 
@@ -112,7 +112,7 @@ export default function NoiseImmunityLab() {
       {
         const rect = digitalCanvas.getBoundingClientRect();
         const w = Math.max(260, Math.floor(rect.width));
-        const h = 156;
+        const h = 185;
         if (digitalCanvas.width !== w * dpr || digitalCanvas.height !== h * dpr) {
           digitalCanvas.width = w * dpr;
           digitalCanvas.height = h * dpr;
@@ -161,13 +161,13 @@ export default function NoiseImmunityLab() {
           ctx.setLineDash([]);
 
           // Labels for voltage bands
-          ctx.font = "600 9px monospace";
+          ctx.font = "600 10.5px monospace";
           ctx.fillStyle = "#1B6B46";
-          ctx.fillText("HIGH 2.0 V – 5.0 V (1)", 6, y50 + 11);
+          ctx.fillText("HIGH: 2.0 V – 5.0 V (1)", 8, y50 + 13);
           ctx.fillStyle = "#9A6B10";
-          ctx.fillText("FORBIDDEN 0.8 V – 2.0 V", 6, (y20 + y08) / 2 + 3);
+          ctx.fillText("FORBIDDEN: 0.8 V – 2.0 V", 8, (y20 + y08) / 2 + 4);
           ctx.fillStyle = "#1E5680";
-          ctx.fillText("LOW 0.0 V – 0.8 V (0)", 6, y00 - 4);
+          ctx.fillText("LOW: 0.0 V – 0.8 V (0)", 8, y00 - 5);
 
           // Draw bit transitions with TTL levels + electrical noise
           const slotW = w / BIT_STREAM.length;
@@ -329,7 +329,7 @@ export default function NoiseImmunityLab() {
           </div>
           <canvas
             ref={analogCanvasRef}
-            className="w-full h-[156px] border border-noir-border bg-noir-surface block"
+            className="w-full h-[185px] border border-noir-border bg-noir-surface block"
           />
           <p className="text-[11px] text-noir-ash leading-relaxed">
             Every millivolt of noise adds directly to the continuous signal—shape distortion cannot be cleanly separated once mixed.
@@ -351,7 +351,7 @@ export default function NoiseImmunityLab() {
           </div>
           <canvas
             ref={digitalCanvasRef}
-            className="w-full h-[156px] border border-noir-border bg-noir-surface block"
+            className="w-full h-[185px] border border-noir-border bg-noir-surface block"
           />
           <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono pt-0.5">
             <span className="text-noir-dim">RECOVERED BITS:</span>
@@ -364,6 +364,38 @@ export default function NoiseImmunityLab() {
           </div>
           <p className="text-[11px] text-noir-ash leading-relaxed">
             As long as electrical hum stays below the forbidden gap (0.8 V – 2.0 V), the receiver still reads the exact stream <strong>1 0 1 1 0 1 0 0</strong> without a single bit error.
+          </p>
+        </div>
+      </div>
+
+      {/* Concise Plain-English TTL Textbook Key */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+        <div className="p-3 bg-noir-bg border border-noir-border space-y-1">
+          <div className="text-[10px] font-bold text-[#1B6B46] tracking-wider uppercase">
+            VALID HIGH (1) &amp; LOW (0)
+          </div>
+          <p className="text-xs text-noir-ash leading-relaxed">
+            Standard <strong>TTL</strong> (Transistor-Transistor Logic) treats anything from{" "}
+            <strong>V<sub>IH(min)</sub> = 2.0 V to 5.0 V</strong> as Logic 1, and{" "}
+            <strong>0.0 V to V<sub>IL(max)</sub> = 0.8 V</strong> as Logic 0.
+          </p>
+        </div>
+
+        <div className="p-3 bg-noir-bg border border-noir-border space-y-1">
+          <div className="text-[10px] font-bold text-[#9A6B10] tracking-wider uppercase">
+            FORBIDDEN REGION (0.8 V – 2.0 V)
+          </div>
+          <p className="text-xs text-noir-ash leading-relaxed">
+            This middle band is the <strong>indeterminate zone</strong>. If noise pushes a signal here, the gate cannot decide whether it is 0 or 1, producing <strong>?</strong> bit errors.
+          </p>
+        </div>
+
+        <div className="p-3 bg-noir-bg border border-noir-border space-y-1">
+          <div className="text-[10px] font-bold text-[#1E5680] tracking-wider uppercase">
+            NOISE MARGIN CUSHION
+          </div>
+          <p className="text-xs text-noir-ash leading-relaxed">
+            Because nominal voltages sit far inside safe bands (0.2 V and 4.2 V), digital circuits absorb up to ~65% noise cleanly while analog audio/voltage blurs right away.
           </p>
         </div>
       </div>
