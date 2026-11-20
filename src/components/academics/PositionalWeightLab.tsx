@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { AlertCircle, Calculator } from "lucide-react";
 
-type Radix = 2 | 8 | 16 | 10;
+type Radix = 2 | 8 | 16;
 
 interface WeightTerm {
   char: string;
@@ -18,7 +18,6 @@ const PRESETS: Record<Radix, string[]> = {
   2: ["1101.101", "101101", "11010.01"],
   8: ["23.4", "55", "157.2"],
   16: ["1A.8", "2D", "3F.C"],
-  10: ["45.5", "192"],
 };
 
 type ParsedResult =
@@ -65,19 +64,11 @@ export default function PositionalWeightLab() {
         ? /^[01]+$/
         : base === 8
         ? /^[0-7]+$/
-        : base === 10
-        ? /^[0-9]+$/
         : /^[0-9A-F]+$/;
 
     if ((intPart && !validRegex.test(intPart)) || (fracPart && !validRegex.test(fracPart))) {
       const allowed =
-        base === 2
-          ? "0–1"
-          : base === 8
-          ? "0–7"
-          : base === 10
-          ? "0–9"
-          : "0–9 and A–F";
+        base === 2 ? "0–1" : base === 8 ? "0–7" : "0–9 and A–F";
       return {
         valid: false,
         error: `Invalid digit for Base-${base}. Allowed digits: ${allowed}.`,
@@ -139,25 +130,24 @@ export default function PositionalWeightLab() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-3">
         <div className="space-y-0.5">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            LAB 3 // RULE 1A: POSITIONAL WEIGHT LADDER (BASE r → DECIMAL)
+            CHALKBOARD LADDER &amp; SOLVER {"//"} ANY BASE → DECIMAL
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-            Positional Weight Grid &amp; University Exam Generator
+            Positional Power Strip &amp; Garware Exam Format
           </h3>
         </div>
 
-        <div className="grid grid-cols-2 sm:flex gap-1.5 shrink-0">
+        <div className="grid grid-cols-3 sm:flex gap-1.5 shrink-0">
           {([
-            { r: 2 as Radix, label: "BIN (2)" },
-            { r: 8 as Radix, label: "OCT (8)" },
-            { r: 16 as Radix, label: "HEX (16)" },
-            { r: 10 as Radix, label: "DEC (10)" },
+            { r: 2 as Radix, label: "Binary (2)" },
+            { r: 8 as Radix, label: "Octal (8)" },
+            { r: 16 as Radix, label: "Hex (16)" },
           ]).map((opt) => (
             <button
               key={opt.r}
               type="button"
               onClick={() => handleBaseChange(opt.r)}
-              className={`min-h-[40px] px-2.5 py-1.5 border text-[10px] font-mono font-bold transition-colors ${
+              className={`min-h-[44px] px-3.5 py-2 border text-[10px] sm:text-[11px] font-mono font-bold transition-colors ${
                 base === opt.r
                   ? "bg-noir-bone text-noir-bg border-noir-bone"
                   : "bg-noir-bg border-noir-border text-noir-ash hover:border-noir-bone"
@@ -166,6 +156,82 @@ export default function PositionalWeightLab() {
               {opt.label}
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* The Positional Power Strip (Chalkboard Diagram) */}
+      <div className="p-3 sm:p-4 bg-noir-bg border border-noir-border space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
+          <span className="font-bold text-noir-ochre uppercase tracking-wider">
+            CHALKBOARD POWER STRIP (BASE r = {base})
+          </span>
+          <span className="text-noir-dim">
+            ← INTEGER (r⁰, r¹, r²…) • ANCHOR DOT (.) • FRACTIONS (1/r, 1/r²…) →
+          </span>
+        </div>
+
+        <div className="overflow-x-auto pb-1">
+          <div className="min-w-[540px] flex items-stretch gap-1.5 font-mono text-center">
+            {[3, 2, 1, 0].map((p) => (
+              <div
+                key={`int-${p}`}
+                className={`flex-1 p-2 border ${
+                  p === 0
+                    ? "bg-[#1B6B46]/10 border-[#1B6B46]"
+                    : "bg-noir-surface border-noir-border"
+                }`}
+              >
+                <div className="text-[9px] text-noir-dim uppercase">
+                  {p === 0 ? "ONES SLOT" : `POS +${p}`}
+                </div>
+                <div className="text-xs font-bold text-noir-bone mt-0.5">
+                  r<sup>{p}</sup> = {base}
+                  <sup>{p}</sup>
+                </div>
+                <div
+                  className={`text-[11px] font-bold mt-0.5 ${
+                    p === 0 ? "text-[#1B6B46]" : "text-[#1E5680]"
+                  }`}
+                >
+                  × {Math.pow(base, p)}
+                </div>
+              </div>
+            ))}
+
+            {/* Center Anchor Dot */}
+            <div className="px-3 py-2 bg-noir-ochre-muted border-2 border-noir-ochre flex flex-col items-center justify-center shrink-0">
+              <span className="text-[8px] font-extrabold text-noir-ochre uppercase tracking-wider">
+                ANCHOR DOT
+              </span>
+              <span className="text-2xl font-extrabold text-noir-ochre leading-none">
+                .
+              </span>
+            </div>
+
+            {[-1, -2, -3].map((p) => (
+              <div
+                key={`frac-${p}`}
+                className="flex-1 p-2 bg-noir-surface border border-[#1E5680]/60"
+              >
+                <div className="text-[9px] text-noir-dim uppercase">
+                  FRAC {p}
+                </div>
+                <div className="text-xs font-bold text-noir-bone mt-0.5">
+                  r<sup>{p}</sup> = {base}
+                  <sup>{p}</sup>
+                </div>
+                <div className="text-[11px] font-bold text-noir-ochre mt-0.5">
+                  1/{Math.pow(base, Math.abs(p))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="p-2.5 bg-noir-surface border-l-4 border-l-noir-ochre border border-noir-border text-xs text-noir-bone leading-relaxed">
+          <strong>Teacher Tip:</strong> &ldquo;The digit right next to the dot is ALWAYS multiplied by{" "}
+          <strong>1</strong>, no matter what base you are in (
+          <code className="font-mono">2⁰ = 1, 8⁰ = 1, 16⁰ = 1</code>)!&rdquo;
         </div>
       </div>
 
@@ -320,10 +386,10 @@ export default function PositionalWeightLab() {
             </table>
           </div>
 
-          {/* 3-Line University Exam Solution Box */}
+          {/* Exact 3-Line Garware Exam Paper Format */}
           <div className="p-3.5 sm:p-4 bg-noir-bg border-2 border-noir-bone space-y-2 font-mono text-xs overflow-x-auto">
             <div className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
-              3-LINE UNIVERSITY EXAM SOLUTION FORMAT
+              EXACT 3-LINE GARWARE EXAM PAPER FORMAT
             </div>
 
             <div className="space-y-1.5 whitespace-nowrap">
@@ -359,13 +425,13 @@ export default function PositionalWeightLab() {
         </>
       )}
 
-      {/* Rule 1A Engineering Intuition (Below Interactive Ladder) */}
+      {/* Rule 1A Conversational Mentor Note */}
       <div className="p-3.5 bg-noir-bg border border-noir-border border-l-4 border-l-noir-ochre text-xs text-noir-ash leading-relaxed space-y-1">
         <div className="text-[10px] font-mono font-bold text-noir-ochre uppercase tracking-wider">
-          RULE 1A INTUITION // POSITIONAL WEIGHT LADDER
+          TEACHER NOTE {"//"} POSITIONAL WEIGHTS (RULE 1A)
         </div>
         <p>
-          Every column is a multiplier pedestal anchored around the <strong className="text-noir-bone">radix dot (.)</strong>: moving left multiplies weight by <strong className="text-noir-bone">r</strong> each step (<strong className="text-noir-bone">r<sup>0</sup> = 1, r<sup>1</sup>, r<sup>2</sup>…</strong>), while moving right divides weight by <strong className="text-noir-bone">r</strong> each step (<strong className="text-noir-bone">r<sup>−1</sup> = 1/r, r<sup>−2</sup> = 1/r<sup>2</sup>…</strong>). Sum <strong className="text-noir-bone">Σ d<sub>i</sub> × r<sup>i</sup></strong> to land in Decimal.
+          Every digit only means something because of its <strong className="text-noir-bone">Positional Weight (r<sup>i</sup>)</strong> around the dot. Moving left multiplies weights by <strong className="text-noir-bone">r</strong> each column (<strong className="text-noir-bone">r<sup>0</sup> = 1, r<sup>1</sup>, r<sup>2</sup>…</strong>); moving right slices into fractions (<strong className="text-noir-bone">1/r, 1/r<sup>2</sup>…</strong>). Sum every column and you land straight in Decimal.
         </p>
       </div>
     </div>

@@ -28,7 +28,7 @@ const PATHS: ConversionPath[] = [
     ruleName: "Rule 1A: Positional Weights (r = 2)",
     category: "decimal",
     method:
-      "Multiply each binary digit by powers of 2 from the radix point (2⁰, 2¹, 2²… left; 2⁻¹, 2⁻²… right) and sum every term.",
+      "Multiply every bit by its Positional Weight (power of 2) counting outward from the dot — 1, 2, 4, 8 going left and 1/2, 1/4, 1/8 going right. Add all non-zero terms up and write the Decimal sum.",
     renderCompactExample: () => (
       <>
         (1101.101)<sub>2</sub> → (13.625)<sub>10</sub>
@@ -57,7 +57,7 @@ const PATHS: ConversionPath[] = [
     ruleName: "Rule 1A: Positional Weights (r = 8)",
     category: "decimal",
     method:
-      "Multiply each octal digit by powers of 8 relative to the radix point (8⁰ = 1, 8¹ = 8… left; 8⁻¹ = 0.125… right) and add.",
+      "Use the exact same Positional Weights ladder, just swap the base from 2 to 8 around the anchor dot (8⁰ = 1, 8¹ = 8 left; 8⁻¹ = 1/8 right). Multiply each Octal digit by its column weight and add.",
     renderCompactExample: () => (
       <>
         (23.4)<sub>8</sub> → (19.5)<sub>10</sub>
@@ -85,7 +85,7 @@ const PATHS: ConversionPath[] = [
     ruleName: "Rule 1A: Positional Weights (r = 16)",
     category: "decimal",
     method:
-      "Convert letters A–F into 10–15 first, multiply each digit by powers of 16 (16¹, 16⁰, 16⁻¹…), and sum.",
+      "First swap any Hex letters (A=10 … F=15) into normal numbers in your head. Then multiply each digit by its Positional Weight (16¹, 16⁰, 16⁻¹…) and sum everything together.",
     renderCompactExample: () => (
       <>
         (1A.8)<sub>16</sub> → (26.5)<sub>10</sub>
@@ -113,7 +113,7 @@ const PATHS: ConversionPath[] = [
     ruleName: "Rule 1B: ÷2 (Int ↑) & ×2 (Frac ↓)",
     category: "decimal",
     method:
-      "Divide the integer part repeatedly by 2 reading remainders ↑ bottom-to-top; multiply the fraction repeatedly by 2 reading carries ↓ top-to-bottom.",
+      "Split the number at the decimal point and run Successive Division by 2 on the integer side, reading remainders ↑ bottom to top (MSB to LSB). Multiply the fractional side repeatedly by 2 and collect carries ↓ top to bottom.",
     renderCompactExample: () => (
       <>
         (25.625)<sub>10</sub> → (11001.101)<sub>2</sub>
@@ -143,7 +143,7 @@ const PATHS: ConversionPath[] = [
     ruleName: "Rule 1B: ÷8 (Int ↑) & ×8 (Frac ↓)",
     category: "decimal",
     method:
-      "Divide integer part repeatedly by 8 reading remainders ↑ bottom-to-top; multiply fractional part by 8 reading carries ↓ top-to-bottom.",
+      "Slice the integer part with Successive Division by 8 and read your remainders ↑ bottom to top (bottom = MSB). Multiply any decimal fraction repeatedly by 8 and read carries ↓ top to bottom.",
     renderCompactExample: () => (
       <>
         (175.5)<sub>10</sub> → (257.4)<sub>8</sub>
@@ -173,7 +173,7 @@ const PATHS: ConversionPath[] = [
     ruleName: "Rule 1B: ÷16 (Int ↑) & ×16 (Frac ↓)",
     category: "decimal",
     method:
-      "Divide integer by 16 (convert remainders 10–15 to A–F, read ↑); multiply fraction by 16 (read carries ↓).",
+      "Run Successive Division by 16 on the integer part (turning any remainder 10–15 into A–F) and read ↑ bottom to top. Multiply any fractional part by 16 and collect integer carries ↓ top to bottom.",
     renderCompactExample: () => (
       <>
         (300.25)<sub>10</sub> → (12C.4)<sub>16</sub>
@@ -200,10 +200,10 @@ const PATHS: ConversionPath[] = [
     to: 8,
     fromLabel: "Binary (2)",
     toLabel: "Octal (8)",
-    ruleName: "Binary Highway: Group in 3 Bits",
+    ruleName: "Binary Highway: 3-Bit Grouping",
     category: "highway",
     method:
-      "From the radix point, group integer bits in 3s going left (pad leading 0s) and fractional bits in 3s going right (pad trailing 0s). Convert each 3-bit group to 0–7.",
+      "Stand at the dot and use 3-bit grouping outward — pad leading zeros on the left and trailing zeros on the right if a trio is short. Swap each 3-bit group (4-2-1 weights) straight to an Octal digit 0–7.",
     renderCompactExample: () => (
       <>
         (101110.11)<sub>2</sub> → (56.6)<sub>8</sub>
@@ -225,10 +225,10 @@ const PATHS: ConversionPath[] = [
     to: 2,
     fromLabel: "Octal (8)",
     toLabel: "Binary (2)",
-    ruleName: "Binary Highway: Expand 1 Digit → 3 Bits",
+    ruleName: "Binary Highway: Expand to 3 Bits",
     category: "highway",
     method:
-      "Replace every single Octal digit independently with its exact 3-bit binary equivalent (using 4-2-1 weights).",
+      "Zero Decimal math needed! Just replace each Octal digit individually with its 3-bit binary trio using 4-2-1 weights (e.g., 5 → 101, 2 → 010) and join them across the dot.",
     renderCompactExample: () => (
       <>
         (57.2)<sub>8</sub> → (101111.010)<sub>2</sub>
@@ -250,10 +250,10 @@ const PATHS: ConversionPath[] = [
     to: 16,
     fromLabel: "Binary (2)",
     toLabel: "Hex (16)",
-    ruleName: "Binary Highway: Group in 4-Bit Nibbles",
+    ruleName: "Binary Highway: 4-Bit Grouping",
     category: "highway",
     method:
-      "From the radix point, group integer bits in 4s going left (pad leading 0s) and fractional bits in 4s going right (pad trailing 0s). Map each nibble to 0–F.",
+      "Stand at the dot and apply 4-bit grouping outward (padding zeros at the outer ends if a nibble is short). Convert every 4-bit nibble using 8-4-2-1 weights straight into Hex 0–9 or A–F.",
     renderCompactExample: () => (
       <>
         (11011010.101)<sub>2</sub> → (DA.A)<sub>16</sub>
@@ -275,10 +275,10 @@ const PATHS: ConversionPath[] = [
     to: 2,
     fromLabel: "Hex (16)",
     toLabel: "Binary (2)",
-    ruleName: "Binary Highway: Expand 1 Hex → 4 Bits",
+    ruleName: "Binary Highway: Expand to 4 Bits",
     category: "highway",
     method:
-      "Replace every single Hexadecimal digit independently with its exact 4-bit binary nibble (using 8-4-2-1 weights).",
+      "Turn each Hex symbol one by one into its 4-bit binary nibble using 8-4-2-1 weights (make sure every single digit expands to all 4 bits). Join them cleanly across the dot and you are done.",
     renderCompactExample: () => (
       <>
         (3F.C)<sub>16</sub> → (00111111.1100)<sub>2</sub>
@@ -303,7 +303,7 @@ const PATHS: ConversionPath[] = [
     ruleName: "2-Step Binary Bridge: 3-Bit → 4-Bit",
     category: "highway",
     method:
-      "Never go through Decimal! Expand each Octal digit into 3 bits first, then re-group those bits into 4-bit nibbles from right to left to read Hex.",
+      "Never waste time going through Decimal! Expand each Octal digit using 3-bit grouping first, then immediately apply 4-bit grouping from right to left to read your Hex answer in 15 seconds.",
     renderCompactExample: () => (
       <>
         (157)<sub>8</sub> → (6F)<sub>16</sub>
@@ -333,7 +333,7 @@ const PATHS: ConversionPath[] = [
     ruleName: "2-Step Binary Bridge: 4-Bit → 3-Bit",
     category: "highway",
     method:
-      "Expand each Hex digit into 4 bits first, then re-group those bits into 3-bit clusters from right to left to read Octal.",
+      "Expand each Hex digit into 4 bits using 4-bit grouping first. Then immediately switch to 3-bit grouping from right to left and write down each Octal digit.",
     renderCompactExample: () => (
       <>
         (2B)<sub>16</sub> → (53)<sub>8</sub>
@@ -690,24 +690,28 @@ export default function ConversionCompassLab() {
             </svg>
           </div>
 
-          {/* Q1 & Q2 Reference Cards */}
+          {/* Q1 & Q2 Reference Cards (Casual Mentor Voice) */}
           <div className="lg:col-span-7 grid grid-cols-1 gap-3">
             {/* Question 1 */}
             <div className="p-3.5 bg-noir-bg border-2 border-noir-bone space-y-2">
               <div className="text-[10px] font-mono font-bold text-noir-ochre uppercase tracking-wider">
-                QUESTION 1 // DOES IT INVOLVE DECIMAL (BASE 10)?
+                QUESTION 1 {"//"} DOES THE PROBLEM INVOLVE DECIMAL (BASE 10)?
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div className="p-2.5 bg-noir-surface border border-noir-border">
-                  <div className="font-bold text-noir-bone">Base r → 10 (To Dec)</div>
+                  <div className="font-bold text-noir-bone">
+                    YES, Going INTO Decimal (r → 10)
+                  </div>
                   <p className="text-noir-ash mt-0.5 leading-relaxed">
-                    <strong>Rule 1A:</strong> Multiply each digit by <strong>r<sup>i</sup></strong> and sum.
+                    Multiply every digit with its <strong>Positional Weights</strong> (<strong>d × r<sup>i</sup></strong>) and add them up.
                   </p>
                 </div>
                 <div className="p-2.5 bg-noir-surface border border-noir-border">
-                  <div className="font-bold text-noir-bone">10 → Base r (From Dec)</div>
+                  <div className="font-bold text-noir-bone">
+                    YES, Going OUT OF Decimal (10 → r)
+                  </div>
                   <p className="text-noir-ash mt-0.5 leading-relaxed">
-                    <strong>Rule 1B:</strong> Divide int by <strong>r (↑)</strong>; multiply frac by <strong>r (↓)</strong>.
+                    Use <strong>Successive Division</strong> by the target base (read remainders <strong>↑</strong>). Fractions multiply by r (read <strong>↓</strong>).
                   </p>
                 </div>
               </div>
@@ -716,19 +720,21 @@ export default function ConversionCompassLab() {
             {/* Question 2 */}
             <div className="p-3.5 bg-noir-bg border-2 border-[#1E5680] space-y-2">
               <div className="text-[10px] font-mono font-bold text-[#1E5680] uppercase tracking-wider">
-                QUESTION 2 // ONLY BASES 2, 8 &amp; 16 (NO DECIMAL)?
+                QUESTION 2 {"//"} ONLY BINARY, OCTAL &amp; HEX? (NO DECIMAL!)
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div className="p-2.5 bg-noir-surface border border-noir-border">
-                  <div className="font-bold text-[#1E5680]">Binary Highway</div>
+                  <div className="font-bold text-[#1E5680]">
+                    Use the BINARY HIGHWAY
+                  </div>
                   <p className="text-noir-ash mt-0.5 leading-relaxed">
-                    Group/expand <strong>3 bits</strong> per Octal digit (<strong>2³</strong>) and <strong>4 bits</strong> per Hex nibble (<strong>2⁴</strong>).
+                    Octal uses <strong>3-bit grouping</strong> (<strong>2³ = 8</strong>). Hex uses <strong>4-bit grouping</strong> (<strong>2⁴ = 16</strong>).
                   </p>
                 </div>
                 <div className="p-2.5 bg-noir-surface border border-noir-border">
-                  <div className="font-bold text-[#1B6B46]">Octal ↔ Hex Bridge</div>
+                  <div className="font-bold text-[#1B6B46]">Octal ↔ Hex Shortcut</div>
                   <p className="text-noir-ash mt-0.5 leading-relaxed">
-                    Expand source into bits, then regroup (<strong>3-bit ↔ 4-bit</strong>) directly.
+                    Just turn it into Binary first, then regroup! Takes 15 seconds.
                   </p>
                 </div>
               </div>
@@ -737,14 +743,14 @@ export default function ConversionCompassLab() {
         </div>
       </div>
 
-      {/* Part B: Interactive Widget 6 — Source -> Target Compass */}
+      {/* Part B: Interactive 12-Variation Solver */}
       <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
         <div className="space-y-0.5 border-b border-noir-border pb-3">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            LAB 5B // UNIVERSAL CONVERSION COMPASS (SOURCE → TARGET)
+            INTERACTIVE 12-VARIATION SOLVER {"//"} CLICK FROM → CLICK TO
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-            Select Any Source &amp; Target Base to Reveal Route Diagram + Exam Solution
+            Pick Your Two Bases to Reveal Rule, Mentor Intuition &amp; Solved Paper Example
           </h3>
         </div>
 

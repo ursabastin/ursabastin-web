@@ -232,7 +232,7 @@ export default function NoiseImmunityLab() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-noir-border pb-3">
         <div className="space-y-0.5">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            LAB 1.1A // NOISE IMMUNITY LAB
+            BONUS LAB {"//"} WHY NOISE DOESN&apos;T BREAK 0s AND 1s
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
             Analog Attenuation vs. Digital TTL Noise Margins
@@ -243,7 +243,7 @@ export default function NoiseImmunityLab() {
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
-            className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-noir-bg border border-noir-border text-[10px] font-bold text-noir-bone hover:border-noir-bone transition-colors"
+            className="min-h-[40px] inline-flex items-center space-x-1.5 px-3.5 py-2 bg-noir-bg border border-noir-border text-[10px] font-bold text-noir-bone hover:border-noir-bone transition-colors"
           >
             {isPlaying ? <Pause size={11} /> : <Play size={11} />}
             <span>{isPlaying ? "PAUSE" : "RUN"}</span>
@@ -254,7 +254,7 @@ export default function NoiseImmunityLab() {
               setNoisePct(25);
               setIsPlaying(true);
             }}
-            className="inline-flex items-center space-x-1 px-2.5 py-1 bg-noir-bg border border-noir-border text-[10px] font-bold text-noir-ash hover:text-noir-bone hover:border-noir-bone transition-colors"
+            className="min-h-[40px] inline-flex items-center space-x-1 px-3.5 py-2 bg-noir-bg border border-noir-border text-[10px] font-bold text-noir-ash hover:text-noir-bone hover:border-noir-bone transition-colors"
             title="Reset Noise"
           >
             <RotateCcw size={11} />
@@ -296,7 +296,7 @@ export default function NoiseImmunityLab() {
                 key={preset}
                 type="button"
                 onClick={() => setNoisePct(preset)}
-                className={`px-2 py-0.5 border font-mono font-bold transition-colors ${
+                className={`min-h-[40px] px-3.5 py-2 border font-mono font-bold transition-colors ${
                   noisePct === preset
                     ? "bg-noir-bone text-noir-bg border-noir-bone"
                     : "bg-noir-surface border-noir-border text-noir-ash hover:border-noir-bone"

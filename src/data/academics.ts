@@ -80,13 +80,13 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
                 status: "active",
                 href: "/academics/unit-1-electronics",
                 description:
-                  "5-Station visual hardware lab: silicon switching physics & noise immunity, 0-31 odometer with 3/4-bit compression diagrams, Rule 1A positional weights, Rule 1B division slicer, and the 12-path conversion compass.",
+                  "Casual Mentor Edition vault covering 100% of ELC-113 Unit 1.1: switch reality & 4 counting systems, 0-31 odometer with 3-bit/4-bit grouping, Rule 1A positional weights, Rule 1B successive division, and the 2-question conversion compass.",
                 blocks: [
-                  "01 // The Silicon Origin (Switching & Noise)",
-                  "02 // 4 Number Languages & Bit Compression",
-                  "03 // Rule 1A: Positional Weight Ladder",
-                  "04 // Rule 1B: The Division & Fraction Slicer",
-                  "05 // Universal 12-Path Conversion Compass",
+                  "01 // Why We Even Care About 0s and 1s",
+                  "02 // Odometer & Bit-Grouping Playground",
+                  "03 // Engine 1: Positional Power Strip & Ladder",
+                  "04 // Engine 2: Successive Division Ladder",
+                  "05 // The 2-Question Conversion Compass",
                 ],
               },
               {

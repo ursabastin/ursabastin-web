@@ -7,10 +7,10 @@ export default function WhyDigitalOverview() {
     <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
       <div className="space-y-1 border-b border-noir-border pb-3">
         <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-          CONCEPT 1.1 // SHOW FIRST: ANALOG VS DIGITAL SIGNALS
+          VISUAL CARD 1D {"//"} ANALOG DIMMER KNOB VS. DIGITAL WALL SWITCH
         </div>
         <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-          From Continuous Analog Waves to Two-State Digital Logic
+          Continuous Waves vs. Two Crisp Logic States
         </h3>
       </div>
 
@@ -347,22 +347,21 @@ export default function WhyDigitalOverview() {
         </div>
       </div>
 
-      {/* Plain-English Engineering Intuition (After the Diagrams) */}
+      {/* Relaxed Mentor Intuition (After the Diagrams) */}
       <div className="p-3.5 sm:p-4 bg-noir-bg border border-noir-border space-y-2 text-xs text-noir-ash leading-relaxed">
         <p>
-          In nature, sound, temperature, and light are{" "}
-          <strong className="text-noir-bone">analog (continuous signals)</strong>—they glide smoothly across{" "}
-          <em>infinite intermediate values</em> like turning a fan dimmer knob. Every real copper wire picks up{" "}
-          <strong className="text-noir-bone">electrical noise</strong> (interference from heat, motors, and nearby traces). Once noise mixes into an analog voltage, the receiver cannot tell signal from interference—and every copy makes the blur worse.
+          Think of a fan regulator knob versus a wall light switch. Real-world signals like sound and heat are{" "}
+          <strong className="text-noir-bone">analog (continuous)</strong>—they glide smoothly through endless values. The headache is{" "}
+          <strong className="text-noir-bone">electrical noise</strong> on real copper wires: once static mixes into an analog voltage, you can&apos;t wash it back out cleanly.
         </p>
         <p>
-          <strong className="text-noir-bone">Digital electronics</strong> snaps signals into only{" "}
-          <strong className="text-noir-bone">two safe bands</strong>:{" "}
-          <strong className="text-noir-bone">Logic 0 (LOW / OFF)</strong> and{" "}
-          <strong className="text-noir-bone">Logic 1 (HIGH / ON)</strong>—each single digit is a{" "}
-          <strong className="text-noir-bone">bit</strong>. A wide middle buffer called the{" "}
-          <strong className="text-noir-bone">noise margin</strong> lets gates perform{" "}
-          <strong className="text-noir-bone">signal regeneration</strong>, stripping away small voltage bumps so every copy stays bit-for-bit identical.
+          <strong className="text-noir-bone">Digital electronics</strong> skips all the in-between guesswork and locks onto just{" "}
+          <strong className="text-noir-bone">two voltage states</strong>:{" "}
+          <strong className="text-noir-bone">Logic 0 (LOW / 0 V)</strong> and{" "}
+          <strong className="text-noir-bone">Logic 1 (HIGH / +5 V)</strong>—each single digit is a{" "}
+          <strong className="text-noir-bone">bit</strong>. Thanks to a wide middle{" "}
+          <strong className="text-noir-bone">noise margin</strong>, gates perform{" "}
+          <strong className="text-noir-bone">signal regeneration</strong>, shaking off electrical bumps so every copy stays 100% crisp.
         </p>
       </div>
 

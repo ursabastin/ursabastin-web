@@ -3,39 +3,13 @@
 import React, { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Minus, Plus } from "lucide-react";
 
-const SYSTEM_CARDS = [
-  {
-    radix: 10,
-    name: "Decimal",
-    digits: "0 – 9",
-    weights: "1, 10, 100, 1000… (powers of 10)",
-    exampleVal: "25",
-    note: "Everyday human counting system based on ten fingers. Natural for people, impractical directly inside transistor hardware.",
-  },
-  {
-    radix: 2,
-    name: "Binary",
-    digits: "0, 1",
-    weights: "1, 2, 4, 8, 16, 32… (powers of 2)",
-    exampleVal: "11001",
-    note: "Native computer language matching physical transistor switches (0 = OFF, 1 = ON). Exact for machines, long for humans.",
-  },
-  {
-    radix: 8,
-    name: "Octal",
-    digits: "0 – 7 (8 & 9 do not exist)",
-    weights: "1, 8, 64, 512… (powers of 8)",
-    exampleVal: "31",
-    note: "Compact shorthand for binary because 2³ = 8: every 3 bits pack cleanly into 1 octal digit.",
-  },
-  {
-    radix: 16,
-    name: "Hexadecimal",
-    digits: "0 – 9, A (10) – F (15)",
-    weights: "1, 16, 256, 4096… (powers of 16)",
-    exampleVal: "19",
-    note: "Compact programmer shorthand because 2⁴ = 16: every 4-bit nibble equals 1 Hex digit, so 1 byte = 2 Hex digits.",
-  },
+const HEX_MAP = [
+  { hex: "A", dec: 10 },
+  { hex: "B", dec: 11 },
+  { hex: "C", dec: 12 },
+  { hex: "D", dec: 13 },
+  { hex: "E", dec: 14 },
+  { hex: "F", dec: 15 },
 ];
 
 const MILESTONES = [
@@ -87,25 +61,40 @@ export default function OdometerBitClusterLab() {
     }
     if (clamped === 8) {
       return {
-        tag: "OCTAL ROLLOVER: 7 → 10",
+        tag: "CHALKBOARD CALLOUT 1 • OCTAL ROLLOVER (7 → 10)",
         color: "#1B6B46",
         body: (
           <>
-            <strong>(8)₁₀ = (10)₈</strong>! Because Octal only has digits 0–7, adding 1 to{" "}
-            <strong>7</strong> resets the ones column to 0 and carries 1 into the 8s place (1×8¹ + 0×8⁰ = 8).
+            Look at Octal! <strong>8</strong> doesn&apos;t exist, so it rolls straight from <strong>7 to 10</strong>!
           </>
         ),
       };
     }
     if (clamped >= 10 && clamped <= 15) {
       return {
-        tag: `HEXADECIMAL LETTER: ${clamped} = ${hexStr}`,
-        color: "#1E5680",
+        tag: `CHALKBOARD CALLOUT 2 • HEX LETTERS (${clamped} = ${hexStr})`,
+        color: "#9A6B10",
         body: (
-          <>
-            Decimal <strong>{clamped}</strong> fits inside a single Hexadecimal column using letter{" "}
-            <strong>{hexStr}</strong> (since Hex defines A=10, B=11, C=12, D=13, E=14, F=15 to avoid two-digit ambiguity).
-          </>
+          <div className="space-y-2">
+            <div>
+              Decimal <strong>{clamped}</strong> uses a single letter{" "}
+              <strong>{hexStr}</strong> in Hexadecimal so it stays one digit wide:
+            </div>
+            <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
+              {HEX_MAP.map((item) => (
+                <span
+                  key={item.hex}
+                  className={`px-2 py-0.5 border ${
+                    item.hex === hexStr
+                      ? "bg-noir-ochre text-[#F4F1E8] border-noir-ochre font-bold"
+                      : "bg-noir-surface border-noir-border text-noir-bone"
+                  }`}
+                >
+                  {item.hex}={item.dec}
+                </span>
+              ))}
+            </div>
+          </div>
         ),
       };
     }
@@ -115,8 +104,7 @@ export default function OdometerBitClusterLab() {
         color: "#1B6B46",
         body: (
           <>
-            <strong>(16)₁₀ = (10)₁₆</strong>! After reaching the maximum single Hex symbol{" "}
-            <strong>F (15)</strong>, adding 1 rolls over to the 16s column (1×16¹ + 0×16⁰ = 16).
+            <strong>(16)₁₀ = (10)₁₆</strong>! After reaching <strong>F (15)</strong>, adding 1 rolls over to the 16s column (1×16¹ + 0×16⁰ = 16).
           </>
         ),
       };
@@ -126,7 +114,7 @@ export default function OdometerBitClusterLab() {
       color: "#4E4C46",
       body: (
         <>
-          All four odometers show the <strong>exact same physical count</strong> ({clamped} items) written in four different radices. Notice how Binary takes 5 bits while Hexadecimal compresses it into just{" "}
+          All four odometers show the <strong>exact same physical count</strong> ({clamped} items) written in four different radices. Binary needs 5 bits while Hex writes it in{" "}
           {hexStr.length} character{hexStr.length > 1 ? "s" : ""}.
         </>
       ),
@@ -135,15 +123,15 @@ export default function OdometerBitClusterLab() {
 
   return (
     <div className="space-y-5">
-      {/* Part A (SHOW FIRST): Interactive Live Odometer (0–31) & SVG Bit Compression */}
+      {/* Part A: Interactive Odometer Widget (0–31) & Chalkboard Grouping SVGs */}
       <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-3">
           <div className="space-y-0.5">
             <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-              LAB 2A // LIVE 4-BASE ODOMETER (0 – 31) &amp; BIT COMPRESSION
+              INTERACTIVE ODOMETER {"//"} SYNCED BASE-10, 2, 8 &amp; 16 (0 – 31)
             </div>
             <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-              Watch Binary, Octal &amp; Hexadecimal Count Together
+              Watch Binary, Octal &amp; Hex Roll Over Together
             </h3>
           </div>
 
@@ -151,7 +139,7 @@ export default function OdometerBitClusterLab() {
             <button
               type="button"
               onClick={() => setValue((v) => Math.max(0, v - 1))}
-              className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 bg-noir-bg border border-noir-border hover:border-noir-bone text-xs font-mono font-bold text-noir-bone inline-flex items-center justify-center space-x-1 transition-colors"
+              className="min-h-[44px] px-4 py-2.5 bg-noir-bg border border-noir-border hover:border-noir-bone text-xs font-mono font-bold text-noir-bone inline-flex items-center justify-center space-x-1 transition-colors"
             >
               <Minus size={13} />
               <span>STEP −1</span>
@@ -159,7 +147,7 @@ export default function OdometerBitClusterLab() {
             <button
               type="button"
               onClick={() => setValue((v) => Math.min(31, v + 1))}
-              className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 bg-noir-bone text-noir-bg hover:bg-noir-ochre text-xs font-mono font-bold inline-flex items-center justify-center space-x-1 transition-colors"
+              className="min-h-[44px] px-4 py-2.5 bg-noir-bone text-noir-bg hover:bg-noir-ochre text-xs font-mono font-bold inline-flex items-center justify-center space-x-1 transition-colors"
             >
               <Plus size={13} />
               <span>STEP +1</span>
@@ -573,85 +561,56 @@ export default function OdometerBitClusterLab() {
           </div>
         </div>
 
-        {/* Compression Takeaway Banner */}
+        {/* Chalkboard Teacher Note */}
         <div className="p-3 bg-noir-bg border border-noir-border border-l-4 border-l-noir-ochre text-xs text-noir-bone leading-relaxed">
-          <strong>Why Octal &amp; Hex Exist:</strong> Octal and Hex are just zip-files for binary so human programmers don&apos;t go blind reading long strings of 0s and 1s.
+          <strong>Teacher Note:</strong> &ldquo;Octal and Hex are just shorthand for programmers. Reading{" "}
+          <code className="px-1 py-0.5 bg-noir-surface border border-noir-border font-mono text-[11px]">
+            110101
+          </code>{" "}
+          hurts your eyes; writing <strong>(65)₈</strong> or <strong>(35)₁₆</strong> is easy.&rdquo;
         </div>
       </div>
 
-      {/* Part B: Core Vocabulary & 4 Number Systems Cards (Below Odometer) */}
-      <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-4">
-        <div className="space-y-1.5 border-b border-noir-border pb-3">
+      {/* Part B: Exam Sheet Vocabulary Strip */}
+      <div className="border border-noir-border bg-noir-surface p-4 sm:p-6 space-y-3">
+        <div className="space-y-0.5 border-b border-noir-border pb-2.5">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            CONCEPT 2B // CORE VOCABULARY &amp; THE 4 RADICES
+            EXAM SHEET KEYWORDS {"//"} FORMAL VOCABULARY TO WRITE IN ANSWERS
           </div>
-          <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-            Decimal, Binary, Octal &amp; Hexadecimal (r ∈ &#123;2, 8, 10, 16&#125;)
+          <h3 className="font-display text-sm sm:text-base font-bold text-noir-bone">
+            Radix (r), Positional Weights, MSB / LSB &amp; Bit Grouping
           </h3>
-          <p className="text-xs text-noir-ash leading-relaxed">
-            In a <strong>positional number system</strong>, every column carries a power of its{" "}
-            <strong>radix (base r)</strong>. Every physical count above stays identical — only the grouping radix changes.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div className="p-3 bg-noir-bg border border-noir-border space-y-1">
             <div className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
-              RADIX (r) &amp; POSITIONAL WEIGHT (r<sup>i</sup>)
+              RADIX (r) &amp; POSITIONAL WEIGHTS
             </div>
             <p className="text-xs text-noir-ash leading-relaxed">
-              The <strong>radix r</strong> is the count of valid symbols (0 to r − 1). Left of the{" "}
-              <strong>radix point (.)</strong> weights grow as <strong>r<sup>0</sup>, r<sup>1</sup>, r<sup>2</sup>…</strong>; right of the point they shrink as{" "}
-              <strong>r<sup>−1</sup>, r<sup>−2</sup>…</strong>.
+              <strong>Radix (r)</strong> is the unique digit count before rollover. Each slot carries weight{" "}
+              <strong>r<sup>i</sup></strong> (growing left from <strong>r<sup>0</sup> = 1</strong>, shrinking right as <strong>r<sup>−1</sup>…</strong>).
             </p>
           </div>
 
           <div className="p-3 bg-noir-bg border border-noir-border space-y-1">
             <div className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
-              MSB, LSB &amp; BIT / NIBBLE / BYTE
+              MSB &amp; LSB
             </div>
             <p className="text-xs text-noir-ash leading-relaxed">
-              The leftmost digit is the <strong>MSB</strong> (Most Significant Bit/Digit) and the rightmost is the{" "}
-              <strong>LSB</strong> (Least Significant). <strong>1 nibble = 4 bits</strong> (one Hex digit);{" "}
-              <strong>1 byte = 8 bits</strong> (two Hex digits).
+              Leftmost digit = <strong>MSB</strong> (Most Significant Bit/Digit — largest value). Rightmost digit = <strong>LSB</strong> (Least Significant — smallest value).
             </p>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {SYSTEM_CARDS.map((card) => (
-            <div
-              key={card.radix}
-              className="p-3.5 border border-noir-border bg-noir-bg space-y-2"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-sm sm:text-base font-bold text-noir-bone">
-                    {card.name}
-                  </span>
-                  <span className="text-[11px] font-mono text-[#1E5680] font-bold">
-                    ({card.exampleVal})<sub>{card.radix}</sub>
-                  </span>
-                </div>
-                <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-noir-surface border border-noir-border text-noir-ochre shrink-0">
-                  Base r = {card.radix}
-                </span>
-              </div>
-
-              <div className="space-y-0.5 text-[11px] font-mono">
-                <div className="text-noir-bone">
-                  <span className="text-noir-dim">Digits: </span>
-                  <strong>{card.digits}</strong>
-                </div>
-                <div className="text-noir-ash">
-                  <span className="text-noir-dim">Weights: </span>
-                  {card.weights}
-                </div>
-              </div>
-
-              <p className="text-xs text-noir-ash leading-relaxed">{card.note}</p>
+          <div className="p-3 bg-noir-bg border border-noir-border space-y-1">
+            <div className="text-[10px] font-bold text-noir-ochre uppercase tracking-wider">
+              3-BIT &amp; 4-BIT GROUPING
             </div>
-          ))}
+            <p className="text-xs text-noir-ash leading-relaxed">
+              <strong>3-bit grouping</strong> packs 3 bits into 1 Octal digit (<strong>2³ = 8</strong>).{" "}
+              <strong>4-bit grouping</strong> packs 4 bits (1 nibble) into 1 Hex digit (<strong>2⁴ = 16</strong>).
+            </p>
+          </div>
         </div>
       </div>
 

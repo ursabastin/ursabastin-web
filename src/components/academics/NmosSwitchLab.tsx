@@ -14,10 +14,10 @@ export default function NmosSwitchLab() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-3">
         <div className="space-y-0.5">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            LAB 1.1B // TEXTBOOK SWITCH SYMBOL &amp; HUMAN ANALOGY
+            VISUAL CARD 1A {"//"} THE SWITCH REALITY
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-            Why Hardware Physically Counts in 0s and 1s
+            Switch OPEN (0 V = Logic 0) vs. Switch CLOSED (+5 V = Logic 1)
           </h3>
         </div>
 
@@ -25,25 +25,25 @@ export default function NmosSwitchLab() {
           <button
             type="button"
             onClick={() => setGateHigh(false)}
-            className={`px-3 py-1.5 border text-[10px] sm:text-[11px] font-mono font-bold transition-colors ${
+            className={`min-h-[44px] px-3 py-2 border text-[10px] sm:text-[11px] font-mono font-bold transition-colors ${
               !gateHigh
                 ? "bg-noir-bone text-noir-bg border-noir-bone"
                 : "bg-noir-bg border-noir-border text-noir-ash hover:border-noir-bone"
             }`}
           >
-            Gate = 0 V (OFF)
+            Switch OPEN • 0 V (Logic 0)
           </button>
           <button
             type="button"
             onClick={() => setGateHigh(true)}
-            className={`px-3 py-1.5 border text-[10px] sm:text-[11px] font-mono font-bold transition-colors inline-flex items-center justify-center space-x-1 ${
+            className={`min-h-[44px] px-3 py-2 border text-[10px] sm:text-[11px] font-mono font-bold transition-colors inline-flex items-center justify-center space-x-1 ${
               gateHigh
                 ? "bg-[#1B6B46] text-[#F4F1E8] border-[#1B6B46]"
                 : "bg-noir-bg border-noir-border text-noir-ash hover:border-noir-bone"
             }`}
           >
             <Zap size={11} />
-            <span>Gate = +5 V (ON)</span>
+            <span>Switch CLOSED • +5 V (Logic 1)</span>
           </button>
         </div>
       </div>
@@ -512,9 +512,9 @@ export default function NmosSwitchLab() {
         </div>
       </div>
 
-      {/* Physical Switch Punchline Callout */}
+      {/* Casual Teacher Note */}
       <div className="p-3 sm:p-3.5 bg-noir-bg border border-noir-border border-l-4 border-l-noir-ochre text-xs text-noir-bone font-medium leading-relaxed">
-        <strong>Core Hardware Principle:</strong> Hardware is just billions of microscopic light switches. That is why every computer at the bottom only counts in <strong>0</strong> and <strong>1</strong>.
+        <strong>Teacher Note:</strong> &ldquo;That&apos;s the whole secret. There is no &lsquo;2&rsquo; or &lsquo;9&rsquo; in silicon. A wire is either carrying voltage or it isn&apos;t. That&apos;s why everything inside a CPU is binary.&rdquo;
       </div>
 
       {/* Textbook Hardware Telemetry Strip */}

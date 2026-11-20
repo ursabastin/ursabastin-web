@@ -139,24 +139,24 @@ export default function DecimalConversionLab() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-noir-border pb-3">
         <div className="space-y-0.5">
           <div className="text-[10px] font-bold text-noir-ochre tracking-widest uppercase">
-            LAB 4 // RULE 1B: THE DIVISION &amp; FRACTION SLICER (DEC → ANY)
+            CHALKBOARD DIVISION LADDER {"//"} RULE 1B: DECIMAL → ANY BASE
           </div>
           <h3 className="font-display text-base sm:text-lg font-bold text-noir-bone">
-            Successive Division Ladder &amp; Fractional Multiplier
+            Successive Division (Int ↑) &amp; Fraction Multiplier (↓)
           </h3>
         </div>
 
         <div className="grid grid-cols-3 sm:flex gap-1.5 shrink-0">
           {([
-            { b: 2 as TargetBase, label: "→ BIN (2)" },
-            { b: 8 as TargetBase, label: "→ OCT (8)" },
-            { b: 16 as TargetBase, label: "→ HEX (16)" },
+            { b: 2 as TargetBase, label: "Binary (2)" },
+            { b: 8 as TargetBase, label: "Octal (8)" },
+            { b: 16 as TargetBase, label: "Hex (16)" },
           ]).map((opt) => (
             <button
               key={opt.b}
               type="button"
               onClick={() => setTargetBase(opt.b)}
-              className={`min-h-[40px] px-2.5 py-1.5 border text-[10px] font-mono font-bold transition-colors ${
+              className={`min-h-[44px] px-4 py-2.5 border text-[10px] sm:text-[11px] font-mono font-bold transition-colors ${
                 targetBase === opt.b
                   ? "bg-noir-bone text-noir-bg border-noir-bone"
                   : "bg-noir-bg border-noir-border text-noir-ash hover:border-noir-bone"
@@ -184,7 +184,7 @@ export default function DecimalConversionLab() {
             value={rawInput}
             onChange={(e) => setRawInput(e.target.value)}
             placeholder="25.625"
-            className="flex-1 min-h-[40px] px-3 py-1.5 bg-noir-surface border border-noir-border focus:border-noir-bone outline-none font-mono text-sm font-bold text-noir-bone"
+            className="flex-1 min-h-[44px] px-3 py-2 bg-noir-surface border border-noir-border focus:border-noir-bone outline-none font-mono text-sm font-bold text-noir-bone"
           />
           <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((p) => (
@@ -192,7 +192,7 @@ export default function DecimalConversionLab() {
                 key={p}
                 type="button"
                 onClick={() => setRawInput(p)}
-                className={`min-h-[36px] px-2.5 py-1 border text-[10px] font-mono font-bold transition-colors ${
+                className={`min-h-[40px] px-3.5 py-2 border text-[10px] font-mono font-bold transition-colors ${
                   rawInput.trim() === p
                     ? "bg-noir-bone text-noir-bg border-noir-bone"
                     : "bg-noir-surface border-noir-border text-noir-ash hover:border-noir-bone"
@@ -216,15 +216,15 @@ export default function DecimalConversionLab() {
         <>
           {/* Two-Panel Calculation Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {/* Left Panel: Integer Part Division Ladder */}
+            {/* Left Card: Integer Division */}
             <div className="border border-noir-border bg-noir-bg p-3.5 flex flex-col justify-between space-y-3">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-bold text-[#1B6B46] uppercase tracking-wider">
-                    INTEGER PART: ({parsed.intPart})<sub>10</sub> ÷ {targetBase}
+                    INTEGER DIVISION: ({parsed.intPart})<sub>10</sub> ÷ {targetBase}
                   </span>
-                  <span className="text-[9px] font-mono text-noir-dim uppercase">
-                    READ ↑ BOTTOM-TO-TOP
+                  <span className="text-[9px] font-mono font-bold text-[#1B6B46] uppercase">
+                    SUCCESSIVE DIVISION
                   </span>
                 </div>
 
@@ -238,52 +238,74 @@ export default function DecimalConversionLab() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-noir-border">
-                      {parsed.divSteps.map((step, i) => (
-                        <tr key={i}>
-                          <td className="py-1.5 px-2.5 text-noir-ash">
-                            {step.dividend} ÷ {targetBase}
-                          </td>
-                          <td className="py-1.5 px-2.5 text-noir-bone">
-                            {step.quotient}
-                          </td>
-                          <td className="py-1.5 px-2.5 text-right font-bold text-[#1B6B46]">
-                            {step.remainderChar}
-                            {step.remainder >= 10 ? ` (${step.remainder})` : ""}
-                            {parsed.divSteps.length > 1
-                              ? i === 0
-                                ? " [LSB]"
-                                : i === parsed.divSteps.length - 1
-                                ? " [MSB]"
-                                : ""
-                              : ""}
-                          </td>
-                        </tr>
-                      ))}
+                      {parsed.divSteps.map((step, i) => {
+                        const isTopLsb = i === 0;
+                        const isBottomMsb = i === parsed.divSteps.length - 1;
+                        return (
+                          <tr key={i}>
+                            <td className="py-1.5 px-2.5 text-noir-ash">
+                              {step.dividend} ÷ {targetBase}
+                            </td>
+                            <td className="py-1.5 px-2.5 text-noir-bone">
+                              {step.quotient}
+                            </td>
+                            <td className="py-1.5 px-2.5 text-right font-bold text-[#1B6B46] whitespace-nowrap">
+                              <span>
+                                {step.remainderChar}
+                                {step.remainder >= 10 ? ` (${step.remainder})` : ""}
+                              </span>
+                              {parsed.divSteps.length === 1 ? (
+                                <span className="ml-1.5 px-1.5 py-0.5 bg-[#1B6B46] text-[#F4F1E8] text-[9px]">
+                                  MSB/LSB
+                                </span>
+                              ) : isTopLsb ? (
+                                <span className="ml-1.5 px-1.5 py-0.5 bg-noir-bg border border-noir-border text-noir-ash text-[9px]">
+                                  LSB
+                                </span>
+                              ) : isBottomMsb ? (
+                                <span className="ml-1.5 px-1.5 py-0.5 bg-[#1B6B46] text-[#F4F1E8] text-[9px]">
+                                  MSB
+                                </span>
+                              ) : null}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 text-[11px] font-mono bg-[#1B6B46]/10 border border-[#1B6B46]/40 px-2.5 py-2 text-[#1B6B46]">
-                <span className="inline-flex items-center space-x-1 font-bold">
-                  <ArrowUp size={13} className="shrink-0" />
-                  <span>Read ↑ Bottom-to-Top:</span>
-                </span>
-                <strong className="text-xs">
-                  ({parsed.intResult})<sub>{targetBase}</sub>
-                </strong>
+              <div className="space-y-1.5">
+                <div className="text-[10px] font-mono text-noir-ash flex flex-wrap items-center justify-between gap-1 px-1">
+                  <span>
+                    <strong className="text-[#1B6B46]">Bottom = MSB</strong> (Most Significant Bit)
+                  </span>
+                  <span>
+                    <strong className="text-noir-bone">Top = LSB</strong> (Least Significant Bit)
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono bg-[#1B6B46]/15 border-2 border-[#1B6B46] px-2.5 py-2 text-[#1B6B46]">
+                  <span className="inline-flex items-center space-x-1 font-extrabold tracking-wide">
+                    <ArrowUp size={14} className="shrink-0" />
+                    <span>READ BOTTOM TO TOP:</span>
+                  </span>
+                  <strong className="text-xs sm:text-sm">
+                    ({parsed.intResult})<sub>{targetBase}</sub>
+                  </strong>
+                </div>
               </div>
             </div>
 
-            {/* Right Panel: Fractional Part Repeated Multiplication */}
+            {/* Right Card: Fraction Multiplication */}
             <div className="border border-noir-border bg-noir-bg p-3.5 flex flex-col justify-between space-y-3">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-bold text-[#1E5680] uppercase tracking-wider">
-                    FRACTIONAL PART: ({parsed.fracPart})<sub>10</sub> × {targetBase}
+                    FRACTION MULTIPLICATION: ({parsed.fracPart})<sub>10</sub> × {targetBase}
                   </span>
-                  <span className="text-[9px] font-mono text-noir-dim uppercase">
-                    READ ↓ TOP-TO-BOTTOM
+                  <span className="text-[9px] font-mono font-bold text-[#1E5680] uppercase">
+                    READ ↓ TOP TO BOTTOM
                   </span>
                 </div>
 
@@ -334,12 +356,12 @@ export default function DecimalConversionLab() {
                       : "Truncated at 6 fractional places (repeating fraction)."}
                   </div>
                 )}
-                <div className="flex items-center justify-between gap-2 text-[11px] font-mono bg-[#1E5680]/10 border border-[#1E5680]/40 px-2.5 py-2 text-[#1E5680]">
-                  <span className="inline-flex items-center space-x-1 font-bold">
-                    <ArrowDown size={13} className="shrink-0" />
-                    <span>Read ↓ Top-to-Bottom:</span>
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono bg-[#1E5680]/15 border-2 border-[#1E5680] px-2.5 py-2 text-[#1E5680]">
+                  <span className="inline-flex items-center space-x-1 font-extrabold tracking-wide">
+                    <ArrowDown size={14} className="shrink-0" />
+                    <span>READ TOP TO BOTTOM:</span>
                   </span>
-                  <strong className="text-xs">
+                  <strong className="text-xs sm:text-sm">
                     (.{parsed.fracResult || "0"})<sub>{targetBase}</sub>
                   </strong>
                 </div>
@@ -350,7 +372,7 @@ export default function DecimalConversionLab() {
           {/* Final Combined Output Pill */}
           <div className="p-3.5 bg-noir-bg border-2 border-noir-bone flex flex-wrap items-center justify-between gap-2 font-mono">
             <span className="text-[10px] font-bold text-noir-dim uppercase tracking-wider">
-              COMBINED BASE-{targetBase} RESULT
+              COMBINED BASE-{targetBase} ANSWER
             </span>
             <div className="text-sm sm:text-base font-bold text-noir-bone">
               ({parsed.cleaned})<sub>10</sub> ={" "}
@@ -363,13 +385,17 @@ export default function DecimalConversionLab() {
         </>
       )}
 
-      {/* Rule 1B Concise Intuition (Below Slicer) */}
+      {/* Teacher Note (Conversational Mentor Prose) */}
       <div className="p-3.5 bg-noir-bg border border-noir-border border-l-4 border-l-[#1B6B46] text-xs text-noir-ash leading-relaxed space-y-1">
         <div className="text-[10px] font-mono font-bold text-[#1B6B46] uppercase tracking-wider">
-          RULE 1B INTUITION // PEELING AN ONION FROM THE DOT OUTWARD
+          TEACHER NOTE {"//"} SUCCESSIVE DIVISION, MSB &amp; LSB
         </div>
         <p>
-          Dividing the integer repeatedly by <strong className="text-noir-bone">r</strong> peels off the smallest digit (<strong className="text-noir-bone">LSB</strong>) first, so reading <strong className="text-noir-bone">↑ bottom-to-top</strong> rebuilds MSB → LSB. Multiplying the fraction pushes integer carries across the dot in natural order, so read <strong className="text-noir-bone">↓ top-to-bottom</strong>.
+          <strong>Successive Division</strong> peels off the smallest crumb first — that first remainder at the top is your{" "}
+          <strong className="text-noir-bone">LSB (Least Significant Bit)</strong>, and the final remainder at the bottom is your{" "}
+          <strong className="text-noir-bone">MSB (Most Significant Bit)</strong>. Read remainders{" "}
+          <strong className="text-[#1B6B46]">↑ bottom to top</strong> for the integer, and read carries{" "}
+          <strong className="text-[#1E5680]">↓ top to bottom</strong> for the fraction.
         </p>
       </div>
     </div>

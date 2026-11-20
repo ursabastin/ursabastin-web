@@ -47,7 +47,7 @@ export default function MobileQrModal() {
           setImgFailed(false);
           setOpen(true);
         }}
-        className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-noir-surface border border-noir-border hover:border-noir-bone text-[10px] sm:text-[11px] font-mono font-bold text-noir-bone transition-colors shrink-0"
+        className="min-h-[44px] inline-flex items-center space-x-1.5 px-4 py-2.5 bg-noir-surface border border-noir-border hover:border-noir-bone text-[10px] sm:text-[11px] font-mono font-bold text-noir-bone transition-colors shrink-0"
       >
         <Smartphone size={13} className="text-noir-ochre shrink-0" />
         <span>Study on Mobile (QR)</span>
@@ -120,7 +120,7 @@ export default function MobileQrModal() {
               </div>
 
               <p className="text-xs text-center text-noir-ash leading-relaxed">
-                Scan with your smartphone to pull up this interactive simulator during college lectures or abhyasika study blocks.
+                Scan to revise these visual cards on your phone during the metro commute or abhyasika breaks.
               </p>
             </div>
 
