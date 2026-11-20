@@ -252,10 +252,10 @@ export default function HomePage() {
 
             <div className="flex flex-wrap gap-2 text-[10px] font-mono">
               <span className="px-2 py-1 bg-noir-bg border border-noir-border text-noir-ochre font-semibold">
-                ELC-113: UNIT 1.1 ACTIVE
+                ELC-113: UNIT 1.1 &amp; 1.2 ACTIVE
               </span>
               <span className="px-2 py-1 bg-noir-bg border border-noir-border text-noir-bone font-semibold">
-                5 VISUAL STATIONS
+                9 INTERACTIVE LABS
               </span>
               <span className="px-2 py-1 bg-noir-bg border border-noir-border text-noir-ash">
                 MOBILE-READY LAB
@@ -267,7 +267,7 @@ export default function HomePage() {
                 href="/academics/unit-1-electronics"
                 className="inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 bg-noir-surface border border-noir-border text-noir-bone font-semibold hover:border-noir-bone transition-colors"
               >
-                <span>UNIT 1.1 LAB</span>
+                <span>UNIT 1 LAB</span>
                 <ArrowUpRight size={12} />
               </Link>
               <Link

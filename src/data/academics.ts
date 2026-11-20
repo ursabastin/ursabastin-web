@@ -76,17 +76,17 @@ export const ACADEMIC_YEARS: AcademicYear[] = [
               {
                 id: "unit-1",
                 code: "UNIT 01",
-                title: "Unit 1.1: Number Systems & Inter-conversions",
+                title: "Unit 1.1 & 1.2: Number Systems & Digital Codes",
                 status: "active",
                 href: "/academics/unit-1-electronics",
                 description:
-                  "Casual Mentor Edition vault covering 100% of ELC-113 Unit 1.1: switch reality & 4 counting systems, 0-31 odometer with 3-bit/4-bit grouping, Rule 1A positional weights, Rule 1B successive division, and the 2-question conversion compass.",
+                  "Complete Block 1.1 & 1.2 hardware vault: Block 1.1 (switches, 4 bases, 0-31 odometer, Rule 1A positional weights, Rule 1B successive division, 12-path compass) + Block 1.2 (8421 BCD +6 adder, Gray code XOR ladder, ASCII 7-bit Bit-5 switch, Even/Odd parity wire noise lab).",
                 blocks: [
-                  "01 // Why We Even Care About 0s and 1s",
-                  "02 // Odometer & Bit-Grouping Playground",
-                  "03 // Engine 1: Positional Power Strip & Ladder",
-                  "04 // Engine 2: Successive Division Ladder",
-                  "05 // The 2-Question Conversion Compass",
+                  "1.1 // Number Systems, Odometer, Rule 1A & 1B (100%)",
+                  "1.2 // 8421 BCD Adder & +6 Correction Lab",
+                  "1.2 // Gray Code Unit-Distance & XOR Ladder (IC 7486)",
+                  "1.2 // ASCII 7-Bit & Bit-5 Case Secret",
+                  "1.2 // Even/Odd Parity & Wire Noise Simulator",
                 ],
               },
               {
