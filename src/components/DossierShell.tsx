@@ -10,7 +10,6 @@ import DesktopSideline3D from "@/components/DesktopSideline3D";
 const NAV_ITEMS = [
   { index: "00", label: "OVERVIEW", href: "/" },
   { index: "01", label: "PRODUCTS", href: "/systems" },
-  { index: "02", label: "ACADEMICS", href: "/academics" },
 ];
 
 const TAGGED_RECIPIENT = "ursabastin+site@gmail.com";
