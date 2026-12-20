@@ -19,8 +19,8 @@ TRUNK_URL=$(curl -sSf https://api.github.com/repos/trunk-rs/trunk/releases/lates
 curl -sSfL "$TRUNK_URL" | tar -xz -C "$BIN_DIR"
 chmod +x "$BIN_DIR/trunk"
 
-# 3. Install static musl Tailwind CSS Standalone CLI (zero Node.js, zero GLIBC issues)
-curl -sSfL "https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64-musl" \
+# 3. Install Tailwind CSS Standalone CLI (standard Linux x64 ELF for Amazon Linux)
+curl -sSfL "https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64" \
   -o "$BIN_DIR/tailwindcss"
 chmod +x "$BIN_DIR/tailwindcss"
 
