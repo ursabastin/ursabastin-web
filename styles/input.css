@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noir-bg: #ECE9DF;
+  --color-noir-surface: #F4F1E8;
+  --color-noir-card: #E3DFD3;
+  --color-noir-border: #CFCAC0;
+  --color-noir-border-light: #B5AFA2;
+  --color-noir-ash: #4E4C46;
+  --color-noir-dim: #7A776E;
+  --color-noir-bone: #181816;
+  --color-noir-ochre: #9A6B10;
+  --color-noir-ochre-muted: #E6DEC8;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --background: #ECE9DF;
+  --foreground: #181816;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ECE9DF;
+  color: #181816;
+}
+
+body {
+  background-color: #ECE9DF;
+  color: #181816;
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #181816;
+  color: #F4F1E8;
+}
+
+/* Custom Minimalist Warm Stone Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #ECE9DF;
+}
+::-webkit-scrollbar-thumb {
+  background: #B5AFA2;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #181816;
+}
+
+/* Subtle Architectural Warm Paper Grid */
+.bg-noir-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 22, 0.045) 1px, transparent 1px);
+  animation: gridDrift 28s linear infinite;
+}
+
+/* Subtle Matte Paper Grain Overlay */
+.noir-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* Enhanced Animations for v0.2.0 Pure Rust Release */
+@keyframes gridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+@keyframes dossierFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dossierPanelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulseBeacon {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(154, 107, 16, 0.45);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.2);
+    box-shadow: 0 0 0 5px rgba(154, 107, 16, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: dossierFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-delay-1 {
+  animation-delay: 70ms;
+}
+
+.animate-delay-2 {
+  animation-delay: 140ms;
+}
+
+.animate-delay-3 {
+  animation-delay: 210ms;
+}
+
+.animate-delay-4 {
+  animation-delay: 280ms;
+}
+
+.animate-delay-5 {
+  animation-delay: 350ms;
+}
+
+.animate-panel-in {
+  animation: dossierPanelIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalZoomIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-beacon {
+  animation: pulseBeacon 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-noir-grid,
+  .animate-fade-up,
+  .animate-panel-in,
+  .animate-modal-in,
+  .animate-beacon {
+    animation: none !important;
+  }
+}

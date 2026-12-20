@@ -1,55 +1,24 @@
-# URSABASTIN — Surrealist Monolith Portfolio
+# URSABASTIN (`ursabastin.me`) — v0.2.0 (100% Pure Rust)
 
-> Static, high-performance personal portfolio showcase for **URSABASTIN** (`ursabastin.me`), engineered with **Next.js 14 (App Router)** and **Tailwind CSS**.
+> Personal product showcase, verified execution dossier, and statutory policies for **URSABASTIN** (`ursabastin.me`), built with **100% Pure Rust (Leptos 0.7 CSR WASM + Trunk + Tailwind CSS Standalone CLI)** — zero Electron, zero Chromium, zero Node.js.
 
----
+## Architecture & Routes
+- `/` — Overview dossier, 3-part framework, expandable product showcase (`BRAIN OS`, `OMNIFLOW PRO v3.0`), 30-day D2C commerce proof archive, active `logs` showcase, and *Wuthering Waves* + viewport-aware loop video.
+- `/systems` — Full product breakdowns, verified 30-day D2C proof gallery with lightbox modal, and active showcase.
+- `/policies`, `/policies/privacy`, `/policies/terms` — Statutory defense charter and DPDPA 2023 privacy policy.
 
-## 🏛️ Design Philosophy & Aesthetics
-
-- **Surrealist Monolith**: Deep cosmic obsidian (`#030305`), ambient blurred indigo and emerald glow orbs (`blur-3xl`), and frosted glass cards (`backdrop-blur-md`, `border white/10`).
-- **Typography**: High-contrast, monumental Serif headers via Google **Cinzel** paired with **JetBrains Mono** / **Geist Mono** for telemetry specs and terminal readouts.
-- **Interactivity Level**: Minimal & Ultra-Fast. Zero laggy WebGL runtimes, zero custom cursor overhead, and zero physics simulations. Pure, optimized CSS transitions, hover borders, and native 60fps scrolling.
-
----
-
-## ⚡ Architecture & Sections
-
-1. **Hero**: Monolithic typography (`URSABASTIN`), thesis statement, and live operational status indicator with node telemetry.
-2. **Conglomerate (House of Sabastin)**: 4 frosted glass cards:
-   - **Brain OS**: Cognitive Architecture & Neural Synthesis
-   - **Nest Of Picks**: Algorithmic Discovery & Quantitative Heuristics
-   - **Sabios Interactive**: Surreal Digital Interfaces & High-Craft Systems
-   - **Autonomous AI Labs**: Synthetic Agents & Self-Evolving Pipelines
-3. **The Codex**: Three philosophical principles on systems architecture and digital sovereignty:
-   - *I. Asymmetric Autonomy & Digital Sovereignty*
-   - *II. Deterministic Substrates & Cognitive Amplification*
-   - *III. Architectural Brutalism & Enduring Form*
-4. **Technical Arsenal**: Monospace interactive terminal view of core technologies (Substrates, Neural/Agentic, Distributed Edge, Cryptography & Security).
-5. **Transmission**: Direct ingress footer with verified email relay, PGP fingerprint, and cryptographic social handles.
-
----
-
-## 🚀 Development & Commands
-
+## Local Development & Build
 ```bash
-# Install dependencies
-npm install
+# Run local dev server
+trunk serve --open
 
-# Start local development server (runs on http://localhost:3000)
-npm run dev
+# Build production static + WASM bundle into dist/
+trunk build --release
 
-# Compile static production build
-npm run build
-
-# Start production server
-npm run start
+# Lint & format checks
+cargo fmt --check
+cargo clippy --target wasm32-unknown-unknown -- -D warnings
 ```
 
----
-
-## 🌐 Deploying to Your Personal Domain (`ursabastin.me`)
-
-### Vercel / Cloudflare Pages / Static Hosting:
-1. Connect your Git repository to **Vercel** or **Cloudflare Pages**.
-2. Framework Preset: **Next.js**.
-3. Under **Domains**, add your custom domain: `ursabastin.me` and configure the DNS `A` / `CNAME` records provided by your host.
+## Deployment
+Connected to **Vercel** via GitHub `main` (`vercel.json` + `build-vercel.sh`). Pushing to `main` automatically builds `dist/` with `trunk build --release` and deploys to `ursabastin.me`.

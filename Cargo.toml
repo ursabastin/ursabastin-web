@@ -1,0 +1,45 @@
+[package]
+name = "ursabastin"
+version = "0.2.0"
+edition = "2021"
+description = "URSABASTIN (ursabastin.me) — 100% Pure Rust (Leptos WASM) Product Showcase & Dossier"
+
+[dependencies]
+leptos = { version = "0.7", features = ["csr"] }
+leptos_router = "0.7"
+console_error_panic_hook = "0.1"
+js-sys = "0.3"
+send_wrapper = "0.6"
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = [
+  "AudioContext",
+  "AudioDestinationNode",
+  "AudioParam",
+  "CanvasRenderingContext2d",
+  "Clipboard",
+  "Document",
+  "DomRect",
+  "Element",
+  "EventTarget",
+  "GainNode",
+  "HtmlCanvasElement",
+  "HtmlElement",
+  "HtmlVideoElement",
+  "IntersectionObserver",
+  "IntersectionObserverEntry",
+  "IntersectionObserverInit",
+  "KeyboardEvent",
+  "Location",
+  "MouseEvent",
+  "Navigator",
+  "OscillatorNode",
+  "OscillatorType",
+  "Storage",
+  "Window",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
