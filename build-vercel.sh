@@ -12,17 +12,17 @@ fi
 
 rustup target add wasm32-unknown-unknown
 
-# 2. Install prebuilt Trunk binary (fast, zero compile overhead)
+# 2. Install static musl Trunk binary (zero GLIBC dependency on Vercel Amazon Linux)
 if ! command -v trunk >/dev/null 2>&1; then
   TRUNK_URL=$(curl -sSf https://api.github.com/repos/trunk-rs/trunk/releases/latest \
-    | grep -Eo 'https://[^"]+x86_64-unknown-linux-gnu\.tar\.gz' | head -n 1)
+    | grep -Eo 'https://[^"]+x86_64-unknown-linux-musl\.tar\.gz' | head -n 1)
   curl -sSfL "$TRUNK_URL" | tar -xz -C "$HOME/.local/bin"
   chmod +x "$HOME/.local/bin/trunk"
 fi
 
-# 3. Install Tailwind CSS Standalone CLI (zero Node.js)
+# 3. Install static musl Tailwind CSS Standalone CLI (zero Node.js, zero GLIBC issues)
 if ! command -v tailwindcss >/dev/null 2>&1; then
-  curl -sSfL "https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64" \
+  curl -sSfL "https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64-musl" \
     -o "$HOME/.local/bin/tailwindcss"
   chmod +x "$HOME/.local/bin/tailwindcss"
 fi
