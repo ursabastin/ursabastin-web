@@ -402,6 +402,9 @@ pub fn Sideline3D() -> impl IntoView {
                 return;
             }
             request_animation_frame(move || {
+                if !active.load(Ordering::Relaxed) {
+                    return;
+                }
                 draw_frame(canvas_ref, &objects, &state);
                 schedule_frame(canvas_ref, objects, state, active);
             });
@@ -427,7 +430,7 @@ fn draw_frame(
     objects: &[SpawnedObject],
     state: &RefCell<MotionState>,
 ) {
-    let Some(canvas): Option<HtmlCanvasElement> = canvas_ref.get_untracked() else {
+    let Some(canvas): Option<HtmlCanvasElement> = canvas_ref.try_get_untracked().flatten() else {
         return;
     };
     let Some(win) = web_sys::window() else {

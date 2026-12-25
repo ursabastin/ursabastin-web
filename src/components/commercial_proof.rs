@@ -17,16 +17,19 @@ pub fn CommercialProofSection() -> impl IntoView {
 
     // Keyboard navigation (Esc / Left / Right) when lightbox is open
     let _key_handle = window_event_listener(leptos::ev::keydown, move |e: KeyboardEvent| {
-        let Some(idx) = selected_index.get_untracked() else {
+        let Some(idx) = selected_index.try_get_untracked().flatten() else {
             return;
         };
         match e.key().as_str() {
-            "Escape" => set_selected_index.set(None),
+            "Escape" => {
+                let _ = set_selected_index.try_set(None);
+            }
             "ArrowLeft" => {
-                set_selected_index.set(Some((idx + PROOF_IMAGES.len() - 1) % PROOF_IMAGES.len()));
+                let _ = set_selected_index
+                    .try_set(Some((idx + PROOF_IMAGES.len() - 1) % PROOF_IMAGES.len()));
             }
             "ArrowRight" => {
-                set_selected_index.set(Some((idx + 1) % PROOF_IMAGES.len()));
+                let _ = set_selected_index.try_set(Some((idx + 1) % PROOF_IMAGES.len()));
             }
             _ => {}
         }

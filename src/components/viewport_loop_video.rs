@@ -19,10 +19,12 @@ pub fn ViewportLoopVideo() -> impl IntoView {
         let evaluate_visibility = {
             let is_fully_in_view = Rc::clone(&is_fully_in_view);
             move || {
-                let Some(frame): Option<HtmlDivElement> = frame_ref.get_untracked() else {
+                let Some(frame): Option<HtmlDivElement> = frame_ref.try_get_untracked().flatten()
+                else {
                     return;
                 };
-                let Some(video): Option<HtmlVideoElement> = video_ref.get_untracked() else {
+                let Some(video): Option<HtmlVideoElement> = video_ref.try_get_untracked().flatten()
+                else {
                     return;
                 };
                 let Some(win) = web_sys::window() else {
@@ -135,7 +137,7 @@ pub fn ViewportLoopVideo() -> impl IntoView {
                 if !is_fully_in_view.get() {
                     return;
                 }
-                if let Some(video) = video_ref.get_untracked() {
+                if let Some(video) = video_ref.try_get_untracked().flatten() {
                     video.set_muted(false);
                     video.set_volume(1.0);
                     if video.paused() {

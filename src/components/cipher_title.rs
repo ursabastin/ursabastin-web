@@ -38,7 +38,7 @@ pub fn CipherTitle(
                         }
                     })
                     .collect();
-                set_glyphs.set(next);
+                let _ = set_glyphs.try_set(next);
             },
             Duration::from_millis(interval_ms),
         ) {
