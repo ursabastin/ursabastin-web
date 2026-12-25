@@ -25,8 +25,13 @@ pub fn PoliciesView(#[prop(default = PolicyTab::All)] initial_tab: PolicyTab) ->
         if let Some(win) = web_sys::window() {
             if let Ok(href) = win.location().href() {
                 let _ = win.navigator().clipboard().write_text(&href);
-                set_copied_link.set(true);
-                set_timeout(move || set_copied_link.set(false), Duration::from_secs(2));
+                let _ = set_copied_link.try_set(true);
+                set_timeout(
+                    move || {
+                        let _ = set_copied_link.try_set(false);
+                    },
+                    Duration::from_secs(2),
+                );
             }
         }
     };
@@ -38,7 +43,7 @@ pub fn PoliciesView(#[prop(default = PolicyTab::All)] initial_tab: PolicyTab) ->
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] text-noir-ochre tracking-widest uppercase">
-                            "// 03 — STATUTORY DEFENSE DIRECTORY"
+                            "// 05 — STATUTORY DEFENSE DIRECTORY"
                         </span>
                         <div class="flex items-center space-x-3">
                             <button

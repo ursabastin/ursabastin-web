@@ -56,30 +56,6 @@ pub fn IconArrowUpRight(
 }
 
 #[component]
-pub fn IconChevronDown(
-    #[prop(default = 15)] size: u32,
-    #[prop(default = "")] class: &'static str,
-) -> impl IntoView {
-    view! {
-        <svg xmlns="http://www.w3.org/2000/svg" width=size height=size viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=class>
-            <path d="m6 9 6 6 6-6" />
-        </svg>
-    }
-}
-
-#[component]
-pub fn IconChevronUp(
-    #[prop(default = 15)] size: u32,
-    #[prop(default = "")] class: &'static str,
-) -> impl IntoView {
-    view! {
-        <svg xmlns="http://www.w3.org/2000/svg" width=size height=size viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=class>
-            <path d="m18 15-6-6-6 6" />
-        </svg>
-    }
-}
-
-#[component]
 pub fn IconChevronLeft(
     #[prop(default = 15)] size: u32,
     #[prop(default = "")] class: &'static str,
@@ -364,6 +340,95 @@ pub fn IconExternalLink(
             <path d="M15 3h6v6" />
             <path d="M10 14 21 3" />
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </svg>
+    }
+}
+
+#[component]
+pub fn IconLineItemMark(
+    #[prop(default = 32)] size: u32,
+    #[prop(default = "")] class: &'static str,
+) -> impl IntoView {
+    view! {
+        <svg xmlns="http://www.w3.org/2000/svg" width=size height=size viewBox="0 0 512 512" class=class aria-label="Line Item Mark">
+            <rect width="512" height="512" fill="#181816" />
+            <rect x="20" y="20" width="472" height="472" fill="none" stroke="#282723" stroke-width="2" />
+            <rect x="116" y="116" width="46" height="280" fill="#ECE9DF" />
+            <rect x="192" y="116" width="136" height="46" fill="#ECE9DF" />
+            <rect x="350" y="116" width="46" height="46" fill="#ECE9DF" />
+            <rect x="192" y="190" width="96" height="46" fill="#706D65" />
+            <rect x="350" y="190" width="46" height="46" fill="#706D65" />
+            <rect x="192" y="268" width="204" height="12" fill="#3E3C37" />
+            <rect x="192" y="312" width="204" height="84" fill="#D4962A" />
+            <rect x="192" y="374" width="204" height="8" fill="#181816" />
+        </svg>
+    }
+}
+
+#[component]
+pub fn IconPlay(
+    #[prop(default = 12)] size: u32,
+    #[prop(default = "")] class: &'static str,
+) -> impl IntoView {
+    view! {
+        <svg xmlns="http://www.w3.org/2000/svg" width=size height=size viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class=class>
+            <polygon points="6 3 20 12 6 21 6 3" />
+        </svg>
+    }
+}
+
+#[component]
+pub fn IconLayers(
+    #[prop(default = 13)] size: u32,
+    #[prop(default = "")] class: &'static str,
+) -> impl IntoView {
+    view! {
+        <svg xmlns="http://www.w3.org/2000/svg" width=size height=size viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=class>
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+        </svg>
+    }
+}
+
+#[component]
+pub fn IconBookOpen(
+    #[prop(default = 13)] size: u32,
+    #[prop(default = "")] class: &'static str,
+) -> impl IntoView {
+    view! {
+        <svg xmlns="http://www.w3.org/2000/svg" width=size height=size viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=class>
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+    }
+}
+
+#[component]
+pub fn IconTerminal(
+    #[prop(default = 13)] size: u32,
+    #[prop(default = "")] class: &'static str,
+) -> impl IntoView {
+    view! {
+        <svg xmlns="http://www.w3.org/2000/svg" width=size height=size viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=class>
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" x2="20" y1="19" y2="19" />
+        </svg>
+    }
+}
+
+#[component]
+pub fn IconRadio(
+    #[prop(default = 12)] size: u32,
+    #[prop(default = "")] class: &'static str,
+) -> impl IntoView {
+    view! {
+        <svg xmlns="http://www.w3.org/2000/svg" width=size height=size viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=class>
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+            <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
         </svg>
     }
 }

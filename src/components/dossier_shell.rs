@@ -11,11 +11,20 @@ use crate::components::icons::{
     IconArrowUpRight, IconCheck, IconCopy, IconMail, IconVolume2, IconVolumeX,
 };
 use crate::components::sideline_3d::Sideline3D;
+use crate::data::media::{GITHUB_URL, INSTAGRAM_URL, LINE_ITEM_URL};
 
 const TAGGED_RECIPIENT: &str = "ursabastin+site@gmail.com";
 const DISPLAY_EMAIL: &str = "ursabastin@gmail.com";
-const EMAIL_SUBJECT: &str = "[URSABASTIN.ME // SIGNAL] — Direct Inquiry";
-const EMAIL_BODY: &str = "// ORIGIN: ursabastin.me\n// FILTER TAG: #URSABASTIN-WEB\n----------------------------------------\n\nMessage:\n\n\n----------------------------------------\nName / Handle: \nTopic (Product / Collaboration / General): ";
+const EMAIL_SUBJECT: &str = "[URSABASTIN.ME // INQUIRY] — Direct Signal";
+const EMAIL_BODY: &str = "// ORIGIN: ursabastin.me\n// FILTER TAG: #URSABASTIN-WEB\n----------------------------------------\n\nMessage:\n\n\n----------------------------------------\nName / Organization: \nTopic (Line Item Media / Systems / Collaboration / General): ";
+
+const NAV_ITEMS: &[(&str, &str, &str)] = &[
+    ("00", "OVERVIEW", "/"),
+    ("01", "MEDIA", "/media"),
+    ("02", "SYSTEMS", "/systems"),
+    ("03", "PROOF", "/proof"),
+    ("04", "JOURNAL", "/journal"),
+];
 
 fn format_ist_now() -> String {
     let ms = js_sys::Date::now();
@@ -90,7 +99,9 @@ pub fn DossierShell(children: Children) -> impl IntoView {
     // 1-second IST clock interval
     Effect::new(move |_| {
         if let Ok(handle) = set_interval_with_handle(
-            move || set_ist_time.set(format_ist_now()),
+            move || {
+                let _ = set_ist_time.try_set(format_ist_now());
+            },
             Duration::from_secs(1),
         ) {
             on_cleanup(move || handle.clear());
@@ -99,8 +110,8 @@ pub fn DossierShell(children: Children) -> impl IntoView {
 
     let toggle_ctx = Rc::clone(&audio_ctx);
     let toggle_audio = move |_| {
-        let next = !audio_enabled.get_untracked();
-        set_audio_enabled.set(next);
+        let next = !audio_enabled.try_get_untracked().unwrap_or(false);
+        let _ = set_audio_enabled.try_set(next);
         if let Some(win) = web_sys::window() {
             if let Ok(Some(storage)) = win.local_storage() {
                 let _ = storage.set_item("ursabastin-sfx", if next { "true" } else { "false" });
@@ -114,7 +125,12 @@ pub fn DossierShell(children: Children) -> impl IntoView {
     let email_ctx = Rc::clone(&audio_ctx);
     let handle_direct_email = move |e: MouseEvent| {
         e.prevent_default();
-        play_tick_sound(&email_ctx, audio_enabled.get_untracked(), 460.0, 0.05);
+        play_tick_sound(
+            &email_ctx,
+            audio_enabled.try_get_untracked().unwrap_or(false),
+            460.0,
+            0.05,
+        );
 
         let encoded_to: String = js_sys::encode_uri_component(TAGGED_RECIPIENT).into();
         let encoded_subject: String = js_sys::encode_uri_component(EMAIL_SUBJECT).into();
@@ -150,11 +166,21 @@ pub fn DossierShell(children: Children) -> impl IntoView {
 
     let copy_ctx = Rc::clone(&audio_ctx);
     let handle_copy_email = move |_| {
-        play_tick_sound(&copy_ctx, audio_enabled.get_untracked(), 480.0, 0.05);
+        play_tick_sound(
+            &copy_ctx,
+            audio_enabled.try_get_untracked().unwrap_or(false),
+            480.0,
+            0.05,
+        );
         if let Some(win) = web_sys::window() {
             let _ = win.navigator().clipboard().write_text(DISPLAY_EMAIL);
-            set_copied_email.set(true);
-            set_timeout(move || set_copied_email.set(false), Duration::from_secs(2));
+            let _ = set_copied_email.try_set(true);
+            set_timeout(
+                move || {
+                    let _ = set_copied_email.try_set(false);
+                },
+                Duration::from_secs(2),
+            );
         }
     };
 
@@ -165,12 +191,9 @@ pub fn DossierShell(children: Children) -> impl IntoView {
     };
 
     let brand_ctx = Rc::clone(&audio_ctx);
-    let nav_hover_ctx = Rc::clone(&audio_ctx);
-    let nav_click_ctx = Rc::clone(&audio_ctx);
-    let nav_hover_ctx_2 = Rc::clone(&audio_ctx);
-    let nav_click_ctx_2 = Rc::clone(&audio_ctx);
-    let gh_ctx = Rc::clone(&audio_ctx);
-
+    let ext_ctx_yt = Rc::clone(&audio_ctx);
+    let ext_ctx_ig = Rc::clone(&audio_ctx);
+    let ext_ctx_gh = Rc::clone(&audio_ctx);
     let year = current_year();
 
     view! {
@@ -190,7 +213,12 @@ pub fn DossierShell(children: Children) -> impl IntoView {
                         <A
                             href="/"
                             on:click=move |_| {
-                                play_tick_sound(&brand_ctx, audio_enabled.get_untracked(), 380.0, 0.04);
+                                play_tick_sound(
+                                    &brand_ctx,
+                                    audio_enabled.try_get_untracked().unwrap_or(false),
+                                    380.0,
+                                    0.04,
+                                );
                             }
                             attr:class="group inline-flex items-center space-x-2.5 sm:space-x-3 min-w-0 focus:outline-none"
                         >
@@ -213,7 +241,7 @@ pub fn DossierShell(children: Children) -> impl IntoView {
                                     </span>
                                 </div>
                                 <span class="text-[9px] sm:text-[10px] text-noir-dim tracking-wider mt-1 truncate">
-                                    "HUMAN DIRECTION × AI EXECUTION • RUST WASM"
+                                    "SYSTEMS • LINE ITEM MEDIA • VERIFIED PROOF"
                                 </span>
                             </div>
                         </A>
@@ -256,59 +284,64 @@ pub fn DossierShell(children: Children) -> impl IntoView {
                         </div>
                     </div>
 
-                    // Navigation Index
+                    // 5-Section Executive Navigation Index
                     <nav
                         aria-label="Primary Navigation"
-                        class="mt-4 sm:mt-5 flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 text-[11px]"
+                        class="mt-4 sm:mt-5 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-[11px]"
                     >
-                        <A
-                            href="/"
-                            on:mouseenter=move |_| {
-                                play_tick_sound(&nav_hover_ctx, audio_enabled.get_untracked(), 280.0, 0.02);
-                            }
-                            on:click=move |_| {
-                                play_tick_sound(&nav_click_ctx, audio_enabled.get_untracked(), 420.0, 0.05);
-                            }
-                            attr:class=move || {
-                                if location.pathname.get() == "/" {
-                                    "inline-flex items-center space-x-1.5 py-1 sm:py-0.5 transition-colors text-noir-bone font-bold border-b-2 border-noir-bone"
-                                } else {
-                                    "inline-flex items-center space-x-1.5 py-1 sm:py-0.5 transition-colors text-noir-ash hover:text-noir-bone"
+                        {NAV_ITEMS
+                            .iter()
+                            .map(|&(num, label, href)| {
+                                let hover_ctx = Rc::clone(&audio_ctx);
+                                let click_ctx = Rc::clone(&audio_ctx);
+                                view! {
+                                    <A
+                                        href=href
+                                        on:mouseenter=move |_| {
+                                            play_tick_sound(
+                                                &hover_ctx,
+                                                audio_enabled.try_get_untracked().unwrap_or(false),
+                                                280.0,
+                                                0.02,
+                                            );
+                                        }
+                                        on:click=move |_| {
+                                            play_tick_sound(
+                                                &click_ctx,
+                                                audio_enabled.try_get_untracked().unwrap_or(false),
+                                                420.0,
+                                                0.05,
+                                            );
+                                        }
+                                        attr:class=move || {
+                                            let path = location.pathname.get();
+                                            let is_active = if href == "/" {
+                                                path == "/"
+                                            } else {
+                                                path.starts_with(href)
+                                            };
+                                            if is_active {
+                                                "inline-flex items-center space-x-1.5 py-1 sm:py-0.5 transition-colors text-noir-bone font-bold border-b-2 border-noir-bone whitespace-nowrap"
+                                            } else {
+                                                "inline-flex items-center space-x-1.5 py-1 sm:py-0.5 transition-colors text-noir-ash hover:text-noir-bone whitespace-nowrap"
+                                            }
+                                        }
+                                    >
+                                        <span class="text-[10px] text-noir-dim">{num}</span>
+                                        <span class="tracking-wider">{label}</span>
+                                    </A>
                                 }
-                            }
-                        >
-                            <span class="text-[10px] text-noir-dim">"00"</span>
-                            <span class="tracking-wider">"OVERVIEW"</span>
-                        </A>
-
-                        <A
-                            href="/systems"
-                            on:mouseenter=move |_| {
-                                play_tick_sound(&nav_hover_ctx_2, audio_enabled.get_untracked(), 280.0, 0.02);
-                            }
-                            on:click=move |_| {
-                                play_tick_sound(&nav_click_ctx_2, audio_enabled.get_untracked(), 420.0, 0.05);
-                            }
-                            attr:class=move || {
-                                if location.pathname.get().starts_with("/systems") {
-                                    "inline-flex items-center space-x-1.5 py-1 sm:py-0.5 transition-colors text-noir-bone font-bold border-b-2 border-noir-bone"
-                                } else {
-                                    "inline-flex items-center space-x-1.5 py-1 sm:py-0.5 transition-colors text-noir-ash hover:text-noir-bone"
-                                }
-                            }
-                        >
-                            <span class="text-[10px] text-noir-dim">"01"</span>
-                            <span class="tracking-wider">"PRODUCTS"</span>
-                        </A>
+                            })
+                            .collect_view()}
                     </nav>
                 </header>
 
                 // Page Content
                 <main class="py-8 sm:py-10 flex-1">{children()}</main>
 
-                // Footer
-                <footer class="pt-6 border-t border-noir-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 text-[11px] text-noir-ash animate-fade-up animate-delay-4">
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
+                // Institutional Footer
+                <footer class="pt-6 border-t border-noir-border space-y-4 text-[11px] text-noir-ash animate-fade-up animate-delay-4">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                         <div class="grid grid-cols-2 sm:flex items-center gap-2">
                             <a
                                 href=mailto_href
@@ -339,35 +372,88 @@ pub fn DossierShell(children: Children) -> impl IntoView {
                             </button>
                         </div>
 
-                        <span class="hidden sm:inline text-noir-dim">"/"</span>
-
-                        <a
-                            href="https://github.com/ursabastin"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            on:click=move |_| {
-                                play_tick_sound(&gh_ctx, audio_enabled.get_untracked(), 400.0, 0.04);
-                            }
-                            class="inline-flex items-center justify-center sm:justify-start space-x-1 py-1.5 sm:py-0 border sm:border-0 border-noir-border bg-noir-surface/50 sm:bg-transparent hover:text-noir-bone transition-colors"
-                        >
-                            <span>"GITHUB"</span>
-                            <IconArrowUpRight size=11 />
-                        </a>
+                        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 text-[10px] tracking-wider">
+                            <a
+                                href=LINE_ITEM_URL
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                on:click=move |_| {
+                                    play_tick_sound(
+                                        &ext_ctx_yt,
+                                        audio_enabled.try_get_untracked().unwrap_or(false),
+                                        400.0,
+                                        0.04,
+                                    );
+                                }
+                                class="inline-flex items-center space-x-0.5 text-noir-bone font-semibold hover:text-noir-ochre transition-colors"
+                            >
+                                <span>"LINE ITEM"</span>
+                                <IconArrowUpRight size=10 />
+                            </a>
+                            <span class="text-noir-dim">"/"</span>
+                            <a
+                                href=INSTAGRAM_URL
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                on:click=move |_| {
+                                    play_tick_sound(
+                                        &ext_ctx_ig,
+                                        audio_enabled.try_get_untracked().unwrap_or(false),
+                                        400.0,
+                                        0.04,
+                                    );
+                                }
+                                class="inline-flex items-center space-x-0.5 hover:text-noir-bone transition-colors"
+                            >
+                                <span>"INSTAGRAM"</span>
+                                <IconArrowUpRight size=10 />
+                            </a>
+                            <span class="text-noir-dim">"/"</span>
+                            <a
+                                href=GITHUB_URL
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                on:click=move |_| {
+                                    play_tick_sound(
+                                        &ext_ctx_gh,
+                                        audio_enabled.try_get_untracked().unwrap_or(false),
+                                        400.0,
+                                        0.04,
+                                    );
+                                }
+                                class="inline-flex items-center space-x-0.5 hover:text-noir-bone transition-colors"
+                            >
+                                <span>"GITHUB"</span>
+                                <IconArrowUpRight size=10 />
+                            </a>
+                        </div>
                     </div>
 
-                    <div class="flex items-center justify-center sm:justify-end space-x-2 text-[10px] text-noir-dim tracking-wider pt-1 sm:pt-0">
-                        <img
-                            src="/ursabastin-pfp.png"
-                            alt="URSABASTIN Logo"
-                            width="16"
-                            height="16"
-                            class="rounded-sm border border-noir-border shrink-0"
-                        />
-                        <span class="inline-flex items-baseline gap-1.5">
-                            <span class="text-noir-bone font-semibold">"URSABASTIN"</span>
-                            <span class="text-[9px] text-noir-dim">"also sabios"</span>
-                            <span>{format!("// © {year}")}</span>
-                        </span>
+                    <div class="pt-3 border-t border-noir-border/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-noir-dim tracking-wider">
+                        <div class="flex items-center space-x-2">
+                            <img
+                                src="/ursabastin-pfp.png"
+                                alt="URSABASTIN Logo"
+                                width="16"
+                                height="16"
+                                class="rounded-sm border border-noir-border shrink-0"
+                            />
+                            <span class="inline-flex items-baseline gap-1.5">
+                                <span class="text-noir-bone font-semibold">"URSABASTIN"</span>
+                                <span class="text-[9px] text-noir-dim">"also sabios"</span>
+                                <span>{format!("// © {year} • RUST WASM")}</span>
+                            </span>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <A href="/policies/terms" attr:class="hover:text-noir-bone transition-colors">
+                                "TERMS"
+                            </A>
+                            <span>"•"</span>
+                            <A href="/policies/privacy" attr:class="hover:text-noir-bone transition-colors">
+                                "PRIVACY"
+                            </A>
+                        </div>
                     </div>
                 </footer>
             </div>

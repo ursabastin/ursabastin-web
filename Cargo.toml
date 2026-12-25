@@ -1,8 +1,8 @@
 [package]
 name = "ursabastin"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
-description = "URSABASTIN (ursabastin.me) — 100% Pure Rust (Leptos WASM) Product Showcase & Dossier"
+description = "URSABASTIN (ursabastin.me) — 100% Pure Rust (Leptos WASM) Studio, Line Item Media & Proof Dossier"
 
 [dependencies]
 leptos = { version = "0.7", features = ["csr"] }
